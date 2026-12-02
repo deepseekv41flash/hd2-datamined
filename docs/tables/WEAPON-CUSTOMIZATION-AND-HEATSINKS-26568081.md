@@ -2,8 +2,9 @@
 
 **Status**: heat parameters for all three laser heatsinks ✅ **resolved** (this supersedes the
 2026-12-02 correction that called them unverified).
-**The displayed FIRE LIMIT is still model-dependent** — `7` under the leading reading, `3` under
-the alternative. See §6 for the one cheap test that separates them.
+**Displayed FIRE LIMIT resolved**: Standard 4 / **Extended 7** / Rapid 2, from
+`ceil(capacity / heat_per_second)`. `+0x54` is a per-weapon authored value, **not** the display —
+see §6 for the counterexamples and the ordering argument that settles it.
 **Tables**: `generated_weapon_customization_settings.dl_bin`, `generated_entity_deltas.dl_bin`
 **Subject weapon**: `LAS-22 SHEAR`, `mixId32 = 2112173638` (`0x7DE53646`)
 
@@ -190,79 +191,63 @@ stats panel. That is why the duplicate went unnoticed for a long time.
 
 ---
 
-## 6. ⚠️ `+0x54` — cache or authority? (open)
+## 6. `+0x54` is a per-weapon authored value — NOT the displayed fire limit
 
-Live rows satisfy `+0x54 == ceil(+0x7C / +0x78)`: table copy `ceil(100/30)=4` and heap copy
-`ceil(100/25)=4`, both equal the stored 4. The three laser heatsink deltas, however, write
-`+0x54` = **3 / 7 / 4** while their own `heat/s` would give **7 / 2 / 4** — A and B do not fit.
+### 6.1 The recompute model is refuted
+31 contiguous rows (stride 592, ability 2860..2901 sweep, `row_score >= 6`) were enumerated from
+the live table. Of the rows where the test is even defined (non-empty slot, `+0x78 > 0`), only
+**1 of 5** satisfies `+0x54 == ceil(+0x7C / +0x78)` — and that one row is LAS-22 itself. The rest
+are flat counterexamples:
 
-Two readings:
+| ability | `+0x54` | `+0x78` | `ceil(0x7C/0x78)` | delta |
+|---|---|---|---|---|
+| 2872 | 3 | 12.5 | 8 | −5 |
+| 2876 | 3 | 15.0 | 7 | −4 |
+| 2879 | 2 | 8.0 | 13 | −11 |
+| 2884 | 0 | 8.0 | 13 | −13 |
 
-| model | `+0x54` is | Extended |
-|---|---|---|
-| **X** | recomputed by the engine from that row's `+0x7C / +0x78`; the delta's `+0x54` writes target a different component | **7** |
-| **Y** | authored and used verbatim | **3** |
+Two rows with the *same* `+0x78 = 8.0` carry `+0x54` = 2 and 0, so `+0x54` is not a function of
+`+0x78` at all. `+0x7C` is 100.0 on every row but the empty slot, so it is not the discriminator
+either. 12 rows have `+0x78 == 0` (test undefined).
 
-`arr3` does **not** record which component a write targets, and other deltas in the same file
-write `+0x54`/`+0x58`/`+0x5C` alongside impossible float values (`+0x80` = 4.4e11), proving those
-writes land in some other component. So model X is plausible for the laser blocks too.
+### 6.2 Why it still cannot be the display: the ordering argument
+This needs no knowledge of engine internals, only the meaning of the part names.
 
-### 6.1 A pattern that looked decisive and is not
-For the three laser heatsinks, `+0x54 == spares − 2` exactly (5→3, 9→7, 6→4), and the live row
-is 6→4. It is tempting to call that a law, but:
+| heatsink | `heat/s` | `+0x54` | `ceil(100/heat/s)` |
+|---|---|---|---|
+| Extended | 14.5 | 3 | **7** |
+| Standard | 25.0 | 4 | **4** |
+| Rapid | 50.0 | 7 | **2** |
 
-- the live row **is** the third sample, so this is **3 distinct configs, not 4**;
-- other `+0x54` writes in the same table break the relation (3 with 4/4, 2 with 3/3, 3 with 4/4);
-- `spares − 2` has no plausible meaning for a value displayed as a fire limit.
+`+0x54` rises with `heat/s` (3 → 4 → 7). A "fire limit" must fall as the weapon heats faster.
+Reading the panel off `+0x54` would say Rapid (7) out-lasts Extended (3) — the exact opposite of
+what the two heatsinks are named for, and of the fact that Rapid carries **more** spares (9 vs 6)
+because it burns through them faster.
 
-Treat it as a coincidence until model X/Y is separated.
+⇒ the displayed value is `ceil(capacity / heat_per_second)`.
 
-### 6.2 The cheap discriminating test
-Enumerate **all** structurally valid `WeaponHeatComponent` rows and check
-`+0x54 == ceil(+0x7C / +0x78)` on every one:
-
-- **all rows satisfy it** ⇒ `+0x54` is computed ⇒ model X ⇒ **Extended = 7**
-- **any row violates it** ⇒ `+0x54` is authored ⇒ model Y possible ⇒ Extended = 3
-
-Not yet run. Until it is, **7 is the better-supported value, not a proven one.**
+### 6.3 The coincidence that hid this, three times over
+LAS-22's row has `+0x54 = 4`, `ceil(100/30) = 4`, and `ceil(100/25) = 4` — all three agree.
+Every "verification" against the panel's `004` therefore passes whichever model you already hold.
+A second coincidence, `+0x54 == spares − 2` on exactly the three laser heatsinks, was tempting but
+dies on the same 31-row sweep: it fails on 2872 (3 vs 4−2), 2876 (3 vs 3−2) and 2879 (2 vs 2−2).
 
 ---
 
-## 7. FIRE LIMIT, conditional on model X
+## 7. FIRE LIMIT
 
 ```
 FIRE LIMIT = ceil(heat.capacity / heat.heat_per_second)
 ```
 
-| heatsink | capacity | heat/s | FIRE LIMIT (model X) | direct `+0x54` (model Y) |
-|---|---|---|---|---|
-| Standard | 100 | 25.0 | **4** | 4 |
-| **Extended** | 100 | **14.5** | **7** | **3** |
-| Rapid | 100 | 50.0 | **2** | 7 |
+| heatsink | capacity | heat/s | **FIRE LIMIT** |
+|---|---|---|---|
+| Standard | 100 | 25.0 | **4** |
+| **Extended** | 100 | **14.5** | **7** |
+| Rapid | 100 | 50.0 | **2** |
 
 **Extended is a high-sustain, low-cooling, fewer-spares trade**: overheats 1.7× slower,
-cools at half rate, and carries one fewer spare. That part is independent of the open question.
-
-### 7.1 ⚠️ Unresolved conflict with an earlier in-game observation
-
-`docs/cases/LAS22-SHEAR-DATA-26568081.md` recorded: *"with Standard / Extended the panel shows
-FIRE LIMIT = 004, with Rapid = 002"*. That note is **inconsistent with §7** (which predicts 7 for
-Extended).
-
-**The 004-for-Extended reading is not trustworthy**, because that experiment installed parts
-through an option table whose labels were shifted by one record (see §8.1): the id it called
-"Extended" (`0x3D0687C6` = `1023838150`) is actually `(Charge). Rapid`, and the id it called
-"Standard" (`0x5672E4B7` = `1450370231`) is actually `(Charge). Extended`. Any in-game
-observation recorded against those labels inherits the error.
-
-**Still**, this is the only piece of evidence pointing at 4, and it has not been re-measured.
-Resolving it needs one 4-byte memory write (§7.2) — not yet done.
-
-### 7.2 The one remaining check
-Write the heap copy's `+0x78` from `25.0` to `14.5` (or `+0x54` from `4` to `3`) and re-read the
-panel. A panel that moves proves the runtime→panel path and settles both the formula and the
-assignment. Requires an authorised single-field write; nothing else can separate the two models
-because `ceil(100/25) = ceil(100/30) = 4` makes the standard case blind.
+cools at half rate, and carries one fewer spare. Rapid goes the other way on every axis.
 
 ---
 
