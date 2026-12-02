@@ -75,9 +75,13 @@ tag        = Poly1305(ciphertext, key = keystream[0:32])
 载具挂载件、贴图替换等（见 [RESOURCE-RESIDENCY](docs/engine/RESOURCE-RESIDENCY-26088801.md)、
 [MOUNT-SEATS](docs/tables/MOUNT-SEATS-26088801.md)）。
 
-⚠️ **一个仍待验证的边界**：以上证明的是**普通资源**（贴图 / unit / lua / 字符串……）可以走覆盖层。
-**把密封的 `.dl_bin` 表放进覆盖层能否被加载，仍未验证**（[SEALED-BOX-KEYSTREAM §5](docs/cases/SEALED-BOX-KEYSTREAM-26568081.md) 的 E2）。
-所以准确说法是：**覆盖层路线可用；"用它来改数据表"还没测。**
+⚠️ **一个已否证的边界**：以上证明的是**普通资源**（贴图 / unit / lua / 字符串……）可以走覆盖层。
+**把 `.dl_bin` 数据表放进覆盖层 —— ✗ 否证**：`.patch_N` 是 Stingray **bundle 叠层**，只能覆盖
+`bundle_database` / `bundles.nxa` 里的资源；而 `data/game/*.dl_bin` 是**松散加密文件**，
+走 `game.dll` 里另一条文件表 + 解密链 —— **两条不同的加载路径，覆盖层看不到它们**
+（本仓库 [`skills/hd2-file-route-mod`](skills/hd2-file-route-mod/SKILL.md) 已把这条记为 `✗ 否证`）。
+
+所以准确说法是：**覆盖层能改资源，不能改数据表。**
 
 ### 那这些"改表"的工具和文档还留着做什么
 
