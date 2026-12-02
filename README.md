@@ -1,17 +1,96 @@
-# Helldivers 2 · 离线数据表逆向笔记与工具
+# Helldivers 2 · 离线数据表逆向笔记（数据挖掘成果）
 
-> 当前验证 build **`26251122`** ｜ 历史基线 `25480438` → `25988413` → `26088801` ｜ 最近一次变更：[BUILD-26251122-DIFF](docs/builds/BUILD-26251122-DIFF.md)
-> 本仓库不绑定某个 build：**结构层**结论（密封盒、内容哈希、`LDLD`、实体块布局、本地化 ID）跨 build 有效；
-> **偏移 / 地址类**结论必须逐 build 复验，所以事实类文档都带 build 号。
+> 当前文档 build **`26568081`** ｜ 历史基线 `25480438` → `25988413` → `26088801` → `26251122`
+>
+> **这个仓库现在的用途只有一个：发布数据挖掘成果** —— 把 `data/game/*.dl_bin`
+> 里的表结构、字段语义、数值和机制解开并记录下来，供查阅、对照与二次研究。
+> **它不再是一个"用它做 mod"的仓库**（原因见下一节）。
 
-## 这是什么
+---
 
-一套**离线**的 Helldivers 2 数据表研究笔记与工具 —— **改磁盘上的数据文件**，不碰进程内存、不需要 Lua / FFI / 注入 / DLL。
+## ⚠️ 先读这一节：当前 build 已经不能靠改 `dl_bin` 做 mod
 
-核心里程碑：解密 `data/game/*.dl_bin` → 保住引擎的 MurmurHash64A 内容哈希改写字节 → 重封 → 盘上回读 → 分级实机验证 → 可回滚。
-已实机覆盖：战备（冷却 / 呼叫 / 次数 / 弹幕轮数与弹数 / **Eagle 回收**）· 爆炸（伤害 / 半径 / 破片 / **外观整行克隆 + `+0xA8` 跨包加载**）· 弹头换装 · 武器数值与可选弹种 / 独立弹药池 · 实体组件块。
+> 一句话：**不是我们做不到，而是校验对象变了** —— EAC 索引的是**磁盘上的密封字节**，
+> 而任何改动（甚至"明文一字不改、只重新封包"）都会产生一份它没见过的字节。
+> 证据与推导：[`docs/cases/EAC-FILE-INDEX-26568081.md`](docs/cases/EAC-FILE-INDEX-26568081.md)。
 
-**→ 全部文档、能力明细与已验证结论，见 [INDEX.md](INDEX.md)（唯一索引入口）。**
+### 为什么会这样
+
+`.dl_bin` 是 libsodium 的 **sealed box**：
+
+```
+文件    = epk(32) || tag(16) || ciphertext
+keystream = XSalsa20( X25519(esk, recipient_pk), nonce = blake2b(epk || recipient_pk) )
+ciphertext = plaintext XOR keystream[32:]
+tag        = Poly1305(ciphertext, key = keystream[0:32])
+```
+
+于是同时存在**两道互斥的闸门**：
+
+| 闸门 | 比什么 | 失败行为 |
+|---|---|---|
+| **引擎内容校验**（`game.dll` 白名单 `0x2CAED08`，55 条 × 16 B：文件名 murmur64 + **明文**内容 murmur64） | **解密后的明文** | 只打印 `Game resource mismatch…`，**不退出** |
+| **EAC 文件索引**（`easyanticheat_x64.eac`，32 MB，随 deployment 下发） | **磁盘上封印后的 blob**（路径 → 大小 + 哈希） | 弹 `Easy Anti-Cheat Error! 未知的文件版本 (<path>)`，**拦启动** |
+
+任何一次重封，`esk` 都是新的 ⇒ `epk` 不同 ⇒ nonce 不同 ⇒ keystream 不同 ⇒ **密文与 tag 全变**。
+所以"明文完全相同"推不出"文件相同"：
+
+- 要对上**引擎**（明文哈希不变）→ 必须明文一致；
+- 要对上**EAC**（磁盘 blob 逐字节等于官方）→ 必须一个字节都不动。
+
+**同时满足的唯一方式是"什么都别改"。** 要改内容就必须改密文，而密文一变就过不了 EAC。
+
+### 一个常被误解的点：我们**有**密钥，但这不解决问题
+
+`recipient.sk` 早已从旧 build 的崩溃转储里还原出来，并且：
+**55 张官方表 tag 校验 55/55 通过**、用推导出的 keystream 重封官方明文
+**55/55 与官方文件逐字节相同**（[`SEALED-BOX-KEYSTREAM-26568081`](docs/cases/SEALED-BOX-KEYSTREAM-26568081.md)）。
+
+也就是说，**我们可以做出密码学上完全合法的封装**。但这只解决"tag 合法"，
+不解决"EAC 索引的是 blob"。做出来的仍是一份它没见过的新文件 ⇒ 照样 `error_file_version`。
+
+另外，每次游戏更新官方会把**全部表重新封一遍**，所以也不存在"沿用上个 build 的官方 blob"这种巧合。
+
+### 还剩什么
+
+| 路线 | 状态 |
+|---|---|
+| **读取 / 解析 / 数据挖掘** | ✅ **始终可用** —— 本条不受任何影响，也正是本仓库现在做的事 |
+| 改官方 `data/game/*.dl_bin` | ❌ **已判死**（`error_file_version`，拦启动） |
+| 新增补丁文件 `data/*.patch_N` | ⚠️ **当前 build 未判定**。这条路在 `26088801` 上曾实机可用；在 `26568081` 是否仍被 EAC 忽略，测试协议在案（[EAC-PATCH-TEST-PACKAGE-26568081](docs/cases/EAC-PATCH-TEST-PACKAGE-26568081.md)）但**结果尚未记录**。本仓库**不主张**它现在可用。 |
+| 运行期内存 / 网络代理 | 不在本仓库范围（网络层见 [hd2-network-proxy](https://github.com/deepseekv41flash/hd2-network-proxy)） |
+
+### 那这些"改表"的工具和文档还留着做什么
+
+`tools/` 与 `docs/cases/` 里的写盘链路、保哈希编辑、封装器、门禁 **全部保留**，原因有三：
+
+1. 它们是**读**能力的另一半 —— 要验证"某个偏移就是某个字段"，最硬的办法是改一个值看它变不变；
+2. 是历史 build（`25480438`–`26251122`）上**真实成立过**的方法记录，跨 build 的机制结论仍然有效；
+3. 新 build 若哪天闸门松开（或走非磁盘通道），这套东西就是现成的。
+
+**但请把它们当"研究方法与历史记录"读，不要当成当前可用的 mod 制作教程。**
+
+---
+
+## 这个仓库发布什么
+
+一份持续累积的**离线数据表逆向成果集**，主线是：解密 `data/game/*.dl_bin` → 解出表结构与记录布局 →
+给字段/行/配件/战备命名 → 用实机或离线交叉验证定值 → 标三态记录。
+
+已公开的成果类型（全部在 [`INDEX.md`](INDEX.md) 里按问题或按类型可查）：
+
+- **表结构与容器格式**：`LDLD` 组容器、类型 id = `djb2(name, seed=5381)`、行 stride、
+  `entity_deltas` 的字段写入表（`arr3` = `{field_offset, 4, blob_offset}`）、密封盒格式。
+- **数值与机制**：战备冷却/次数/弹幕、爆炸半径与破片、弹头与装药、武器配件目录、
+  激光散热器热参数与 FIRE LIMIT、载具挂载表、背包/狗、Booster、状态效果……
+- **命名链路**：行名、本地化 id ↔ 显示名、配件 option id ↔ 名字、表名 ↔ 类型哈希。
+- **否证记录**：走不通的路线也如实写「否证」并附证据（这类记录和正面成果同样重要）。
+
+**每篇事实类文档的文件名都带 build 号**，结论只对那个 build 成立；方法类不带 build 号，跨 build 有效。
+
+**→ 全部文档从 [`INDEX.md`](INDEX.md) 进（唯一索引入口）。**
+
+---
 
 ## 不是什么
 
@@ -20,59 +99,58 @@
 - **不提供在游戏进程内加载未签名 DLL 的方法** —— 不是没写，是实测走不通：加载器只映射它自己带的映像，
   未签名 `577`、签名但不在名单 `193`、自签并装进 `LocalMachine\Root` 仍然 `577`
   （[MEMORY-ACCESS §12](docs/boundaries/MEMORY-ACCESS-25988413.md)）。要绕开只能动反作弊本身，不做。
-- 不是通用 mod 管理器；mod 打包 / 安装请用社区工具。
+- 不是通用 mod 管理器，也不是 mod 制作教程（当前 build 的写盘路线已判死，见上）。
 
-## 三十秒上手
+## 三十秒上手（读 → 解析 → 验证）
 
-核心工具**纯 Python 3.11+，无第三方依赖**（少数可选工具需要 PyNaCl / Pillow / lupa / `srkit`，见 [INDEX §3 工具清单](INDEX.md#3-工具清单tools)）。
+核心工具**纯 Python 3.11+，无第三方依赖**（少数可选工具需要 PyNaCl / Pillow / lupa / `srkit`，见 [INDEX §3](INDEX.md#3-工具清单tools)）。
 
 ```bash
-# 0) 当前 build 的示例：战备表「额外战备 +0xC8」——未发布战备进任务的入口
-python examples/stratagem_extra_demo.py --verify
-
 # 1) 解析一张表（用仓库自带明文，不需要游戏、不需要密钥）
 python examples/parse_examples.py --projectile tables/generated_projectile_settings.dl_bin
 
-# 2) 算一个文件的 Murmur64A —— 就是引擎用来校验内容哈希的那个
+# 2) 算一个文件的 Murmur64A —— 引擎用来校验内容哈希的就是它
 python tools/murmur64.py <file>
 
-# 3) 改一张表并过全部门禁（同样不需要密钥，练的是绝对偏移 / 值语法 / tail 宿主）
+# 3) 离线练"改字节 + 过门禁"（不需要密钥、不碰游戏，练的是绝对偏移 / 值语法 / tail 宿主）
 python tools/plain_edit.py --plain tables/generated_projectile_settings.dl_bin \
     --set 0x<偏移>=u32:123 --out /tmp/out.plain.dl_bin
+
+# 4) 读当前 build 的武器配件目录 / 散热器参数（含可跑通的最小复现脚本）
+#    → docs/tables/WEAPON-CUSTOMIZATION-AND-HEATSINKS-26568081.md §10
 ```
 
-**要动自己机器上的游戏文件** → 从 [改盘上数据的完整工作流](docs/cases/FILE-ROUTE-WORKFLOW-26088801.md) 入手（8 步链 + 锚点哈希 + 93 条坑）。
-**要让代理自动做** → 用技能 [skills/hd2-file-route-mod](skills/hd2-file-route-mod/SKILL.md)（只给方法论，知识一律指回本仓库）。
-**案例在哪** → [`docs/cases/`](docs/cases)（26 篇）· 战备/未发布内容在 [`docs/tables/`](docs/tables) · 总入口 [INDEX](INDEX.md)。
-
-> **两条前置，动手之前必须确认**：
-> ① **密钥** —— `recipient.pk` / `recipient.sk` 不随仓库提供，但**可以自己解出来**：一份旧 build 的全量内存转储 + [DLBIN-SEALED-BOX §10](docs/engine/DLBIN-SEALED-BOX.md) 的 RVA / XOR 常数 / seek 工具 / 三重验证。
-> ② **原版判定** —— 「明文哈希 == 锚点」**识别不出**保哈希的 mod，判原版要靠封包字节数或装前备份（[WORKFLOW §2.5](docs/cases/FILE-ROUTE-WORKFLOW-26088801.md)）。
+**要读更多表** → 先看 [BUILDS.md](BUILDS.md) 拿到当前 build 的锚点，再从 [INDEX](INDEX.md) 找对应文档。
+**案例在哪** → [`docs/cases/`](docs/cases) · 表类在 [`docs/tables/`](docs/tables) · 引擎机制在 [`docs/engine/`](docs/engine)。
 
 ## 仓库结构
 
 ```
 INDEX.md   ★ 唯一索引入口：按问题找 / 按类型浏览 / 能力明细 / 已验证结论
-BUILDS.md  换 build 的操作手册：三步 / 判读规则 / 锚点复验 / 基线存放（记录在 INDEX §2 builds/）
-docs/      87 篇文档（INDEX 按类收录 86 篇 + 目录说明；案例全在 cases/）
+BUILDS.md  换 build 的操作手册：三步 / 判读规则 / 锚点复验 / 基线存放
+docs/      文档（tables/ 表 / cases/ 案例 / engine/ 引擎 / explosions/ 爆炸 / builds/ 换版 / boundaries/ 边界）
 tools/     离线工具链（解析 / 改字节 / 保哈希 / 行级编辑 + 门禁）
 tables/    三张很小的明文参数表，供离线验证解析器
 refs/      字段图与索引：表几何 / 行名 / 本地化名 / 弹头引用链 / 组件块类型名
-examples/  可直接运行的示例（纯标准库）+ 案例指路
-skills/    代理技能 hd2-file-route-mod —— 只写方法论，知识全在 docs/
+examples/  可直接运行的示例（纯标准库）
+skills/    代理技能 hd2-file-route-mod —— 方法论文档（注意其写盘前提已被当前 build 的 EAC 关闭）
 ```
 
 ## 相关仓库
 
-- **[hd2-srkit](https://github.com/deepseekv41flash/hd2-srkit)** —— Stingray/HD2 资源解包打包工具（资源层：toc/bundle/DSAR、unit/texture/material/lua）。本仓库的 `tools/` 是**数据表**层面的实验脚本，两者互补。
+- **[hd2-network-proxy](https://github.com/deepseekv41flash/hd2-network-proxy)** —— 网络层：战况接口（`Status` / `GWE`）
+  抓包与 effect 菜单、遥测通道解剖、以及「改写 Status 能做什么」的实机实验。两边唯一的接口是本地 presence 表的身份键。
+- **[hd2-srkit](https://github.com/deepseekv41flash/hd2-srkit)** —— Stingray/HD2 资源解包打包工具（资源层：toc/bundle/DSAR、
+  unit/texture/material/lua）。本仓库的 `tools/` 是**数据表**层面的实验脚本，两者互补。
   > 它**不**包含运行期内存改写与 Lua addon 构建管线 —— 那些在 build 25988413 已不可用（Lua 无 `ffi` + EAC 拒绝外部读内存），不发布以免误导。
 
 ## 免责声明
 
-- 仅供**单人 / 私人环境**的研究与学习。改动数据文件可能违反游戏服务条款，也可能导致崩溃、存档异常或联机异常。
+- 仅供**单人 / 私人环境**的研究与学习。本仓库以**只读分析**为主；任何改动游戏文件的行为都可能违反游戏服务条款，
+  并可能导致崩溃、存档异常或联机异常。
 - **不要**在多人游戏中使用会改变他人体验的改动；不要分发改过的游戏数据。
 - 所有结论标注三态：`✓ 实机` / `✓ 离线` / `✗ 否证` / `⚠ 未证`。游戏更新后偏移与哈希会整体失效，本仓库不保证跨版本。
-- 改动前请自行备份 `data/game/`。链接自检：`python tools/check_links.py`（0 断链才算过）。
+- 链接自检：`python tools/check_links.py`（0 断链才算过）。
 
 ## 许可证
 
