@@ -58,8 +58,26 @@ tag        = Poly1305(ciphertext, key = keystream[0:32])
 |---|---|
 | **读取 / 解析 / 数据挖掘** | ✅ **始终可用** —— 本条不受任何影响，也正是本仓库现在做的事 |
 | 改官方 `data/game/*.dl_bin` | ❌ **已判死**（`error_file_version`，拦启动） |
-| 新增补丁文件 `data/*.patch_N` | ⚠️ **当前 build 未判定**。这条路在 `26088801` 上曾实机可用；在 `26568081` 是否仍被 EAC 忽略，测试协议在案（[EAC-PATCH-TEST-PACKAGE-26568081](docs/cases/EAC-PATCH-TEST-PACKAGE-26568081.md)）但**结果尚未记录**。本仓库**不主张**它现在可用。 |
+| **新增补丁文件 `data/*.patch_N`** | ✅ **可用 —— 这是当前唯一能"改内容"的路线**。见下 |
 | 运行期内存 / 网络代理 | 不在本仓库范围（网络层见 [hd2-network-proxy](https://github.com/deepseekv41flash/hd2-network-proxy)） |
+
+### 为什么 `data/*.patch_N` 仍然可用
+
+因为两道闸门查的对象不同：
+
+- **EAC 文件索引**是「**已知官方文件** → 大小 + 哈希」的名单。它拦的是**替换**官方文件，
+  **新增文件不在名单内**，所以扫不到；
+- **覆盖层是"加文件"而不是"改文件"**：引擎在 `data/` 下发现 `*.patch_N` 就按序号叠加加载，
+  官方原始文件一个字节都不动。
+
+**实测**：本机**改文本的补丁测试已实机生效**（新增 `data/*.patch_N` → 游戏正常启动、无 EAC 弹窗、
+改动内容在游戏里生效）。更早在 `26088801` 上有一大批实机验证的覆盖层案例——整包资源驻留、
+载具挂载件、贴图替换等（见 [RESOURCE-RESIDENCY](docs/engine/RESOURCE-RESIDENCY-26088801.md)、
+[MOUNT-SEATS](docs/tables/MOUNT-SEATS-26088801.md)）。
+
+⚠️ **一个仍待验证的边界**：以上证明的是**普通资源**（贴图 / unit / lua / 字符串……）可以走覆盖层。
+**把密封的 `.dl_bin` 表放进覆盖层能否被加载，仍未验证**（[SEALED-BOX-KEYSTREAM §5](docs/cases/SEALED-BOX-KEYSTREAM-26568081.md) 的 E2）。
+所以准确说法是：**覆盖层路线可用；"用它来改数据表"还没测。**
 
 ### 那这些"改表"的工具和文档还留着做什么
 
