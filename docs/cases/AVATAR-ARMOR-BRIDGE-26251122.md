@@ -2,7 +2,7 @@
 
 > 2026-11-04。回答「Avatar 表里那些量是不是护甲被动改的东西」。结论：**是同一批运行时量的两层**，
 > 而且**定制（customization）通道确实会直接覆盖 Avatar 字段**——全 build 只有 3 个 entity delta 写 Avatar。
-> 相关：本页工具 [`tools/avatar_deltas.py`](../tools/avatar_deltas.py)；
+> 相关：本页工具 [`tools/avatar_deltas.py`](../../tools/avatar_deltas.py)；
 > 字段图 [AVATAR-HELLDIVER-FIELDS-26251122](AVATAR-HELLDIVER-FIELDS-26251122.md)；
 > 护甲线 [ARMOR-PASSIVE-STATS](../tables/ARMOR-PASSIVE-STATS-26088801.md)、
 > [ARMOR-KIT-WEIGHTS](../tables/ARMOR-KIT-WEIGHTS-26088801.md)；

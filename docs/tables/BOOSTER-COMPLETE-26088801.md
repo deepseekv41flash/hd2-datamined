@@ -35,7 +35,7 @@ game.dll @ 0x2CB4840, stride 0x38, 21 行（idx0 = NO BOOSTER）
 | 服务端目录（`/api/Progression/items` 的 `progressionCategory=5`） | **30** | 代理注入可解锁，但本地无定义的 10 条效果/名字会异常 |
 | 本地无定义的 10 条 | — | `196883860 767342143 1046516979 1175500164 1195476753 1607993656 2031253145 2262930209 3126789594 3224102862` |
 
-机器可读表：[`refs/boosters-26088801.json`](../refs/boosters-26088801.json)。
+机器可读表：[`refs/boosters-26088801.json`](../../refs/boosters-26088801.json)。
 
 ## 2. 全表（20 条 + 落点/证据）
 
