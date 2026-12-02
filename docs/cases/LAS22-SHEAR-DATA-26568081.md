@@ -311,3 +311,77 @@ beam[24] → DamageInfo[519]
 | `beam +0x008`（1000 vs 200）= 射程 | **未证** | 无量级以外的证据 |
 | `FIRE LIMIT` = 起始散热器数而非秒 | **未证** | 旁证倾向此解，缺一条字段读数 |
 | ability 2877 / 2878 是通用过热 ability | **未证** | 存在与 LAS-22 参数不符的同 ability 块 |
+
+---
+
+## 4.3 第三层：弹丸爆炸（两种弹头**完全相同**）
+
+`ProjectileInfo` 有两个爆炸字段：
+
+| 字段 | 偏移 | `proj[5]` | `proj[278]` |
+|---|---|---:|---:|
+| `ExplosionTypeOnImpact` | `+0x090` | **64** | **64** |
+| `ExplosionTypeExpire` | `+0x09C` | 0（无） | 0（无） |
+
+**⇒ 两种过热弹丸的爆炸完全相同。** 差异**只在直击伤害行**（§4.2），爆炸层没有任何不同。
+
+`generated_explosion_settings.dl_bin`：数据起点 `0x2C`、行宽 **152 B**、共 **448 行**、
+按 `Type` 索引（430 个不同 `Type`，`Type=64` 唯一命中）。
+行类型 `ExplosionInfo`（`0x11B8B5CD`，40 成员），字段名来自 filediver 的 `rawExplosionInfo`。
+
+### `ExplosionInfo[64]`
+
+| off | 字段 | 值 |
+|---|---|---|
+| `+0x00` | `Type` | 64 |
+| **`+0x04`** | **`DamageType`**（`DamageInfoType`） | **398** |
+| `+0x08` | `UnkHash` | 0 |
+| `+0x0C` | `UnkBool` | 0 |
+| `+0x10` | **`InnerRadius`** | **2** |
+| `+0x14` | **`OuterRadius`** | **4** |
+| `+0x18` | **`StaggerRadius`** | **3** |
+| `+0x1C` | `ConeAngle` | 0 |
+| `+0x20` | `CameraShakeRadius` | **25** |
+| `+0x38` | `ParticleEffectPath` | `0xB5991A661A4067C3` |
+| `+0x40` | `AudioEvent` | `3544801671` |
+| `+0x44` | `CraterType` | 4 |
+| `+0x48` | `SurfaceImpactType` | 30 |
+| `+0x4C` | `HitEffectDamageType` | 0 |
+| `+0x50` | `NumShrapnelProjectiles` | 0（无破片） |
+| `+0x54` | `ShrapnelProjectileType` | 0 |
+| `+0x58` | `NoiseTemplate` | 15 |
+| `+0x5C` | `WindEffectTemplate` | 2 |
+| `+0x60` | `FireTemplate` | 0 |
+| `+0x64` | `PersistentStatusVolume` | 0 |
+| `+0x68` | `StatusVolumeEffectTime` | 0 |
+
+爆炸的伤害行 `DamageInfo[398]`：`Damage 300` / `DurableDamage 300` / `AP 3-0-0-0` /
+`Demolition 20` / `ForceStrength 30` / `ForceImpulse 20`。
+
+---
+
+## 10. 三层伤害总表（LAS-22 全套）
+
+| 层 | 入口 | DamageInfo | Damage | Durable | AP（直/小/大/极） | 拆迁 | 硬直 | 冲量 |
+|---|---|---|---:|---:|---|---:|---:|---:|
+| **光束持续 · beam 8**（Standard / Extended） | `BeamInfo[8] +0x00C` | `[513]` | 350 | 70 | **2/2/2/0** | 10 | 0 | 0 |
+| **光束持续 · beam 24**（Rapid） | `BeamInfo[24] +0x00C` | `[519]` | 350 | **200** | **4/4/4/4** | 20 | 0 | 0 |
+| **满热弹丸直击 · proj 5**（Standard / Extended） | `ProjectileInfo[5] +0x03C` | `[396]` | **700** | 700 | 5/5/5/1 | 20 | 40 | 30 |
+| **满热弹丸直击 · proj 278**（Rapid） | `ProjectileInfo[278] +0x03C` | `[397]` | **1200** | **1200** | 5/5/5/1 | **25** | 40 | 30 |
+| **弹丸爆炸**（两种弹头共用） | `Proj +0x090 → ExplosionInfo[64] +0x04` | `[398]` | 300 | 300 | 3/0/0/0 | 20 | 30 | 20 |
+
+### 由此得到的完整取舍
+
+散热器不是「调一个数值」，而是**换整套战斗参数**：
+
+| | Standard / Extended | Rapid |
+|---|---|---|
+| 光束射程参数（`+0x008`） | 1000 | 200 |
+| 光束穿甲 | **2 / 2 / 2 / 0** | **4 / 4 / 4 / 4** |
+| 光束耐久伤害 | 70 | **200** |
+| 过热速度 | 慢（面板 004） | **快（面板 002）** |
+| 散热器备件 | 6 | **9** |
+| 满热弹丸直击伤害 | 700 | **1200** |
+| 爆炸层 | 完全相同 | 完全相同 |
+
+**基础伤害（光束 350 / 弹丸 300 爆炸）两者相同**，差的是**穿甲、耐久伤害、过热节奏、备件与弹丸直击伤害**。
