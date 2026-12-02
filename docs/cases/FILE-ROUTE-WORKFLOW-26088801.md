@@ -62,7 +62,7 @@
 | 前置 | 判据 | 不满足时 |
 |---|---|---|
 | **build 对得上** | 明文哈希等于 §2.3 的锚点；`build_cache.py` 的 `_index.json` 里 `buildid` 是 `26088801` | 停。偏移全部作废，先跑 [BUILDS.md](../../BUILDS.md) §3 的三步，再重跑全表字典 |
-| **自备密钥材料** | 解封要 `recipient.sk`；重封要 `recipient.pk` | 只能读、不能封。**本仓库不提供任何密钥**；`pairs` 产出的 `streams/*.xor` 与 `report.json` 里的 epk/tag 属等价密钥材料，绝不入仓 |
+| **自备密钥材料** | 解封要 `recipient.sk`；重封要 `recipient.pk` | 只能读、不能封。**密钥已在本仓库公开**：[SEALED-BOX-KEYSTREAM §1](SEALED-BOX-KEYSTREAM-26568081.md)（含 `sk`/`pk` 与推导配方）；`pairs` 产出的 `streams/*.xor` 与 `report.json` 里的 epk/tag 属等价密钥材料，绝不入仓 |
 | **干净基线 + 已备份 + 游戏已关** | `data/game` 是原版；每张要动的表都有 sha256 备份；游戏进程不在 | 缓存会被自己的 mod 污染（§2.4）；运行中替换可能读到半份文件；没备份不能回滚 |
 
 其他环境要求：Python 3.11+；只有 `dlbin_seal.py` 的 key 子命令要 **PyNaCl**；实体表约 47 MB，备份与明文缓存要留出 ~100 MB；Windows 路径含空格，命令里全部加引号；本文的命令行是 **bash**（Git Bash / WSL），PowerShell 等价见 §7.8。

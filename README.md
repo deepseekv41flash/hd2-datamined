@@ -42,7 +42,8 @@ tag        = Poly1305(ciphertext, key = keystream[0:32])
 
 ### 一个常被误解的点：我们**有**密钥，但这不解决问题
 
-`recipient.sk` 早已从旧 build 的崩溃转储里还原出来，并且：
+`recipient.sk` 早已从旧 build 的崩溃转储里还原出来（**并已在本仓库公开**，见
+[`SEALED-BOX-KEYSTREAM §1`](docs/cases/SEALED-BOX-KEYSTREAM-26568081.md)），并且：
 **55 张官方表 tag 校验 55/55 通过**、用推导出的 keystream 重封官方明文
 **55/55 与官方文件逐字节相同**（[`SEALED-BOX-KEYSTREAM-26568081`](docs/cases/SEALED-BOX-KEYSTREAM-26568081.md)）。
 
@@ -94,7 +95,11 @@ tag        = Poly1305(ciphertext, key = keystream[0:32])
 
 ## 不是什么
 
-- **不包含任何游戏资产、密钥或密钥材料**。`tables/` 只有三张很小的参数表（合计 ~180 KB），用于验证解析器。
+- **不包含任何游戏资产**。`tables/` 只有三张很小的参数表（合计 ~180 KB），用于验证解析器；完整明文表不入库（体积大，且属于游戏数据）。
+- **密钥情况要说清**：`recipient.sk` / `recipient.pk` **已在本仓库公开**，连同完整推导配方 ——
+  见 [`SEALED-BOX-KEYSTREAM §1`](docs/cases/SEALED-BOX-KEYSTREAM-26568081.md)。
+  它能解封任意 build 的官方表、也能产出密码学合法的封装；**但它不能让改过的官方文件通过 EAC**
+  （见上文第一节），也别把"有密钥"理解成"能做 mod"。能力与未验证项在该文档 §1.1 逐条列了。
 - 不提供"解除封锁 / 解锁付费内容 / 破坏他人游戏"的方法。已证否的路线也如实写「否证」。
 - **不提供在游戏进程内加载未签名 DLL 的方法** —— 不是没写，是实测走不通：加载器只映射它自己带的映像，
   未签名 `577`、签名但不在名单 `193`、自签并装进 `LocalMachine\Root` 仍然 `577`

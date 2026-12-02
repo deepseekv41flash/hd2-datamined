@@ -71,7 +71,7 @@
 ## 5. 复现
 
 ```bash
-# 整表导出（需要你自己的 recipient.sk，仓库不含密钥）
+# 整表导出（recipient.sk 见 ../cases/SEALED-BOX-KEYSTREAM-26568081.md，仓库已公开）
 python tools/table_export.py --table weapon_customization_settings \
     --sk <你的>/recipient.sk --out out/wc
 # 产 out/wc.csv（含 slots / sort_group 两列）与 out/wc.md（字段图例 + 前 15 行）

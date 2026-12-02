@@ -471,7 +471,7 @@ de 德语       it 意语   pl 波兰语 tc 繁中   ko 韩语   pt 葡语     r
 | `wiki_match_tables.py` | 把表里的名字和本地 wiki 页面标题对上：精确 / 后缀 / 包含 / 模糊四条规则，输出每张表的覆盖率与未匹配清单（`refs/wiki/name-matches.json`）|
 | `plaintext_cache_audit.py` | 检查明文缓存里有没有被我们自己 mod 污染的条目：拿 `refs/dlbin/demo/vanilla_*`（部署前备份）+ 当前 build 两条独立证据交叉查，`--fix` 用原版覆盖 |
 
-复跑（`<sk>` 是你自己的 recipient.sk，仓库不含密钥材料）：
+复跑（`<sk>` 见 [SEALED-BOX-KEYSTREAM §1](../cases/SEALED-BOX-KEYSTREAM-26568081.md)——**密钥已在仓库内公开**）：
 
 ```bash
 python -m srkit unpack "<game>/data/bundles.00.nxa" -o refs/strings-probe/all \
