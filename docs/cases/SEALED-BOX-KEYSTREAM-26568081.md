@@ -75,10 +75,13 @@ tag       = Poly1305(cipher, poly_key)
 
 **已否证的部分（这条通道不存在）**
 
-- **把 `.dl_bin` 放进 `data/*.patch_N` 覆盖层 —— ✗ 否证。**
+- **把 `.dl_bin` 放进 `data/*.patch_N` 覆盖层 —— ✗ 否证（静态判据，不是实机试错）。**
   `.patch_N` 是 Stingray **bundle 叠层**，只能覆盖 `bundle_database` / `bundles.nxa` 里的**资源**；
-  而 `.dl_bin` 在 `data/game/` 下是**松散加密文件**，走 `game.dll` 里另一条文件表 + 本方案的解密链。
-  **两条不同的加载路径 ⇒ 覆盖层看不到它们。**（本仓库 `skills/hd2-file-route-mod/SKILL.md` 已记此条为 `✗ 否证`。）
+  而 `.dl_bin` 在 `data/game/` 下是**引擎按路径直读的加密松文件**，不在包体系里。
+  判据是**寻址性**：55 个 `generated_*.dl_bin` 表名在 `bundle_database.data` 与 31 个 `.nxa` 里 **0 命中**
+  （2026-11-11，build `26568081`）⇒ **没有可寻址的对象**，因此**不存在"塞进去看效果"这一步**。
+  记录：[FILE-ROUTE-WORKFLOW §0 状态表](FILE-ROUTE-WORKFLOW-26088801.md)（`✗ 否证`）、同文坑 #66、
+  `skills/hd2-file-route-mod/SKILL.md`。
   ⇒ 密钥能把表封得密码学合法，但**没有通道把它送进引擎**。
 - **E1（最小差分重封会不会被 EAC 放行）—— 已回答：不会。** 重封同名表的实测已被 `error_file_version` 拦下
   （[EAC-FILE-INDEX §4 ①](EAC-FILE-INDEX-26568081.md)）；EAC 索引比的是**路径 + 大小 + 哈希**，
