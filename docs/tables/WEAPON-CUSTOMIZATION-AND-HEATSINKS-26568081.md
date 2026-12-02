@@ -1,7 +1,9 @@
 # Weapon Customization Catalogue & Laser Heatsinks — build 26568081
 
 **Status**: heat parameters for all three laser heatsinks ✅ **resolved** (this supersedes the
-2026-12-02 correction that called them unverified)
+2026-12-02 correction that called them unverified).
+**The displayed FIRE LIMIT is still model-dependent** — `7` under the leading reading, `3` under
+the alternative. See §6 for the one cheap test that separates them.
 **Tables**: `generated_weapon_customization_settings.dl_bin`, `generated_entity_deltas.dl_bin`
 **Subject weapon**: `LAS-22 SHEAR`, `mixId32 = 2112173638` (`0x7DE53646`)
 
@@ -188,43 +190,58 @@ stats panel. That is why the duplicate went unnoticed for a long time.
 
 ---
 
-## 6. ⚠️ `+0x54` is NOT the FIRE LIMIT
+## 6. ⚠️ `+0x54` — cache or authority? (open)
 
-Four independent samples:
+Live rows satisfy `+0x54 == ceil(+0x7C / +0x78)`: table copy `ceil(100/30)=4` and heap copy
+`ceil(100/25)=4`, both equal the stored 4. The three laser heatsink deltas, however, write
+`+0x54` = **3 / 7 / 4** while their own `heat/s` would give **7 / 2 / 4** — A and B do not fit.
 
-| source | spares | `+0x54` | `spares − 2` |
-|---|---|---|---|
-| delta A (Extended) | 5/5 | 3 | 3 ✓ |
-| delta B (Rapid) | 9/9 | 7 | 7 ✓ |
-| delta C (Standard) | 6/6 | 4 | 4 ✓ |
-| live Standard (both copies) | 6/6 | 4 | 4 ✓ |
+Two readings:
 
-**4/4 exact.** `+0x54` tracks the spare count, so it is not the displayed fire limit.
+| model | `+0x54` is | Extended |
+|---|---|---|
+| **X** | recomputed by the engine from that row's `+0x7C / +0x78`; the delta's `+0x54` writes target a different component | **7** |
+| **Y** | authored and used verbatim | **3** |
 
-### 6.1 The coincidence that hid this
-For Standard, `spares − 2 = 6 − 2 = 4` and `ceil(100/25) = 4`. **Both models produce 4**, so any
-"verification" against the panel's `004` passes whichever model you already believe.
+`arr3` does **not** record which component a write targets, and other deltas in the same file
+write `+0x54`/`+0x58`/`+0x5C` alongside impossible float values (`+0x80` = 4.4e11), proving those
+writes land in some other component. So model X is plausible for the laser blocks too.
 
-### 6.2 Separating evidence
-Rapid: `+0x54 = 7`, but an in-game reading of the panel with the Rapid heatsink installed
-returns **002**. The two numbers differ, so the panel does not read `+0x54`.
+### 6.1 A pattern that looked decisive and is not
+For the three laser heatsinks, `+0x54 == spares − 2` exactly (5→3, 9→7, 6→4), and the live row
+is 6→4. It is tempting to call that a law, but:
+
+- the live row **is** the third sample, so this is **3 distinct configs, not 4**;
+- other `+0x54` writes in the same table break the relation (3 with 4/4, 2 with 3/3, 3 with 4/4);
+- `spares − 2` has no plausible meaning for a value displayed as a fire limit.
+
+Treat it as a coincidence until model X/Y is separated.
+
+### 6.2 The cheap discriminating test
+Enumerate **all** structurally valid `WeaponHeatComponent` rows and check
+`+0x54 == ceil(+0x7C / +0x78)` on every one:
+
+- **all rows satisfy it** ⇒ `+0x54` is computed ⇒ model X ⇒ **Extended = 7**
+- **any row violates it** ⇒ `+0x54` is authored ⇒ model Y possible ⇒ Extended = 3
+
+Not yet run. Until it is, **7 is the better-supported value, not a proven one.**
 
 ---
 
-## 7. FIRE LIMIT formula
+## 7. FIRE LIMIT, conditional on model X
 
 ```
 FIRE LIMIT = ceil(heat.capacity / heat.heat_per_second)
 ```
 
-| heatsink | capacity | heat/s | **FIRE LIMIT** |
-|---|---|---|---|
-| Standard | 100 | 25.0 | **4** |
-| **Extended** | 100 | **14.5** | **7** |
-| Rapid | 100 | 50.0 | **2** |
+| heatsink | capacity | heat/s | FIRE LIMIT (model X) | direct `+0x54` (model Y) |
+|---|---|---|---|---|
+| Standard | 100 | 25.0 | **4** | 4 |
+| **Extended** | 100 | **14.5** | **7** | **3** |
+| Rapid | 100 | 50.0 | **2** | 7 |
 
 **Extended is a high-sustain, low-cooling, fewer-spares trade**: overheats 1.7× slower,
-cools at half rate, and carries one fewer spare.
+cools at half rate, and carries one fewer spare. That part is independent of the open question.
 
 ### 7.1 ⚠️ Unresolved conflict with an earlier in-game observation
 
