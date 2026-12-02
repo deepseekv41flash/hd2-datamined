@@ -126,7 +126,7 @@
 | 类别 | 放什么 | 篇数 |
 |---|---|---:|
 | [`builds/`](docs/builds/) | 每个 build 的总体变化、差异、路线取舍 | 5 |
-| [`engine/`](docs/engine/) | 引擎侧：格式封装、API 面、Lua 运行时、探针、加载器、**有限数量的跨包加载** | 10 |
+| [`engine/`](docs/engine/) | 引擎侧：格式封装（含明文层容器布局）、API 面、Lua 运行时、探针、加载器、**有限数量的跨包加载** | 11 |
 | [`tables/`](docs/tables/) | 数据表与实体库的解码 / 改写 | 24 |
 | [`explosions/`](docs/explosions/) | 爆炸与弹头（玩法层 + 外观层） | 2 |
 | [`boundaries/`](docs/boundaries/) | 被挡住的路：进程内存、虚拟机 | 2 |
@@ -157,6 +157,7 @@
 | 文档 | 一句话 | build |
 |---|---|---|
 | [DLBIN-SEALED-BOX](docs/engine/DLBIN-SEALED-BOX.md) | `.dl_bin` 封装模型：48 B 头 + `crypto_box_seal` + keystream 关系；**§10 用旧 build 转储取密钥** | `25988413` |
+| ★ [DLBIN-CONTAINER-LAYOUT](docs/engine/DLBIN-CONTAINER-LAYOUT-26568081.md) | **明文层容器结构**：`u32 N` + N 个 `LDLD` 对象（24 B 头 + 自声明 payload）/ 55 个文件六种外壳全量分类（43 平铺 · 6 带尾部 · 1 类型前缀 · 1 裸对象 · 4 未判定）/ 尾部 `N×8` 键表 / 两种"看似对其实错"的块数判据 | `26568081` |
 | [ENGINE-API-25988413](docs/engine/ENGINE-API-25988413.md) | 内存路全死之后引擎侧还能读到什么，逐条三态 | `25988413` |
 | [STINGRAY-API-25988413](docs/engine/STINGRAY-API-25988413.md) | 游戏内 `pairs()` 枚举到的 446 个 Stingray 入口 | `25988413` |
 | [LUA-API-25988413](docs/engine/LUA-API-25988413.md) | Lua API 全量面：125 命名空间 / 2,483 成员 | `25988413` |
