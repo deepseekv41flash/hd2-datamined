@@ -7,6 +7,13 @@
 **用到的表**：`generated_weapon_customization_settings.dl_bin`、`generated_entity_deltas.dl_bin`
 **对象武器**：`LAS-22 SHEAR`，`mixId32 = 2112173638`（`0x7DE53646`）
 
+> ★ **2026-12-05 读法更正（影响本文多处名字）**：早前本文把记录 `+0x30` 当"名字偏移"、并"跳过 4 字节"读名字，
+> 结果**名字整体落到下一行**。正确读法是 `+0x00`（名字偏移），且名字前**没有** u32 tag。
+> 已更正：§2 字段表、§2.1 陷阱、新增 §2.2/§2.3（组 ≠ 槽位）、§3 LAS-22 配装、§3.1 散热器家族表、
+> §3.2（结论撤回）、§8.1（**原更正作废，旧文是对的**）。
+> 判据：`+0x30 == align4(+0x00 + len(name) + 1)` 在全部 **252/252** 行成立；
+> 实机旁证：`(Charge).Rapid` ↔ 面板 FIRE LIMIT **2**，与观测一致。
+
 ---
 
 ## 1. 这篇补了什么
@@ -39,32 +46,73 @@
   +0x0C u32   } 三个兄弟哈希（家族分组用；大量记录共用）
   +0x10 u32   }
   +0x14 u32   }
-  +0x30 u64   名字偏移，相对载荷起点
-  +0x38 u64   名字条数（目前恒为 1）
-名字条目   : u32 tag，然后 NUL 结尾的 ASCII
+  +0x00 u64   **名字偏移**，相对载荷起点
+  +0x20 u64   资产/资源 64 位 id（249/252 互不相同）
+  +0x30 u64   **槽位枚举数组**的偏移（见 §2.3）
+  +0x38 u64   槽位数（**恒为 1**，252/252）
+名字条目   : 直接是 NUL 结尾的 ASCII，**前面没有 u32 tag**
+槽位枚举   : u32，取值 1..9；**`槽枚举 = 抓包里的 slots 下标 + 1`**
 ```
+
+> ⚠ **本文 2026-12-05 更正了两处字段标注。** 早前版本把 `+0x30` 当"名字偏移"、
+> 把 `+0x38` 当"名字条数"、并说"名字条目前面有 u32 tag（第 3 组是 5、其余是 4）"——
+> **三处都错了**，且会导致**名字整体落到下一行**。详见 §2.1 与 §2.3。
 
 ### 2.1 两个陷阱
 
 - **option id 在记录 `+8`，不在 `+0`。** 把 id 位置当成行首会让每次读取整体偏 8 字节，
   整张表看起来就像噪声。自检：`(slot_id_offset − data_start) % 88 == 8`。
-- **名字条目前面那个 u32 不是常数。** 第 3 组是 `05 00 00 00`，其余组是 `04 00 00 00`。
-  如果断言 `== 5`，252 条里只会解出 57 条，另外 195 条留空 —— 这正是那种
-  "让人以为这张表解不出来"的假否定。**跳过 4 字节即可，只断言"可打印 ASCII、NUL 结尾"。**
+- ★ **名字在 `+0x00`，不在 `+0x30`；而且名字前面没有 u32 tag。**
+  按 `+0x30` 读名字、再"跳过 4 字节"，会**落到下一行的名字上**——
+  因为 `+0x30` 的值恰好等于 `align4(名字偏移 + 名字长度 + 1)`，即名字串结尾的对齐位置，
+  `+0x30 + 4` 就正好是**下一个字符串**的起点。
 
-### 2.2 组语义（由名字反推）
+  **这个错误的三个典型症状**（都出现过）：
+  - 只有第一组"看起来解得出"，其余大面积读空（早前记成 233/252）；
+  - 某个涂装组"12 条只有 1 条有名字"（因为该组 `+0x30` 恰好 4 字节对齐，偏移一路顺延到越界）；
+  - 散热器三族的名字整体错位一位，被误判成"命名不一致"。
 
-| 组 | 条数 | 含义 | 例 |
-|---|---|---|---|
-| 0 | 97 | 弹药 / 弹种 | `PISTOL-SMG 9x20mm. FULL METAL JACKET` |
-| 3 | 57 | 弹匣 / 散热器 | `Rifle 5,5x50mm. Drum`、`Laser Heatsink (Blaster). Standard` |
-| 4 | 36 | 激光核心（光束类型） | `Laser. Blaster Standard`、`Laser. Blaster Focus` |
-| 5 | 21 | 瞄具 | `TUBE REDDOT 2x LEGACY` |
-| 8 | 19 | 手电 / 杂项 | `Flashlight` |
-| 6 | 12 | 涂装 | `Helldiver Classic Solid` |
+  **正确读法**：`name = ASCII at payload[+0x00]`，读到 NUL 为止，不做任何跳字节。
 
-**解码正确的交叉验证**：在真实抓包里，`slots[4]` 在全部 54 把已装武器上都解出"弹匣/散热器"类的名字。
-槽位下标 → 目录组的对应关系是一致的。
+### 2.2 容器里的"组"≠ 槽位
+
+`.dl_bin` 的 9 个 `LDLD` 组是**容器结构**，一条记录归哪一组由它在哪个对象里决定；
+而**真正决定它属于哪个槽的是记录里的「槽位枚举」**（§2.3）。两者**大多相同但不完全一致**：
+
+| 组 | 条数 | 组内语义 | 组内的槽枚举 |
+|---|---:|---|---|
+| 0 | 97 | 弹药 / 弹种 | **6(82) + 7(15)** ← 一个组跨两个槽 |
+| 1 | 3 | `No Underbarrel` / `No Muzzle` / 1 条 | **1 + 2 + 4** ← 一个组散在三个槽 |
+| 2 | 4 | 复进簧 / 内部件 | 8 |
+| 3 | 57 | 弹匣 / **散热器** | 5 |
+| 4 | 36 | 枪口 muzzle brake + 4 条激光核心 | 4 |
+| 5 | 21 | 瞄具 | 2 |
+| 6 | 12 | 涂装 | 3 |
+| 7 | 3 | 扳机 | 9 |
+| 8 | 19 | 下挂 / 手电 | 1 |
+
+### 2.3 槽位枚举（这才是"槽"的正解）
+
+记录 `+0x30` 指向一个 u32 数组，`+0x38` 是它的长度 —— 实测 **252/252 行的长度都是 1**，
+即每条记录恰属一个槽。取值 1..9：
+
+| 槽枚举 | 抓包 `slots` 下标 | 条数 | 语义 | 例 |
+|---:|---:|---:|---|---|
+| 1 | 0 | 20 | 下挂 / 手电 | `No Underbarrel`、`Laser Sight Flashlight`、`Vertical Grip` |
+| 2 | 1 | 22 | 瞄具 | `TUBE REDDOT 2x`、`HOLOGRAPHIC SIGHT` |
+| 3 | 2 | 12 | 涂装 | `Default`、`Helldiver Classic Solid`、`Forest Camo` |
+| 4 | 3 | 37 | 枪口 / 激光核心 | `8mm. Muzzle brake Custom Adjudicator`、`Laser. Charge Standard` |
+| 5 | 4 | 57 | 弹匣 / 散热器 | `Rifle 5,5x50mm. Drum`、`Laser Heatsink (Charge). Rapid Heatsink` |
+| 6 | 5 | 82 | 弹种 / 弹头 | `PISTOL-SMG 9x20mm. FULL METAL JACKET` |
+| 7 | 6 | 15 | 霰弹替代弹种 | `SHOTGUN 10g. BUCKSHOT ALTERNATE` |
+| 8 | 7 | 4 | 复进簧 | `Recoil Spring Liberator` |
+| 9 | — | 3 | 扳机 | `Progressive Trigger` |
+
+合计 **252**。**`槽枚举 = 抓包 `slots` 下标 + 1`（两组编号差 1，引用时必须写明是哪一套）。**
+
+> **为什么新增 §2.3**：早前本文按"组"讲槽位，能对上大部分武器，但会踩两类边：
+> 弹药组跨 6/7 两个槽、`No Underbarrel`/`No Muzzle` 那三条虽在组 1 却分别属于槽 1/2/4。
+> 想把某把武器的可用选项列全，**必须按槽枚举取，不能按组取**。
 
 ---
 
@@ -72,41 +120,59 @@
 
 真实抓包（`items` = 74）：
 
-| `slots[i]` | id | 名字 |
-|---|---|---|
-| 0 | 3651359518 | `Flashlight` |
-| 1 | 841650739 | `TUBE REDDOT 2x LEGACY` |
-| 2 | 2163992125 | `Helldiver Classic Solid` |
-| 3 | 3596468569 | **`Laser. Blaster Standard`** |
-| 4 | 1393691251 | **`Laser Heatsink (Blaster). Standard`** |
-| 5–7 | 0 | 空 |
+| `slots[i]` | id | 名字 | 槽枚举 |
+|---|---|---|---|
+| 0 | 3651359518 | `Laser Sight Flashlight` | 1 |
+| 1 | 841650739 | `TUBE REDDOT 2x` | 2 |
+| 2 | 2163992125 | **`Default`** | 3 |
+| 3 | 3596468569 | **`Laser. Charge Standard`** | 4 |
+| 4 | 1393691251 | **`Laser Heatsink (Charge). Rapid Heatsink`** | 5 |
+| 5–7 | 0 | 空 | — |
 
 `modes = [0,2,2,0]`，`activeIndex = 0`。
 
-### 3.1 激光散热器家族
+> **自洽性**：激光核心与散热器**同属 `(Charge)` 族**。
+> （早前记为 `Laser. Blaster Standard` + `(Charge).Rapid` —— 跨族，那是名字读偏一行造成的假象，见 §2.1。）
+> 实机旁证：`(Charge).Rapid` 对应面板 **FIRE LIMIT = 2**，与观测一致。
 
-| 家族 | Standard | Improved Heatcapacity / **Extended** | Improved Cooldown / **Rapid** |
+### 3.1 激光散热器家族（**已按 `+0x00` 重读，早前这张表整体错位一行**）
+
+| 家族 | Standard | Extended / Improved Heatcapacity | Rapid / Improved Cooldown |
 |---|---|---|---|
-| `Laser Heatsink. Medium` | 1329537565 | 4090552121 | 4191776064 |
-| `Laser Heatsink (Charge)` | 2272725875 | **1450370231（Extended）** | **1023838150（Rapid）** |
-| `Laser Heatsink (Blaster)` | **1393691251** | **968619308** | 2276900410 |
+| `Laser Heatsink. Medium` | 4090552121 | 4191776064 | 2272725875 |
+| `Laser Heatsink (Charge)` | 1450370231 | 1023838150 | 1393691251 |
+| `Laser Heatsink (Blaster)` | 968619308 | 2276900410 | 1681023692 |
 
-> **同一个显示名存在重复 id**（`Medium` 还有第二套；`(Charge).Extended` 还出现 `292456975`）。
-> **不要按名字判等。**
+三族 × 三档 = **9 条**，就是槽 5 里全部 `Laser Heatsink` 记录。
 
-### 3.2 散热器家族**不**锁死在激光核心上
+> ⚠ 早前版本每个 id 都往左（更小编号方向）错了一位，例如把 `1329537565` 记成
+> `Medium Standard` —— 它其实是 **`RIFLE Drake. Short`**（步枪弹匣，槽枚举 5 里的弹匣侧）。
+> **第二/三档的显示名在各族里不统一**（Charge 族叫 Extended/Rapid，Medium/Blaster 族叫
+> Improved Heatcapacity/Improved Cooldown），所以**不能按名字判档，只能按族内顺序。**
 
-`generated_entities` 把默认配装存成 `(1 起算的槽位, option id)` 对：
+### 3.2 ⚠「散热器家族不锁死在激光核心上」—— **本节结论已撤回，待重验**
+
+本节原先的论据是：某组默认配装把 `Laser. Blaster Standard`（核心）和 `(Charge).Extended`（散热器）配在一起，
+于是断言"核心族与散热器族可以跨"，并说"(Blaster)/(Charge)/(Medium) 只是命名习惯"。
+
+**这个论据建立在错位的名字上（见 §2.1）。** 按 `+0x00` 重读后，那组配装其实是
+**`Laser. Charge Standard` 核心 + `(Charge)` 族散热器 —— 同族**，不是跨族。
+⇒ 本节结论**目前没有任何证据支持**，撤回。
+
+**已复核的部分**（直接从 `generated_entities` 读 `(1 起算槽位, option id)` 对）：
 
 ```
-@0x1B2B224   slot4 = Laser. Blaster Focus      slot5 = HS(Blaster). ImpHeat
-@0x1B2660C   slot4 = Laser. Blaster Standard   slot5 = HS(Charge).  Extended
+@0x1B2B224   slot5 = 968619308  (Laser Heatsink (Blaster). Standard)
+             slot3 = 2163992125 (Default，涂装)
+@0x1B2660C   slot5 = 1450370231 (Laser Heatsink (Charge). Standard Heatsink)
+             slot3 = 2163992125 (Default，涂装)
 ```
 
-`@0x1B2660C` 这组预设带着手电 `3651359518` + 瞄具 `841650739` + 涂装 `2163992125`
-—— 这个三元组**在 74 把武器里只匹配一把：`mixId 2112173638`（LAS-22）**。
-⇒ `Laser. Blaster Standard` + `(Charge). Extended Heatsink` 是**表里真实写下的**、
-针对 LAS-22 的组合。`(Blaster)` / `(Charge)` / `(Medium)` 只是命名习惯，**不是硬约束**。
+**未判定**：原节还说"这两组里带手电 3651359518 + 瞄具 841650739 + 涂装 2163992125 的三元组
+在 74 把武器里只匹配 LAS-22"。我这轮在这两个偏移处**只读到 2 对**（slot5 与 slot3），
+没读到那三元组 ⇒ 该断言的读法未复现。**若要用它做武器识别，需要重新定位并给出可复现的偏移。**
+
+（散热器族与核心是否真能跨，与本 build 做配件实验无关，标为待重验，不阻塞 §7 的 FIRE LIMIT。）
 
 ---
 
@@ -247,19 +313,25 @@ Rapid 在三个轴上都往反方向走。
 
 ## 8. 对早前公开文档的更正
 
-### 8.1 配件表整体错开了一条记录
+### 8.1 ~~配件表整体错开了一条记录~~ —— **本条更正作废，旧文是对的**
 
-早前文档 [`LAS22-SHEAR-DATA-26568081.md`](../cases/LAS22-SHEAR-DATA-26568081.md) 把散热器选项列在字节位置
-`0x4100 / 0x4158 / 0x41B0`，标为 Standard / Extended / Rapid。那些位置是 **id 所在处**
-（`record_start + 8`），而且那张表**迟了一条记录**才开始。这些位置实际是：
+> **2026-12-05 二次更正**：本节原先指控
+> [`LAS22-SHEAR-DATA-26568081.md`](../cases/LAS22-SHEAR-DATA-26568081.md) 的散热器表"整体迟了一条记录"。
+> **这个指控是错的，撤回。** 它是本文早前按 `+0x30+4` 读名字（整体落到下一行，见 §2.1）造成的，
+> 拿错位的名字去否定正确的旧文。
 
-| 旧文说 | 该位置的 id | 实际名字 |
+按 `+0x00` 重读，旧文那三个位置**标签与 id 全部正确**：
+
+| 旧文说 | 该位置的 id | 实际名字（`+0x00`） |
 |---|---|---|
-| Standard `0x4100` | 1450370231 | `Laser Heatsink (Charge). Extended Heatsink` |
-| Extended `0x4158` | 1023838150 | `Laser Heatsink (Charge). Rapid Heatsink` |
-| Rapid `0x41B0` | 1393691251 | `Laser Heatsink (Blaster). Standard` |
+| Standard `0x4100` | 1450370231 | `Laser Heatsink (Charge). Standard Heatsink` ✓ |
+| Extended `0x4158` | 1023838150 | `Laser Heatsink (Charge). Extended Heatsink` ✓ |
+| Rapid `0x41B0` | 1393691251 | `Laser Heatsink (Charge). Rapid Heatsink` ✓ |
 
-⇒ 那张表里**每一个标签都偏了一个选项**，并且 **`0x5672E4B7 = Standard Heatsink` 是错的 —— 它是 Extended。**
+并且 **`0x5672E4B7 = Standard Heatsink` 也是对的**（= 1450370231），不是本文早前说的 "Extended"。
+
+⇒ 旧文 `LAS22-SHEAR-DATA` 的这张表**无需修正**。本文 §8.1 的原始版本是**一次假更正**，
+原因与 §2.1 同名：**名字读在 `+0x30+4` 上，整体落到下一行**。
 
 ### 8.2 哪些还站着、哪些倒了
 
@@ -268,8 +340,8 @@ Rapid 在三个轴上都往反方向走。
 | 三组热参数块 (5, 14.5, 7.5, 2, 100, 300, 500) / (9, 50, …) / (6, 25, …) | ✅ 正确 |
 | `@0x2AD45`（5 / 14.5）不匹配 Standard | ✅ 正确 —— 它是第三组配置 |
 | ability 2877 / 2878 是通用过热能力，不是 LAS-22 专属 | ✅ 合理，未被否证 |
-| 选项 id ↔ 名字（§8.1 那张表） | ❌ 整体错开一条记录 |
-| `0x5672E4B7 = Standard Heatsink` | ❌ 它是 Extended |
+| 选项 id ↔ 名字（旧文那张散热器表） | ✅ **正确**（本文 §8.1 早前的否定是假更正，已撤回） |
+| `0x5672E4B7 = Standard Heatsink` | ✅ **正确**（= 1450370231） |
 | 「Extended 面板也显示 004」 | ⚠️ 不可靠，见 §7 |
 
 ---
