@@ -1,5 +1,21 @@
 # Booster 线收口（build `26251122` / 表 `26088801`）
 
+<!-- BUILD-REFRESH:26926980 -->
+> **build `26926980` 复核块** · 自动生成（`tools/doc_refresh.py`），改数值请改正文不要改这里
+>
+> 本文数值取自 **26088801**。下面这些是它依赖的表，在当前 build 上的实测状态：
+>
+> | 表 | 明文字节 | 当前几何 | 与上一 build |
+> |---|---:|---|---|
+> | `generated_entities` | 48,884,826 | 279 个组件块 | ✓ 整表变了，但本文提到的组件 stride 未变 |
+> | `generated_environment_settings` | 10,962 | 17 组 · 17 行 × 576 B · 尾块 758 B | ◆ (10,962 → 10,962) |
+> | `generated_weather_settings` | 164,380 | 184 组 · 190 行 × 656 B · 尾块 35,320 B | ◆ (162,908 → 164,380) |
+>
+> **有 2 张依赖表已变** ⇒ 引用这些表的几何 / 行号 / 行 id 必须按新 build 重取；其余结论不受影响。
+>
+> 全库几何口径见 [`TABLE-GEOMETRY-26926980`](TABLE-GEOMETRY-26926980.md)；逐篇状态见 [`BUILD-26926980-REFRESH`](BUILD-26926980-REFRESH.md)
+<!-- /BUILD-REFRESH -->
+
 > **一句话**：Booster 的定义不在 `generated_*.dl_bin`，而在 `game.dll` 的 21 行硬编码表
 > （`0x2CB4840`，步长 `0x38`）；每行 = `itemId` + **granted StratagemType（`+0x04`）** +
 > **调谐标量（`+0x08`，f32）** + 10 个 locid。**表里没有指针**——标量由代码消费，最终**落到**

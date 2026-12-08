@@ -1,5 +1,21 @@
 # 武器配件目录 & 激光散热器参数 — build `26568081`
 
+<!-- BUILD-REFRESH:26926980 -->
+> **build `26926980` 复核块** · 自动生成（`tools/doc_refresh.py`），改数值请改正文不要改这里
+>
+> 本文数值取自 **26568081**。下面这些是它依赖的表，在当前 build 上的实测状态：
+>
+> | 表 | 明文字节 | 当前几何 | 与上一 build |
+> |---|---:|---|---|
+> | `generated_entities` | 48,884,826 | 279 个组件块 | ✓ 整表变了，但本文提到的组件 stride 未变 |
+> | `generated_entity_deltas` | 362,608 | 1 组 · 4,532 行 × 80 B · 尾块 20 B | ◆ (352,345 → 362,608) |
+> | `generated_weapon_customization_settings` | 31,056 | 9 组 · 254 行 × 88 B · 尾块 8,340 B | ◆ (30,824 → 31,056) |
+>
+> **有 2 张依赖表已变** ⇒ 引用这些表的几何 / 行号 / 行 id 必须按新 build 重取；其余结论不受影响。
+>
+> 全库几何口径见 [`TABLE-GEOMETRY-26926980`](TABLE-GEOMETRY-26926980.md)；逐篇状态见 [`BUILD-26926980-REFRESH`](BUILD-26926980-REFRESH.md)
+<!-- /BUILD-REFRESH -->
+
 **状态**：三种激光散热器的热参数 ✅ **已全部解明**（本文取代 2026-12-02 那份"参数未验证"的更正）。
 **面板 FIRE LIMIT 已定案**：Standard **4** / **Extended 7** / Rapid **2**，来自
 `ceil(capacity / heat_per_second)`。`+0x54` 是每武器手工填写的值，**不是**面板显示值 ——

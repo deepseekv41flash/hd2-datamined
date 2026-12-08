@@ -1,5 +1,89 @@
 # 全表字典 · build 25988413（只读）
 
+<!-- BUILD-REFRESH:26926980 -->
+> **build `26926980` 复核块** · 自动生成（`tools/doc_refresh.py`），改数值请改正文不要改这里
+>
+> 本文数值取自 **25988413**。下面这些是它依赖的表，在当前 build 上的实测状态：
+>
+> | 表 | 明文字节 | 当前几何 | 与上一 build |
+> |---|---:|---|---|
+> | `generated_add_resource_dependencies` | 196 | 2 组 · 7 行 × 16 B | ◆ (180 → 196) |
+> | `generated_animation_event_trigger_settings` | 175,052 | 1 组 · 221 行 × 24 B · 尾块 169,704 B | ◆ (165,068 → 175,052) |
+> | `generated_arc_settings` | 1,708 | 1 组 · 16 行 × 104 B | ◆ (1,708 → 1,708) |
+> | `generated_beam_settings` | 3,884 | 1 组 · 32 行 × 120 B | ◆ (3,404 → 3,884) |
+> | `generated_body_settings` | 116 | 2 组 · 2 行 × 32 B | ✓ sha256 未变 |
+> | `generated_candidate_descs` | 812 | 1 组 · 12 行 × 40 B · 尾块 288 B | ✓ sha256 未变 |
+> | `generated_collision_event_settings` | 14,444 | 1 组 · 180 行 × 80 B | ✓ sha256 未变 |
+> | `generated_corporation_logos` | 364 | 1 组 · 8 行 × 40 B | ✓ sha256 未变 |
+> | `generated_credits_settings` | 368,228 | 1 组 · 4,515 行 × 64 B · 尾块 79,224 B | ✓ sha256 未变 |
+> | `generated_customization_armor_sets` | 460,916 | 434 组 · 6,934 行 × 64 B · 尾块 6,720 B | ◆ (453,204 → 460,916) |
+> | `generated_customization_passive_bonuses` | 4,112 | 34 组 · 41 行 × 56 B · 尾块 996 B | ◆ (4,016 → 4,112) |
+> | `generated_damage_settings` | 57,472 | 2 组 · 683 行 × 84 B（主组 DamageSettings） | ◆ (50,336 → 57,472) |
+> | `generated_destruction_settings` | 1,689,804 | 1693 组 · 8,206 行 × 168 B（主组 DestructionSettings） · 尾块 139,280 B | ◆ (1,643,910 → 1,689,804) |
+> | `generated_distant_war_effect_settings` | 1,588 | 8 组 · 28 行 × 48 B · 尾块 48 B | ◆ (1,468 → 1,588) |
+> | `generated_entities` | 48,884,826 | 279 个组件块 | ◆ (47,259,396 → 48,884,826) |
+> | `generated_entity_deltas` | 362,608 | 1 组 · 4,532 行 × 80 B · 尾块 20 B | ◆ (352,345 → 362,608) |
+> | `generated_environment_settings` | 10,962 | 17 组 · 17 行 × 576 B · 尾块 758 B | ◆ (10,962 → 10,962) |
+> | `generated_explosion_settings` | 71,548 | 1 组 · 445 行 × 152 B · 尾块 3,864 B | ◆ (68,156 → 71,548) |
+> | `generated_font_lookup` | 604 | 6 组 · 19 行 × 24 B | ✓ sha256 未变 |
+> | `generated_font_settings` | 5,980 | 6 组 · 50 行 × 112 B · 尾块 232 B | ✓ sha256 未变 |
+> | `generated_galactic_presence_settings` | 161,392 | 142 组 · 142 行 × 1000 B · 尾块 14,844 B | ◆ (155,853 → 161,392) |
+> | `generated_generation_settings` | 50,476 | 1 组 · 106 行 × 472 B · 尾块 416 B | ◆ (10,396 → 50,476) |
+> | `generated_hit_effect_settings` | 84,860 | 1 组 · 1,767 行 × 48 B | ◆ (72,620 → 84,860) |
+> | `generated_language_settings` | 3,948 | 1 组 · 15 行 × 208 B · 尾块 784 B | ✓ sha256 未变 |
+> | `generated_layer_package_indirection_settings` | 108 | 1 组 · 5 行 × 16 B | ✓ sha256 未变 |
+> | `generated_location_groups` | 418,110 | 13 组 · 7,454 行 × 56 B · 尾块 370 B | ◆ (397,106 → 418,110) |
+> | `generated_modifier_settings` | 1,764 | 15 组 · 52 行 × 24 B · 尾块 32 B | ✓ sha256 未变 |
+> | `generated_planet_color_set_settings` | 1,964 | 1 组 · 30 行 × 64 B | ✓ sha256 未变 |
+> | `generated_planet_data` | 373,044 | 438 组 · 438 行 × 632 B · 尾块 82,208 B | ◆ (369,540 → 373,044) |
+> | `generated_planet_override_settings` | 37,298 | 13 组 · 44 行 × 40 B · 尾块 35,014 B | ◆ (35,474 → 37,298) |
+> | `generated_planet_region_settings` | 61,485 | 369 组 · 369 行 × 128 B · 尾块 2,441 B | ✓ sha256 未变 |
+> | `generated_planet_territory_graphs` | 1,574,628 | 11 组 · 28,105 行 × 56 B · 尾块 480 B | ✓ sha256 未变 |
+> | `generated_planet_types_settings` | 16,844 | 1 组 · 88 行 × 24 B · 尾块 14,688 B | ✓ sha256 未变 |
+> | `generated_policy_settings` | 480 | 1 组 · 14 行 × 32 B · 尾块 4 B | ✓ sha256 未变 |
+> | `generated_projectile_settings` | 101,500 | 1 组 · 373 行 × 272 B | ◆ (96,604 → 101,500) |
+> | `generated_region_settings` | 3,182,383 | 83 组 · 182 行 × 64 B（主组 GenerationRegionGroup） · 尾块 255 B | ◆ (259,627 → 3,182,383) |
+> | `generated_resource_swap` | 24 | 0 组 | ✓ sha256 未变 |
+> | `generated_route_settings` | 436 | 3 组 · 3 行 × 112 B | ✓ sha256 未变 |
+> | `generated_satellite_groups` | 83,413 | 36 组 · 3,429 行 × 24 B · 尾块 249 B | ◆ (83,413 → 83,413) |
+> | `generated_scenario_settings` | 8,092 | 39 组 · 149 行 × 48 B | ✓ sha256 未变 |
+> | `generated_sky_settings` | 12,484 | 40 组 · 480 行 × 24 B | ✓ sha256 未变 |
+> | `generated_solar_system_settings` | 91,764 | 1 组 · 3,822 行 × 24 B · 尾块 8 B | ✓ sha256 未变 |
+> | `generated_stamp_settings` | 682,348 | 1 组 · 4,096 行 × 112 B · 尾块 223,556 B | ◆ (678,124 → 682,348) |
+> | `generated_status_effect_settings` | 14,464 | 2 组 · 75 行 × 160 B（主组 StatusEffectSettings） · 尾块 1,140 B | ◆ (14,020 → 14,464) |
+> | `generated_stratagem_settings` | 78,312 | 14 组 · 167 行 × 392 B · 尾块 12,284 B | ◆ (82,376 → 78,312) |
+> | `generated_stratagem_upgrade_settings` | 133 | 1 组 · 1 行 × 64 B · 尾块 25 B | ✓ sha256 未变 |
+> | `generated_surface_effect_settings` | 317,004 | 1 组 · 7,924 行 × 40 B | ◆ (305,804 → 317,004) |
+> | `generated_unit_customization_settings` | 24,792 | 12 组 · 377 行 × 64 B · 尾块 372 B | ◆ (27,744 → 24,792) |
+> | `generated_unit_effect_settings` | 72,436 | 1 组 · 488 行 × 112 B · 尾块 17,736 B | ◆ (63,004 → 72,436) |
+> | `generated_video_flow_settings` | 1,940 | 1 组 · 59 行 × 32 B · 尾块 24 B | ✓ sha256 未变 |
+> | `generated_video_ui_settings` | 1,124 | 1 组 · 9 行 × 120 B | ✓ sha256 未变 |
+> | `generated_weapon_customization_settings` | 31,056 | 9 组 · 254 行 × 88 B · 尾块 8,340 B | ◆ (30,824 → 31,056) |
+> | `generated_weather_color_set_settings` | 25,916 | 1 组 · 132 行 × 196 B | ✓ sha256 未变 |
+> | `generated_weather_settings` | 164,380 | 184 组 · 190 行 × 656 B · 尾块 35,320 B | ◆ (162,908 → 164,380) |
+> | `generated_zone_data` | 505,524 | 87 组 · 421 行 × 1064 B · 尾块 44,253 B | ◆ (518,478 → 505,524) |
+>
+> ★ **组件步长变了**：本文里这几个组件的字段偏移图**已失效**，要按新 stride 重取
+>
+> - `VehicleComponentData` 3704 → 3712
+> - `ShieldComponentData` 344 → 296
+> - `InteractableMinigameComponentData` 10432 → 14064
+> - `WeaponLinkerComponentData` 12 → 20
+> - `ObjectiveCarryComponentData` 128 → 152
+> - `BombardmentComponentData` 192 → 216
+> - `HealthComponentData` 22096 → 22072
+> - `WeaponDataComponentData` 1240 → 1272
+> - `InteractableComponentData` 1104 → 1136
+> - `ThrowableComponentData` 360 → 400
+> - `MeleeWeaponComponentData` 192 → 224
+> - `MountComponentData` 120 → 128
+> - `AiEnemyComponentData` 736 → 744
+>
+> **有 31 张依赖表已变** ⇒ 引用这些表的几何 / 行号 / 行 id 必须按新 build 重取；其余结论不受影响。
+>
+> 全库几何口径见 [`TABLE-GEOMETRY-26926980`](TABLE-GEOMETRY-26926980.md)；逐篇状态见 [`BUILD-26926980-REFRESH`](BUILD-26926980-REFRESH.md)
+<!-- /BUILD-REFRESH -->
+
 > 这份文档回答一件事：**这个 build 的数据表都有什么、每张表长什么样、字段在哪个偏移。**
 > 不涉及改游戏。重新生成所需的 `recipient.sk` 见 [SEALED-BOX-KEYSTREAM §1](../cases/SEALED-BOX-KEYSTREAM-26568081.md)——**密钥已在仓库内公开**（见 §用法）。
 

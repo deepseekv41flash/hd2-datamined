@@ -1,0 +1,2515 @@
+{
+ "old": "26568081",
+ "new": "26926980",
+ "tool": "tools/component_geometry_diff.py",
+ "counts": {
+  "same": 148,
+  "changed": 124,
+  "added": 5,
+  "gone": 1
+ },
+ "components": [
+  {
+   "type_id": "0x1DDF9A2D",
+   "component": null,
+   "status": "gone",
+   "old_stride": 32,
+   "old_rows": 1,
+   "new_stride": null,
+   "new_rows": null
+  },
+  {
+   "type_id": "0x295933BE",
+   "component": null,
+   "status": "same",
+   "old_stride": 32,
+   "old_rows": 1,
+   "new_stride": 32,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0x2CDEC6D5",
+   "component": null,
+   "status": "same",
+   "old_stride": 100,
+   "old_rows": 1,
+   "new_stride": 100,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0x3A242F14",
+   "component": null,
+   "status": "added",
+   "old_stride": null,
+   "old_rows": null,
+   "new_stride": 16,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0x430CA328",
+   "component": null,
+   "status": "same",
+   "old_stride": 16,
+   "old_rows": 1,
+   "new_stride": 16,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0x5977FCD0",
+   "component": null,
+   "status": "added",
+   "old_stride": null,
+   "old_rows": null,
+   "new_stride": 88,
+   "new_rows": 2
+  },
+  {
+   "type_id": "0x65AC9C45",
+   "component": null,
+   "status": "added",
+   "old_stride": null,
+   "old_rows": null,
+   "new_stride": 72,
+   "new_rows": 2
+  },
+  {
+   "type_id": "0x6A773559",
+   "component": null,
+   "status": "added",
+   "old_stride": null,
+   "old_rows": null,
+   "new_stride": 96,
+   "new_rows": 2
+  },
+  {
+   "type_id": "0x88630F9F",
+   "component": null,
+   "status": "same",
+   "old_stride": 12,
+   "old_rows": 2,
+   "new_stride": 12,
+   "new_rows": 2
+  },
+  {
+   "type_id": "0xC447C45B",
+   "component": "AbilityComponentData",
+   "status": "changed",
+   "old_stride": 32,
+   "old_rows": 994,
+   "new_stride": 32,
+   "new_rows": 1026
+  },
+  {
+   "type_id": "0xFF931C65",
+   "component": "AbilityWeaponComponentData",
+   "status": "changed",
+   "old_stride": 88,
+   "old_rows": 9,
+   "new_stride": 88,
+   "new_rows": 10
+  },
+  {
+   "type_id": "0x5FEF63C4",
+   "component": "AiCharacterComponentData",
+   "status": "changed",
+   "old_stride": 80,
+   "old_rows": 201,
+   "new_stride": 80,
+   "new_rows": 202
+  },
+  {
+   "type_id": "0x6A470FF6",
+   "component": "AiCoverComponentData",
+   "status": "same",
+   "old_stride": 1,
+   "old_rows": 15,
+   "new_stride": 1,
+   "new_rows": 15
+  },
+  {
+   "type_id": "0x9D0EEFB5",
+   "component": "AiEnemyComponentData",
+   "status": "changed",
+   "old_stride": 736,
+   "old_rows": 160,
+   "new_stride": 744,
+   "new_rows": 161
+  },
+  {
+   "type_id": "0xBC152677",
+   "component": "AiSpawnerComponentData",
+   "status": "same",
+   "old_stride": 196,
+   "old_rows": 33,
+   "new_stride": 196,
+   "new_rows": 33
+  },
+  {
+   "type_id": "0x7190BFE5",
+   "component": "AiSquadBehaviorComponentData",
+   "status": "changed",
+   "old_stride": 4,
+   "old_rows": 21,
+   "new_stride": 4,
+   "new_rows": 22
+  },
+  {
+   "type_id": "0x9A86F255",
+   "component": "AiSquadComponentData",
+   "status": "changed",
+   "old_stride": 112,
+   "old_rows": 21,
+   "new_stride": 112,
+   "new_rows": 22
+  },
+  {
+   "type_id": "0x4D1C820D",
+   "component": "AiSquadMemberComponentData",
+   "status": "changed",
+   "old_stride": 12,
+   "old_rows": 151,
+   "new_stride": 12,
+   "new_rows": 153
+  },
+  {
+   "type_id": "0xCD37C5EF",
+   "component": "AirborneNavigationComponentData",
+   "status": "same",
+   "old_stride": 140,
+   "old_rows": 1,
+   "new_stride": 140,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0x4856D42D",
+   "component": "AnimationComponentData",
+   "status": "changed",
+   "old_stride": 112,
+   "old_rows": 770,
+   "new_stride": 112,
+   "new_rows": 806
+  },
+  {
+   "type_id": "0xB87BA9ED",
+   "component": "ArcWeaponComponentData",
+   "status": "same",
+   "old_stride": 80,
+   "old_rows": 11,
+   "new_stride": 80,
+   "new_rows": 11
+  },
+  {
+   "type_id": "0xBCF41716",
+   "component": "AttachableComponentData",
+   "status": "changed",
+   "old_stride": 64,
+   "old_rows": 812,
+   "new_stride": 64,
+   "new_rows": 842
+  },
+  {
+   "type_id": "0x4CCBAD23",
+   "component": "AttackPatternComponentData",
+   "status": "same",
+   "old_stride": 2176,
+   "old_rows": 1,
+   "new_stride": 2176,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0x40EF204C",
+   "component": "AvatarComponentData",
+   "status": "changed",
+   "old_stride": 852,
+   "old_rows": 2,
+   "new_stride": 852,
+   "new_rows": 3
+  },
+  {
+   "type_id": "0x58F77754",
+   "component": "BackblastComponentData",
+   "status": "same",
+   "old_stride": 64,
+   "old_rows": 22,
+   "new_stride": 64,
+   "new_rows": 22
+  },
+  {
+   "type_id": "0x49B8E93D",
+   "component": "BackpackComponentData",
+   "status": "same",
+   "old_stride": 1,
+   "old_rows": 35,
+   "new_stride": 1,
+   "new_rows": 35
+  },
+  {
+   "type_id": "0xF0721C2C",
+   "component": "BeamWeaponComponentData",
+   "status": "changed",
+   "old_stride": 120,
+   "old_rows": 24,
+   "new_stride": 120,
+   "new_rows": 27
+  },
+  {
+   "type_id": "0xBA9B803D",
+   "component": "BehaviorComponentData",
+   "status": "changed",
+   "old_stride": 12,
+   "old_rows": 994,
+   "new_stride": 12,
+   "new_rows": 1024
+  },
+  {
+   "type_id": "0xCEC9F0BE",
+   "component": "BoidsComponentData",
+   "status": "changed",
+   "old_stride": 152,
+   "old_rows": 23,
+   "new_stride": 152,
+   "new_rows": 24
+  },
+  {
+   "type_id": "0xCDBC43D8",
+   "component": "BombardmentComponentData",
+   "status": "changed",
+   "old_stride": 192,
+   "old_rows": 24,
+   "new_stride": 216,
+   "new_rows": 25
+  },
+  {
+   "type_id": "0x170FB1F3",
+   "component": "BugholeComponentData",
+   "status": "same",
+   "old_stride": 40,
+   "old_rows": 2,
+   "new_stride": 40,
+   "new_rows": 2
+  },
+  {
+   "type_id": "0xCDAD06D7",
+   "component": "BuoyancyComponentData",
+   "status": "same",
+   "old_stride": 232,
+   "old_rows": 9,
+   "new_stride": 232,
+   "new_rows": 9
+  },
+  {
+   "type_id": "0x7B3743C5",
+   "component": "BurrowerComponentData",
+   "status": "same",
+   "old_stride": 24,
+   "old_rows": 3,
+   "new_stride": 24,
+   "new_rows": 3
+  },
+  {
+   "type_id": "0xD951E7FB",
+   "component": "CarryEffectComponentData",
+   "status": "same",
+   "old_stride": 20,
+   "old_rows": 5,
+   "new_stride": 20,
+   "new_rows": 5
+  },
+  {
+   "type_id": "0x7655097B",
+   "component": "CharacterNameComponentData",
+   "status": "changed",
+   "old_stride": 16,
+   "old_rows": 91,
+   "new_stride": 16,
+   "new_rows": 93
+  },
+  {
+   "type_id": "0x3B2D0596",
+   "component": "CharacterTemplateComponentData",
+   "status": "same",
+   "old_stride": 20,
+   "old_rows": 37,
+   "new_stride": 20,
+   "new_rows": 37
+  },
+  {
+   "type_id": "0x55943E70",
+   "component": "CharacterVoiceComponentData",
+   "status": "changed",
+   "old_stride": 4,
+   "old_rows": 4,
+   "new_stride": 4,
+   "new_rows": 5
+  },
+  {
+   "type_id": "0xD298697B",
+   "component": "CollisionEventComponentData",
+   "status": "changed",
+   "old_stride": 32,
+   "old_rows": 482,
+   "new_stride": 32,
+   "new_rows": 527
+  },
+  {
+   "type_id": "0x8D6AB103",
+   "component": "CommanderComponentData",
+   "status": "same",
+   "old_stride": 1,
+   "old_rows": 4,
+   "new_stride": 1,
+   "new_rows": 4
+  },
+  {
+   "type_id": "0x3A2D57AB",
+   "component": "ConvoyComponentData",
+   "status": "same",
+   "old_stride": 12,
+   "old_rows": 1,
+   "new_stride": 12,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0xC2D64A76",
+   "component": "CorpseDecayerComponentData",
+   "status": "changed",
+   "old_stride": 8,
+   "old_rows": 59,
+   "new_stride": 8,
+   "new_rows": 64
+  },
+  {
+   "type_id": "0x333C9A62",
+   "component": "CurveNavigationComponentData",
+   "status": "same",
+   "old_stride": 752,
+   "old_rows": 1,
+   "new_stride": 752,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0x3229300B",
+   "component": "DamagePropagatorComponentData",
+   "status": "same",
+   "old_stride": 4,
+   "old_rows": 13,
+   "new_stride": 4,
+   "new_rows": 13
+  },
+  {
+   "type_id": "0x8FFD7D61",
+   "component": "DamageZoneShieldComponentData",
+   "status": "same",
+   "old_stride": 4992,
+   "old_rows": 7,
+   "new_stride": 4992,
+   "new_rows": 7
+  },
+  {
+   "type_id": "0x55A1FCF4",
+   "component": "DangerWarningComponentData",
+   "status": "changed",
+   "old_stride": 12,
+   "old_rows": 33,
+   "new_stride": 12,
+   "new_rows": 34
+  },
+  {
+   "type_id": "0x3AADA8B5",
+   "component": "DecorationComponentData",
+   "status": "same",
+   "old_stride": 640,
+   "old_rows": 1,
+   "new_stride": 640,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0xC435BA85",
+   "component": "DepositComponentData",
+   "status": "same",
+   "old_stride": 152,
+   "old_rows": 31,
+   "new_stride": 152,
+   "new_rows": 31
+  },
+  {
+   "type_id": "0xD3DCCD37",
+   "component": "DestructibleComponentData",
+   "status": "changed",
+   "old_stride": 1,
+   "old_rows": 299,
+   "new_stride": 1,
+   "new_rows": 303
+  },
+  {
+   "type_id": "0xFF67A367",
+   "component": "DetectorComponentData",
+   "status": "changed",
+   "old_stride": 24,
+   "old_rows": 321,
+   "new_stride": 24,
+   "new_rows": 329
+  },
+  {
+   "type_id": "0xA7813546",
+   "component": "DisplacementComponentData",
+   "status": "same",
+   "old_stride": 632,
+   "old_rows": 2,
+   "new_stride": 632,
+   "new_rows": 2
+  },
+  {
+   "type_id": "0x90617ECA",
+   "component": "DormancyComponentData",
+   "status": "same",
+   "old_stride": 12,
+   "old_rows": 14,
+   "new_stride": 12,
+   "new_rows": 14
+  },
+  {
+   "type_id": "0x726A4F6B",
+   "component": "DrownableComponentData",
+   "status": "changed",
+   "old_stride": 64,
+   "old_rows": 61,
+   "new_stride": 64,
+   "new_rows": 63
+  },
+  {
+   "type_id": "0x606773AA",
+   "component": "DynamicLightComponentData",
+   "status": "same",
+   "old_stride": 12,
+   "old_rows": 11,
+   "new_stride": 12,
+   "new_rows": 11
+  },
+  {
+   "type_id": "0x556FF68B",
+   "component": "EagleComponentData",
+   "status": "changed",
+   "old_stride": 336,
+   "old_rows": 12,
+   "new_stride": 336,
+   "new_rows": 22
+  },
+  {
+   "type_id": "0x86B6558B",
+   "component": "EagleSpawnerComponentData",
+   "status": "same",
+   "old_stride": 24,
+   "old_rows": 3,
+   "new_stride": 24,
+   "new_rows": 3
+  },
+  {
+   "type_id": "0x604434C9",
+   "component": "EffectReferenceComponentData",
+   "status": "changed",
+   "old_stride": 3912,
+   "old_rows": 693,
+   "new_stride": 3912,
+   "new_rows": 727
+  },
+  {
+   "type_id": "0x18213903",
+   "component": "EffectSwitcherComponentData",
+   "status": "same",
+   "old_stride": 128,
+   "old_rows": 1,
+   "new_stride": 128,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0xE6F05120",
+   "component": "EncounterComponentData",
+   "status": "same",
+   "old_stride": 32,
+   "old_rows": 1,
+   "new_stride": 32,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0x8A40FE2F",
+   "component": "EncyclopediaEntryComponentData",
+   "status": "changed",
+   "old_stride": 56,
+   "old_rows": 675,
+   "new_stride": 56,
+   "new_rows": 699
+  },
+  {
+   "type_id": "0x1E232357",
+   "component": "EnemyPackageComponentData",
+   "status": "changed",
+   "old_stride": 32,
+   "old_rows": 160,
+   "new_stride": 32,
+   "new_rows": 162
+  },
+  {
+   "type_id": "0xB553A0C7",
+   "component": "EntityBindComponentData",
+   "status": "changed",
+   "old_stride": 4,
+   "old_rows": 90,
+   "new_stride": 4,
+   "new_rows": 91
+  },
+  {
+   "type_id": "0x0B14A058",
+   "component": "EnvironmentalEffectTagComponentData",
+   "status": "same",
+   "old_stride": 8,
+   "old_rows": 12,
+   "new_stride": 8,
+   "new_rows": 12
+  },
+  {
+   "type_id": "0xD3691209",
+   "component": "EnvironmentalHazardComponentData",
+   "status": "same",
+   "old_stride": 20,
+   "old_rows": 13,
+   "new_stride": 20,
+   "new_rows": 13
+  },
+  {
+   "type_id": "0x5357A825",
+   "component": "EquipmentComponentData",
+   "status": "changed",
+   "old_stride": 232,
+   "old_rows": 352,
+   "new_stride": 232,
+   "new_rows": 362
+  },
+  {
+   "type_id": "0xF09A02C2",
+   "component": "EquipmentShowcaseComponentData",
+   "status": "changed",
+   "old_stride": 88,
+   "old_rows": 171,
+   "new_stride": 88,
+   "new_rows": 175
+  },
+  {
+   "type_id": "0x8539C820",
+   "component": "ExpandableCoverComponentData",
+   "status": "same",
+   "old_stride": 164,
+   "old_rows": 2,
+   "new_stride": 164,
+   "new_rows": 2
+  },
+  {
+   "type_id": "0xA8D0D187",
+   "component": "ExplorationRewardComponentData",
+   "status": "same",
+   "old_stride": 24,
+   "old_rows": 6,
+   "new_stride": 24,
+   "new_rows": 6
+  },
+  {
+   "type_id": "0xF5CF9B8C",
+   "component": "ExplosiveComponentData",
+   "status": "changed",
+   "old_stride": 360,
+   "old_rows": 72,
+   "new_stride": 360,
+   "new_rows": 76
+  },
+  {
+   "type_id": "0xE611926A",
+   "component": "ExtractionZoneComponentData",
+   "status": "same",
+   "old_stride": 2,
+   "old_rows": 3,
+   "new_stride": 2,
+   "new_rows": 3
+  },
+  {
+   "type_id": "0x5653EA91",
+   "component": "FactionComponentData",
+   "status": "changed",
+   "old_stride": 152,
+   "old_rows": 534,
+   "new_stride": 152,
+   "new_rows": 561
+  },
+  {
+   "type_id": "0x66DC5E00",
+   "component": "FakeGravityMotionComponentData",
+   "status": "same",
+   "old_stride": 28,
+   "old_rows": 6,
+   "new_stride": 28,
+   "new_rows": 6
+  },
+  {
+   "type_id": "0x55FF1072",
+   "component": "FakeTankVehicleComponentData",
+   "status": "same",
+   "old_stride": 12,
+   "old_rows": 5,
+   "new_stride": 12,
+   "new_rows": 5
+  },
+  {
+   "type_id": "0x3AE575A4",
+   "component": "FireSourceComponentData",
+   "status": "same",
+   "old_stride": 20,
+   "old_rows": 2,
+   "new_stride": 20,
+   "new_rows": 2
+  },
+  {
+   "type_id": "0xEFBEFF1E",
+   "component": "FogMachineComponentData",
+   "status": "same",
+   "old_stride": 40,
+   "old_rows": 22,
+   "new_stride": 40,
+   "new_rows": 22
+  },
+  {
+   "type_id": "0xB6F66BB5",
+   "component": "FoleySoundComponentData",
+   "status": "changed",
+   "old_stride": 3236,
+   "old_rows": 195,
+   "new_stride": 3236,
+   "new_rows": 198
+  },
+  {
+   "type_id": "0x13AE6AC3",
+   "component": "FootstepEventComponentData",
+   "status": "changed",
+   "old_stride": 3448,
+   "old_rows": 197,
+   "new_stride": 3448,
+   "new_rows": 199
+  },
+  {
+   "type_id": "0xCDF0CDAB",
+   "component": "FriendlyNpcComponentData",
+   "status": "same",
+   "old_stride": 2848,
+   "old_rows": 27,
+   "new_stride": 2848,
+   "new_rows": 27
+  },
+  {
+   "type_id": "0xCF74DC9D",
+   "component": "GameEventShipComponentData",
+   "status": "same",
+   "old_stride": 7944,
+   "old_rows": 1,
+   "new_stride": 7944,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0x09E13FAC",
+   "component": "GameModeComponentData",
+   "status": "same",
+   "old_stride": 76,
+   "old_rows": 20,
+   "new_stride": 76,
+   "new_rows": 20
+  },
+  {
+   "type_id": "0xF63A916E",
+   "component": "GameModeMissionComponentData",
+   "status": "same",
+   "old_stride": 6,
+   "old_rows": 17,
+   "new_stride": 6,
+   "new_rows": 17
+  },
+  {
+   "type_id": "0xFF34CAFC",
+   "component": "GibEntityComponentData",
+   "status": "same",
+   "old_stride": 52,
+   "old_rows": 15,
+   "new_stride": 52,
+   "new_rows": 15
+  },
+  {
+   "type_id": "0x8D419C7A",
+   "component": "GoreComponentData",
+   "status": "changed",
+   "old_stride": 33488,
+   "old_rows": 210,
+   "new_stride": 33488,
+   "new_rows": 213
+  },
+  {
+   "type_id": "0x23D7D47A",
+   "component": "GroundCheckComponentData",
+   "status": "changed",
+   "old_stride": 20,
+   "old_rows": 249,
+   "new_stride": 20,
+   "new_rows": 251
+  },
+  {
+   "type_id": "0x8B29534F",
+   "component": "GuardForceComponentData",
+   "status": "same",
+   "old_stride": 16,
+   "old_rows": 21,
+   "new_stride": 16,
+   "new_rows": 21
+  },
+  {
+   "type_id": "0x84957034",
+   "component": "GuidanceTargetComponentData",
+   "status": "changed",
+   "old_stride": 124,
+   "old_rows": 10,
+   "new_stride": 124,
+   "new_rows": 11
+  },
+  {
+   "type_id": "0xB3915DE3",
+   "component": "HealthComponentData",
+   "status": "changed",
+   "old_stride": 22096,
+   "old_rows": 507,
+   "new_stride": 22072,
+   "new_rows": 525
+  },
+  {
+   "type_id": "0x7EF5CC55",
+   "component": "HellpodComponentData",
+   "status": "same",
+   "old_stride": 104,
+   "old_rows": 8,
+   "new_stride": 104,
+   "new_rows": 8
+  },
+  {
+   "type_id": "0xDDB5C03F",
+   "component": "HellpodPayloadComponentData",
+   "status": "changed",
+   "old_stride": 12,
+   "old_rows": 118,
+   "new_stride": 12,
+   "new_rows": 120
+  },
+  {
+   "type_id": "0xA98BB156",
+   "component": "HellpodRackComponentData",
+   "status": "changed",
+   "old_stride": 568,
+   "old_rows": 73,
+   "new_stride": 568,
+   "new_rows": 75
+  },
+  {
+   "type_id": "0xD7463CB4",
+   "component": "HintTriggerComponentData",
+   "status": "changed",
+   "old_stride": 40,
+   "old_rows": 120,
+   "new_stride": 40,
+   "new_rows": 129
+  },
+  {
+   "type_id": "0x2332E9DF",
+   "component": "HitEffectComponentData",
+   "status": "changed",
+   "old_stride": 48,
+   "old_rows": 301,
+   "new_stride": 48,
+   "new_rows": 305
+  },
+  {
+   "type_id": "0xD57D0101",
+   "component": "HitReactComponentData",
+   "status": "changed",
+   "old_stride": 4836,
+   "old_rows": 196,
+   "new_stride": 4836,
+   "new_rows": 199
+  },
+  {
+   "type_id": "0x13A32A6A",
+   "component": "HiveLordComponentData",
+   "status": "same",
+   "old_stride": 8,
+   "old_rows": 1,
+   "new_stride": 8,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0xD0207221",
+   "component": "HiveMindComponentData",
+   "status": "same",
+   "old_stride": 1084,
+   "old_rows": 20,
+   "new_stride": 1084,
+   "new_rows": 20
+  },
+  {
+   "type_id": "0x6A08DE11",
+   "component": "HoverComponentData",
+   "status": "same",
+   "old_stride": 88,
+   "old_rows": 8,
+   "new_stride": 88,
+   "new_rows": 8
+  },
+  {
+   "type_id": "0x0A163939",
+   "component": "IdleAbilityComponentData",
+   "status": "same",
+   "old_stride": 96,
+   "old_rows": 106,
+   "new_stride": 96,
+   "new_rows": 106
+  },
+  {
+   "type_id": "0xFCCA29DB",
+   "component": "InteractableComponentData",
+   "status": "changed",
+   "old_stride": 1104,
+   "old_rows": 562,
+   "new_stride": 1136,
+   "new_rows": 590
+  },
+  {
+   "type_id": "0x982FF550",
+   "component": "InteractableMenuScreenComponentData",
+   "status": "same",
+   "old_stride": 48,
+   "old_rows": 14,
+   "new_stride": 48,
+   "new_rows": 14
+  },
+  {
+   "type_id": "0x18F9DB42",
+   "component": "InteractableMinigameComponentData",
+   "status": "changed",
+   "old_stride": 10432,
+   "old_rows": 76,
+   "new_stride": 14064,
+   "new_rows": 78
+  },
+  {
+   "type_id": "0x021AC4D2",
+   "component": "InteractableObjectiveTerminalComponentData",
+   "status": "changed",
+   "old_stride": 100,
+   "old_rows": 73,
+   "new_stride": 100,
+   "new_rows": 75
+  },
+  {
+   "type_id": "0xC6223BEE",
+   "component": "InteractableStateSwitchComponentData",
+   "status": "changed",
+   "old_stride": 264,
+   "old_rows": 25,
+   "new_stride": 264,
+   "new_rows": 42
+  },
+  {
+   "type_id": "0x46EEBA08",
+   "component": "InteractorComponentData",
+   "status": "changed",
+   "old_stride": 24,
+   "old_rows": 2,
+   "new_stride": 24,
+   "new_rows": 3
+  },
+  {
+   "type_id": "0x8ADAB43B",
+   "component": "InventoryComponentData",
+   "status": "changed",
+   "old_stride": 144,
+   "old_rows": 87,
+   "new_stride": 144,
+   "new_rows": 88
+  },
+  {
+   "type_id": "0x54270608",
+   "component": "JumppackComponentData",
+   "status": "same",
+   "old_stride": 280,
+   "old_rows": 4,
+   "new_stride": 280,
+   "new_rows": 4
+  },
+  {
+   "type_id": "0xF2FBCF45",
+   "component": "KeypadCodeRevealComponentData",
+   "status": "same",
+   "old_stride": 4,
+   "old_rows": 6,
+   "new_stride": 4,
+   "new_rows": 6
+  },
+  {
+   "type_id": "0x3ED68B83",
+   "component": "KillStreakComponentData",
+   "status": "same",
+   "old_stride": 136,
+   "old_rows": 1,
+   "new_stride": 136,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0xBBA732EE",
+   "component": "LandingZoneBeaconComponentData",
+   "status": "same",
+   "old_stride": 1,
+   "old_rows": 3,
+   "new_stride": 1,
+   "new_rows": 3
+  },
+  {
+   "type_id": "0x32528174",
+   "component": "LaserDesignatorComponentData",
+   "status": "same",
+   "old_stride": 64,
+   "old_rows": 4,
+   "new_stride": 64,
+   "new_rows": 4
+  },
+  {
+   "type_id": "0x1A403225",
+   "component": "LevitationAreaComponentData",
+   "status": "same",
+   "old_stride": 16,
+   "old_rows": 2,
+   "new_stride": 16,
+   "new_rows": 2
+  },
+  {
+   "type_id": "0x4F2CF417",
+   "component": "LoadoutEntryComponentData",
+   "status": "changed",
+   "old_stride": 32,
+   "old_rows": 199,
+   "new_stride": 32,
+   "new_rows": 205
+  },
+  {
+   "type_id": "0x7A858691",
+   "component": "LoadoutPackageComponentData",
+   "status": "changed",
+   "old_stride": 32,
+   "old_rows": 551,
+   "new_stride": 32,
+   "new_rows": 571
+  },
+  {
+   "type_id": "0xB312C038",
+   "component": "LocalUnitComponentData",
+   "status": "changed",
+   "old_stride": 16,
+   "old_rows": 58,
+   "new_stride": 16,
+   "new_rows": 61
+  },
+  {
+   "type_id": "0x88076790",
+   "component": "LocomotionComponentData",
+   "status": "changed",
+   "old_stride": 4628,
+   "old_rows": 207,
+   "new_stride": 4628,
+   "new_rows": 209
+  },
+  {
+   "type_id": "0xD17AEA6E",
+   "component": "LoopingSurfaceEffectsComponentData",
+   "status": "changed",
+   "old_stride": 4,
+   "old_rows": 11,
+   "new_stride": 4,
+   "new_rows": 12
+  },
+  {
+   "type_id": "0xFA701DAB",
+   "component": "LootComponentData",
+   "status": "changed",
+   "old_stride": 144,
+   "old_rows": 38,
+   "new_stride": 144,
+   "new_rows": 39
+  },
+  {
+   "type_id": "0xD8F03CAE",
+   "component": "LootContainerComponentData",
+   "status": "changed",
+   "old_stride": 4,
+   "old_rows": 2,
+   "new_stride": 4,
+   "new_rows": 3
+  },
+  {
+   "type_id": "0xA9122AC0",
+   "component": "LootDropComponentData",
+   "status": "changed",
+   "old_stride": 32,
+   "old_rows": 26,
+   "new_stride": 32,
+   "new_rows": 27
+  },
+  {
+   "type_id": "0x3A4683F7",
+   "component": "MaterialSwapComponentData",
+   "status": "same",
+   "old_stride": 1888,
+   "old_rows": 48,
+   "new_stride": 1888,
+   "new_rows": 48
+  },
+  {
+   "type_id": "0x0D0A2115",
+   "component": "MaterialVariablesComponentData",
+   "status": "changed",
+   "old_stride": 1920,
+   "old_rows": 61,
+   "new_stride": 1920,
+   "new_rows": 122
+  },
+  {
+   "type_id": "0x5224F28D",
+   "component": "MeleeAttackComponentData",
+   "status": "changed",
+   "old_stride": 16,
+   "old_rows": 168,
+   "new_stride": 16,
+   "new_rows": 171
+  },
+  {
+   "type_id": "0x98AFB36E",
+   "component": "MeleeShieldComponentData",
+   "status": "same",
+   "old_stride": 36,
+   "old_rows": 3,
+   "new_stride": 36,
+   "new_rows": 3
+  },
+  {
+   "type_id": "0xBBA9003F",
+   "component": "MeleeWeaponComponentData",
+   "status": "changed",
+   "old_stride": 192,
+   "old_rows": 11,
+   "new_stride": 224,
+   "new_rows": 12
+  },
+  {
+   "type_id": "0x0697FED6",
+   "component": "MineSpawnerComponentData",
+   "status": "same",
+   "old_stride": 32,
+   "old_rows": 8,
+   "new_stride": 32,
+   "new_rows": 8
+  },
+  {
+   "type_id": "0x74FEF89A",
+   "component": "MinefieldComponentData",
+   "status": "same",
+   "old_stride": 44,
+   "old_rows": 14,
+   "new_stride": 44,
+   "new_rows": 14
+  },
+  {
+   "type_id": "0x233411C1",
+   "component": "MinigameExternalSwitchesComponentData",
+   "status": "changed",
+   "old_stride": 104,
+   "old_rows": 21,
+   "new_stride": 104,
+   "new_rows": 22
+  },
+  {
+   "type_id": "0xFA0BA85C",
+   "component": "MinigameStratagemArcadeComponentData",
+   "status": "same",
+   "old_stride": 44,
+   "old_rows": 1,
+   "new_stride": 44,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0xFBEDEDC9",
+   "component": "MinigameWaitComponentData",
+   "status": "changed",
+   "old_stride": 88,
+   "old_rows": 58,
+   "new_stride": 88,
+   "new_rows": 60
+  },
+  {
+   "type_id": "0x695B3BE3",
+   "component": "MotionComponentData",
+   "status": "changed",
+   "old_stride": 64,
+   "old_rows": 238,
+   "new_stride": 64,
+   "new_rows": 241
+  },
+  {
+   "type_id": "0x3845B1E0",
+   "component": "MountComponentData",
+   "status": "changed",
+   "old_stride": 120,
+   "old_rows": 165,
+   "new_stride": 128,
+   "new_rows": 178
+  },
+  {
+   "type_id": "0xECB974D7",
+   "component": "MovingHazardComponentData",
+   "status": "same",
+   "old_stride": 32,
+   "old_rows": 6,
+   "new_stride": 32,
+   "new_rows": 6
+  },
+  {
+   "type_id": "0xB9CB557F",
+   "component": "MultiTargetComponentData",
+   "status": "same",
+   "old_stride": 636,
+   "old_rows": 33,
+   "new_stride": 636,
+   "new_rows": 33
+  },
+  {
+   "type_id": "0x64DD41CE",
+   "component": "MusicIntensifierComponentData",
+   "status": "changed",
+   "old_stride": 24,
+   "old_rows": 131,
+   "new_stride": 24,
+   "new_rows": 133
+  },
+  {
+   "type_id": "0xE3BDCE3D",
+   "component": "NavigationComponentData",
+   "status": "changed",
+   "old_stride": 12,
+   "old_rows": 249,
+   "new_stride": 12,
+   "new_rows": 251
+  },
+  {
+   "type_id": "0xAE826C9A",
+   "component": "NetworkPhysicsComponentData",
+   "status": "changed",
+   "old_stride": 16,
+   "old_rows": 293,
+   "new_stride": 16,
+   "new_rows": 300
+  },
+  {
+   "type_id": "0x4B7FD1CB",
+   "component": "NoiseComponentData",
+   "status": "changed",
+   "old_stride": 8,
+   "old_rows": 22,
+   "new_stride": 8,
+   "new_rows": 24
+  },
+  {
+   "type_id": "0x9E5B9918",
+   "component": "NpcDialogueComponentData",
+   "status": "changed",
+   "old_stride": 24,
+   "old_rows": 77,
+   "new_stride": 24,
+   "new_rows": 78
+  },
+  {
+   "type_id": "0xE1C4B569",
+   "component": "ObjectiveCarryComponentData",
+   "status": "changed",
+   "old_stride": 128,
+   "old_rows": 40,
+   "new_stride": 152,
+   "new_rows": 40
+  },
+  {
+   "type_id": "0xB7923B2D",
+   "component": "ObjectiveCarryDeliveryComponentData",
+   "status": "changed",
+   "old_stride": 24,
+   "old_rows": 17,
+   "new_stride": 24,
+   "new_rows": 23
+  },
+  {
+   "type_id": "0x86DD642F",
+   "component": "ObjectiveCarryDeployAreaComponentData",
+   "status": "same",
+   "old_stride": 12,
+   "old_rows": 4,
+   "new_stride": 12,
+   "new_rows": 4
+  },
+  {
+   "type_id": "0x11930869",
+   "component": "ObjectiveCollectResourcesComponentData",
+   "status": "same",
+   "old_stride": 16,
+   "old_rows": 2,
+   "new_stride": 16,
+   "new_rows": 2
+  },
+  {
+   "type_id": "0x44596528",
+   "component": "ObjectiveComponentData",
+   "status": "same",
+   "old_stride": 2704,
+   "old_rows": 217,
+   "new_stride": 2704,
+   "new_rows": 217
+  },
+  {
+   "type_id": "0x589E9266",
+   "component": "ObjectiveConvoyComponentData",
+   "status": "same",
+   "old_stride": 4,
+   "old_rows": 2,
+   "new_stride": 4,
+   "new_rows": 2
+  },
+  {
+   "type_id": "0x578E2487",
+   "component": "ObjectiveDeliverableVehicleComponentData",
+   "status": "same",
+   "old_stride": 4,
+   "old_rows": 1,
+   "new_stride": 4,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0xC54FBDBB",
+   "component": "ObjectiveDynamicLinkComponentData",
+   "status": "changed",
+   "old_stride": 12,
+   "old_rows": 45,
+   "new_stride": 12,
+   "new_rows": 52
+  },
+  {
+   "type_id": "0x365359AF",
+   "component": "ObjectiveEncounterTriggerComponentData",
+   "status": "same",
+   "old_stride": 84,
+   "old_rows": 7,
+   "new_stride": 84,
+   "new_rows": 7
+  },
+  {
+   "type_id": "0x32F8D92E",
+   "component": "ObjectiveOilRigComponentData",
+   "status": "same",
+   "old_stride": 32,
+   "old_rows": 4,
+   "new_stride": 32,
+   "new_rows": 4
+  },
+  {
+   "type_id": "0x8D100E13",
+   "component": "ObjectivePreventInvasionComponentData",
+   "status": "same",
+   "old_stride": 344,
+   "old_rows": 1,
+   "new_stride": 344,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0x6C927F79",
+   "component": "ObjectiveRescuePointComponentData",
+   "status": "same",
+   "old_stride": 128,
+   "old_rows": 1,
+   "new_stride": 128,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0x5634CD08",
+   "component": "ObjectiveSecureAreaComponentData",
+   "status": "same",
+   "old_stride": 68,
+   "old_rows": 5,
+   "new_stride": 68,
+   "new_rows": 5
+  },
+  {
+   "type_id": "0x52799960",
+   "component": "ObjectiveShellComponentData",
+   "status": "same",
+   "old_stride": 32,
+   "old_rows": 8,
+   "new_stride": 32,
+   "new_rows": 8
+  },
+  {
+   "type_id": "0x04F50BE1",
+   "component": "ObjectiveShellRackComponentData",
+   "status": "same",
+   "old_stride": 12,
+   "old_rows": 1,
+   "new_stride": 12,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0xD76680D5",
+   "component": "ObjectiveShuttleControllerComponentData",
+   "status": "same",
+   "old_stride": 64,
+   "old_rows": 5,
+   "new_stride": 64,
+   "new_rows": 5
+  },
+  {
+   "type_id": "0x4C4091EC",
+   "component": "ObjectiveVehicleDeliveryComponentData",
+   "status": "same",
+   "old_stride": 8,
+   "old_rows": 1,
+   "new_stride": 8,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0x629D238E",
+   "component": "ObjectiveWidgetPriorityComponentData",
+   "status": "same",
+   "old_stride": 4,
+   "old_rows": 16,
+   "new_stride": 4,
+   "new_rows": 16
+  },
+  {
+   "type_id": "0x779DF71A",
+   "component": "ObstacleComponentData",
+   "status": "changed",
+   "old_stride": 68,
+   "old_rows": 7,
+   "new_stride": 68,
+   "new_rows": 8
+  },
+  {
+   "type_id": "0x936A9C08",
+   "component": "OrbitalAbilityComponentData",
+   "status": "changed",
+   "old_stride": 568,
+   "old_rows": 3,
+   "new_stride": 568,
+   "new_rows": 4
+  },
+  {
+   "type_id": "0xE85CF84E",
+   "component": "OrbitalShipComponentData",
+   "status": "changed",
+   "old_stride": 1,
+   "old_rows": 17,
+   "new_stride": 1,
+   "new_rows": 19
+  },
+  {
+   "type_id": "0xF7A6DC23",
+   "component": "OrbitalTargetPriorityComponentData",
+   "status": "changed",
+   "old_stride": 4,
+   "old_rows": 8,
+   "new_stride": 4,
+   "new_rows": 22
+  },
+  {
+   "type_id": "0xC4B6B405",
+   "component": "OverlapDamageComponentData",
+   "status": "changed",
+   "old_stride": 1544,
+   "old_rows": 64,
+   "new_stride": 1544,
+   "new_rows": 75
+  },
+  {
+   "type_id": "0xB99E37DB",
+   "component": "PhysicsImpactEffectComponentData",
+   "status": "changed",
+   "old_stride": 104,
+   "old_rows": 362,
+   "new_stride": 104,
+   "new_rows": 371
+  },
+  {
+   "type_id": "0x087499DA",
+   "component": "PhysicsWeaponComponentData",
+   "status": "same",
+   "old_stride": 4,
+   "old_rows": 2,
+   "new_stride": 4,
+   "new_rows": 2
+  },
+  {
+   "type_id": "0x4A8DA181",
+   "component": "PowerGeneratorComponentData",
+   "status": "same",
+   "old_stride": 8,
+   "old_rows": 5,
+   "new_stride": 8,
+   "new_rows": 5
+  },
+  {
+   "type_id": "0xFCD01E4C",
+   "component": "PowerSwitchComponentData",
+   "status": "same",
+   "old_stride": 20,
+   "old_rows": 36,
+   "new_stride": 20,
+   "new_rows": 36
+  },
+  {
+   "type_id": "0x7F366933",
+   "component": "PowerSwitchTargetComponentData",
+   "status": "same",
+   "old_stride": 12,
+   "old_rows": 1,
+   "new_stride": 12,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0x293D68C2",
+   "component": "PoweredDeathSequenceComponentData",
+   "status": "changed",
+   "old_stride": 160,
+   "old_rows": 90,
+   "new_stride": 160,
+   "new_rows": 91
+  },
+  {
+   "type_id": "0x824FF2D6",
+   "component": "PrespawnLocationComponentData",
+   "status": "same",
+   "old_stride": 16,
+   "old_rows": 1,
+   "new_stride": 16,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0xB25BDF80",
+   "component": "ProjectileClusterComponentData",
+   "status": "changed",
+   "old_stride": 16,
+   "old_rows": 1,
+   "new_stride": 16,
+   "new_rows": 2
+  },
+  {
+   "type_id": "0x45171B68",
+   "component": "ProjectileWeaponComponentData",
+   "status": "changed",
+   "old_stride": 616,
+   "old_rows": 279,
+   "new_stride": 616,
+   "new_rows": 297
+  },
+  {
+   "type_id": "0x4BEE9B2F",
+   "component": "RagdollSyncComponentData",
+   "status": "same",
+   "old_stride": 1736,
+   "old_rows": 77,
+   "new_stride": 1736,
+   "new_rows": 77
+  },
+  {
+   "type_id": "0xC9500230",
+   "component": "RandomSlotComponentData",
+   "status": "same",
+   "old_stride": 8,
+   "old_rows": 3,
+   "new_stride": 8,
+   "new_rows": 3
+  },
+  {
+   "type_id": "0x3E669763",
+   "component": "RaycastSchedulerComponentData",
+   "status": "same",
+   "old_stride": 320,
+   "old_rows": 1,
+   "new_stride": 320,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0x1F42878E",
+   "component": "RechargeComponentData",
+   "status": "same",
+   "old_stride": 4,
+   "old_rows": 4,
+   "new_stride": 4,
+   "new_rows": 4
+  },
+  {
+   "type_id": "0x6B65B317",
+   "component": "ReinforcementLocationComponentData",
+   "status": "same",
+   "old_stride": 4,
+   "old_rows": 1,
+   "new_stride": 4,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0x54406B2D",
+   "component": "RemoteTriggerComponentData",
+   "status": "same",
+   "old_stride": 4,
+   "old_rows": 1,
+   "new_stride": 4,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0x904F65F4",
+   "component": "ResourceDependencyComponentData",
+   "status": "same",
+   "old_stride": 88,
+   "old_rows": 1,
+   "new_stride": 88,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0xFC7B189D",
+   "component": "RotationComponentData",
+   "status": "changed",
+   "old_stride": 316,
+   "old_rows": 227,
+   "new_stride": 316,
+   "new_rows": 229
+  },
+  {
+   "type_id": "0x3ACCF9D3",
+   "component": "RotationSoundPlayerComponentData",
+   "status": "same",
+   "old_stride": 60,
+   "old_rows": 9,
+   "new_stride": 60,
+   "new_rows": 9
+  },
+  {
+   "type_id": "0x9AC178EC",
+   "component": "RouteNavigationComponentData",
+   "status": "changed",
+   "old_stride": 4,
+   "old_rows": 23,
+   "new_stride": 4,
+   "new_rows": 24
+  },
+  {
+   "type_id": "0x47D05F79",
+   "component": "SearchlightEnemyComponentData",
+   "status": "changed",
+   "old_stride": 64,
+   "old_rows": 2,
+   "new_stride": 64,
+   "new_rows": 3
+  },
+  {
+   "type_id": "0x4AEAFC86",
+   "component": "SeatCollectionComponentData",
+   "status": "changed",
+   "old_stride": 424,
+   "old_rows": 56,
+   "new_stride": 424,
+   "new_rows": 72
+  },
+  {
+   "type_id": "0xBF3A6789",
+   "component": "SeekingMissileComponentData",
+   "status": "changed",
+   "old_stride": 272,
+   "old_rows": 29,
+   "new_stride": 272,
+   "new_rows": 33
+  },
+  {
+   "type_id": "0xC677F538",
+   "component": "SensorDangerComponentData",
+   "status": "changed",
+   "old_stride": 12,
+   "old_rows": 191,
+   "new_stride": 12,
+   "new_rows": 194
+  },
+  {
+   "type_id": "0xC8033E7F",
+   "component": "SensorEarComponentData",
+   "status": "changed",
+   "old_stride": 16,
+   "old_rows": 187,
+   "new_stride": 16,
+   "new_rows": 189
+  },
+  {
+   "type_id": "0x14729B6A",
+   "component": "SensorEyeComponentData",
+   "status": "changed",
+   "old_stride": 44,
+   "old_rows": 316,
+   "new_stride": 44,
+   "new_rows": 322
+  },
+  {
+   "type_id": "0x6FEAD25C",
+   "component": "SensorProximityComponentData",
+   "status": "changed",
+   "old_stride": 4,
+   "old_rows": 4,
+   "new_stride": 4,
+   "new_rows": 5
+  },
+  {
+   "type_id": "0x5154DB66",
+   "component": "ShieldComponentData",
+   "status": "changed",
+   "old_stride": 344,
+   "old_rows": 16,
+   "new_stride": 296,
+   "new_rows": 17
+  },
+  {
+   "type_id": "0x6533780A",
+   "component": "ShieldControllerComponentData",
+   "status": "same",
+   "old_stride": 8,
+   "old_rows": 1,
+   "new_stride": 8,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0xBC6B83D1",
+   "component": "ShieldHitFilterComponentData",
+   "status": "same",
+   "old_stride": 4,
+   "old_rows": 1,
+   "new_stride": 4,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0xE843C981",
+   "component": "ShipComponentData",
+   "status": "same",
+   "old_stride": 8,
+   "old_rows": 1,
+   "new_stride": 8,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0xEA8CDD5A",
+   "component": "ShipCustomizationComponentData",
+   "status": "same",
+   "old_stride": 12336,
+   "old_rows": 1,
+   "new_stride": 12336,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0xB2F5BAC1",
+   "component": "ShipCustomizationTargetComponentData",
+   "status": "same",
+   "old_stride": 68,
+   "old_rows": 5,
+   "new_stride": 68,
+   "new_rows": 5
+  },
+  {
+   "type_id": "0x1E4344A9",
+   "component": "ShipHellpodComponentData",
+   "status": "same",
+   "old_stride": 4,
+   "old_rows": 2,
+   "new_stride": 4,
+   "new_rows": 2
+  },
+  {
+   "type_id": "0x3367918F",
+   "component": "ShipInventoryComponentData",
+   "status": "same",
+   "old_stride": 8,
+   "old_rows": 1,
+   "new_stride": 8,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0xF060778D",
+   "component": "ShipMasterComponentData",
+   "status": "same",
+   "old_stride": 132,
+   "old_rows": 1,
+   "new_stride": 132,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0x858BD457",
+   "component": "ShipModulesSyncComponentData",
+   "status": "same",
+   "old_stride": 40,
+   "old_rows": 1,
+   "new_stride": 40,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0x71264F6A",
+   "component": "ShipPropVisibilityComponentData",
+   "status": "changed",
+   "old_stride": 36,
+   "old_rows": 17,
+   "new_stride": 36,
+   "new_rows": 22
+  },
+  {
+   "type_id": "0xE869A647",
+   "component": "ShipTeleporterComponentData",
+   "status": "same",
+   "old_stride": 12,
+   "old_rows": 1,
+   "new_stride": 12,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0x27B7E509",
+   "component": "ShowOnMapComponentData",
+   "status": "same",
+   "old_stride": 48,
+   "old_rows": 26,
+   "new_stride": 48,
+   "new_rows": 26
+  },
+  {
+   "type_id": "0x51E8E4E4",
+   "component": "SpawnLinkComponentData",
+   "status": "changed",
+   "old_stride": 28,
+   "old_rows": 30,
+   "new_stride": 28,
+   "new_rows": 36
+  },
+  {
+   "type_id": "0x10BF0FB3",
+   "component": "SpawnOnPlayersComponentData",
+   "status": "same",
+   "old_stride": 56,
+   "old_rows": 29,
+   "new_stride": 56,
+   "new_rows": 29
+  },
+  {
+   "type_id": "0x0A5E53DB",
+   "component": "SpottableComponentData",
+   "status": "changed",
+   "old_stride": 72,
+   "old_rows": 700,
+   "new_stride": 72,
+   "new_rows": 724
+  },
+  {
+   "type_id": "0x8E551126",
+   "component": "SprayWeaponComponentData",
+   "status": "same",
+   "old_stride": 224,
+   "old_rows": 24,
+   "new_stride": 224,
+   "new_rows": 24
+  },
+  {
+   "type_id": "0xD2B93CD8",
+   "component": "SquadTransportComponentData",
+   "status": "same",
+   "old_stride": 168,
+   "old_rows": 6,
+   "new_stride": 168,
+   "new_rows": 6
+  },
+  {
+   "type_id": "0x498CE7C7",
+   "component": "SquadTransportFormationComponentData",
+   "status": "changed",
+   "old_stride": 48,
+   "old_rows": 90,
+   "new_stride": 48,
+   "new_rows": 91
+  },
+  {
+   "type_id": "0xCF2B17AB",
+   "component": "StanceComponentData",
+   "status": "changed",
+   "old_stride": 240,
+   "old_rows": 22,
+   "new_stride": 240,
+   "new_rows": 23
+  },
+  {
+   "type_id": "0x2D5615EA",
+   "component": "StaticPositionComponentData",
+   "status": "changed",
+   "old_stride": 1,
+   "old_rows": 116,
+   "new_stride": 1,
+   "new_rows": 117
+  },
+  {
+   "type_id": "0x6062C233",
+   "component": "StatusEffectReceiverComponentData",
+   "status": "changed",
+   "old_stride": 46600,
+   "old_rows": 330,
+   "new_stride": 46600,
+   "new_rows": 336
+  },
+  {
+   "type_id": "0xDEC36816",
+   "component": "StatusEffectVolumeComponentData",
+   "status": "same",
+   "old_stride": 740,
+   "old_rows": 8,
+   "new_stride": 740,
+   "new_rows": 8
+  },
+  {
+   "type_id": "0x9AF175A4",
+   "component": "StickyComponentData",
+   "status": "same",
+   "old_stride": 76,
+   "old_rows": 19,
+   "new_stride": 76,
+   "new_rows": 19
+  },
+  {
+   "type_id": "0xC3A4053C",
+   "component": "StoryInteractableComponentData",
+   "status": "same",
+   "old_stride": 56,
+   "old_rows": 60,
+   "new_stride": 56,
+   "new_rows": 60
+  },
+  {
+   "type_id": "0xE11C96B0",
+   "component": "StratagemBallComponentData",
+   "status": "same",
+   "old_stride": 216,
+   "old_rows": 1,
+   "new_stride": 216,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0x8C5F8AB7",
+   "component": "StratagemBlockerComponentData",
+   "status": "same",
+   "old_stride": 20,
+   "old_rows": 7,
+   "new_stride": 20,
+   "new_rows": 7
+  },
+  {
+   "type_id": "0xAF4B3B18",
+   "component": "StratagemFiresupportComponentData",
+   "status": "same",
+   "old_stride": 4,
+   "old_rows": 17,
+   "new_stride": 4,
+   "new_rows": 17
+  },
+  {
+   "type_id": "0x595A2910",
+   "component": "StratagemScramblerComponentData",
+   "status": "same",
+   "old_stride": 28,
+   "old_rows": 4,
+   "new_stride": 28,
+   "new_rows": 4
+  },
+  {
+   "type_id": "0x6E8B3849",
+   "component": "TagComponentData",
+   "status": "changed",
+   "old_stride": 544,
+   "old_rows": 567,
+   "new_stride": 544,
+   "new_rows": 596
+  },
+  {
+   "type_id": "0xC3431570",
+   "component": "TargetAimConstraintComponentData",
+   "status": "changed",
+   "old_stride": 104,
+   "old_rows": 229,
+   "new_stride": 104,
+   "new_rows": 231
+  },
+  {
+   "type_id": "0xDF291A6C",
+   "component": "TargetableFleetShipComponentData",
+   "status": "changed",
+   "old_stride": 8,
+   "old_rows": 2,
+   "new_stride": 8,
+   "new_rows": 3
+  },
+  {
+   "type_id": "0x2C0968D2",
+   "component": "TargetingComponentData",
+   "status": "changed",
+   "old_stride": 64,
+   "old_rows": 297,
+   "new_stride": 64,
+   "new_rows": 299
+  },
+  {
+   "type_id": "0xAF16BCB5",
+   "component": "ThrowableComponentData",
+   "status": "changed",
+   "old_stride": 360,
+   "old_rows": 46,
+   "new_stride": 400,
+   "new_rows": 48
+  },
+  {
+   "type_id": "0xA29A84D8",
+   "component": "ThrowerComponentData",
+   "status": "same",
+   "old_stride": 752,
+   "old_rows": 6,
+   "new_stride": 752,
+   "new_rows": 6
+  },
+  {
+   "type_id": "0x1E5C123B",
+   "component": "ThrusterGroupComponentData",
+   "status": "changed",
+   "old_stride": 352,
+   "old_rows": 27,
+   "new_stride": 352,
+   "new_rows": 30
+  },
+  {
+   "type_id": "0xB5338522",
+   "component": "TrampleComponentData",
+   "status": "changed",
+   "old_stride": 56,
+   "old_rows": 157,
+   "new_stride": 56,
+   "new_rows": 159
+  },
+  {
+   "type_id": "0x67B29FFA",
+   "component": "TransportComponentData",
+   "status": "same",
+   "old_stride": 40,
+   "old_rows": 14,
+   "new_stride": 40,
+   "new_rows": 14
+  },
+  {
+   "type_id": "0xDF3E54A8",
+   "component": "TriggerAreaLogicComponentData",
+   "status": "same",
+   "old_stride": 64,
+   "old_rows": 8,
+   "new_stride": 64,
+   "new_rows": 8
+  },
+  {
+   "type_id": "0xC2C687E5",
+   "component": "TruthTransmitterFactionComponentData",
+   "status": "same",
+   "old_stride": 384,
+   "old_rows": 1,
+   "new_stride": 384,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0x1EBA7593",
+   "component": "TurretComponentData",
+   "status": "same",
+   "old_stride": 76,
+   "old_rows": 75,
+   "new_stride": 76,
+   "new_rows": 75
+  },
+  {
+   "type_id": "0xE299C9E1",
+   "component": "TutorialComponentData",
+   "status": "same",
+   "old_stride": 260,
+   "old_rows": 1,
+   "new_stride": 260,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0x1D9C4D55",
+   "component": "TutorialTargetRangeComponentData",
+   "status": "same",
+   "old_stride": 124,
+   "old_rows": 2,
+   "new_stride": 124,
+   "new_rows": 2
+  },
+  {
+   "type_id": "0x7402FA50",
+   "component": "TwoPointChainAttachTargetComponentData",
+   "status": "same",
+   "old_stride": 8,
+   "old_rows": 3,
+   "new_stride": 8,
+   "new_rows": 3
+  },
+  {
+   "type_id": "0xE2851174",
+   "component": "TwoPointChainComponentData",
+   "status": "same",
+   "old_stride": 136,
+   "old_rows": 3,
+   "new_stride": 136,
+   "new_rows": 3
+  },
+  {
+   "type_id": "0x4437574D",
+   "component": "UnitComponentData",
+   "status": "changed",
+   "old_stride": 136,
+   "old_rows": 1720,
+   "new_stride": 136,
+   "new_rows": 1784
+  },
+  {
+   "type_id": "0x704B76A6",
+   "component": "UnitCustomizationComponentData",
+   "status": "changed",
+   "old_stride": 1080,
+   "old_rows": 97,
+   "new_stride": 1080,
+   "new_rows": 99
+  },
+  {
+   "type_id": "0xB4F143AA",
+   "component": "UploadDiscoveryComponentData",
+   "status": "same",
+   "old_stride": 48,
+   "old_rows": 11,
+   "new_stride": 48,
+   "new_rows": 11
+  },
+  {
+   "type_id": "0x20288698",
+   "component": "VehicleCollisionDamageComponentData",
+   "status": "same",
+   "old_stride": 208,
+   "old_rows": 14,
+   "new_stride": 208,
+   "new_rows": 14
+  },
+  {
+   "type_id": "0x5317D565",
+   "component": "VehicleCollisionInfoComponentData",
+   "status": "changed",
+   "old_stride": 4,
+   "old_rows": 177,
+   "new_stride": 4,
+   "new_rows": 179
+  },
+  {
+   "type_id": "0xEAEB2B0D",
+   "component": "VehicleComponentData",
+   "status": "changed",
+   "old_stride": 3704,
+   "old_rows": 21,
+   "new_stride": 3712,
+   "new_rows": 21
+  },
+  {
+   "type_id": "0x8E5B0A9E",
+   "component": "VehicleCrashComponentData",
+   "status": "changed",
+   "old_stride": 1728,
+   "old_rows": 18,
+   "new_stride": 1728,
+   "new_rows": 19
+  },
+  {
+   "type_id": "0x2C7ACD8B",
+   "component": "VehicleElectricsComponentData",
+   "status": "same",
+   "old_stride": 2592,
+   "old_rows": 13,
+   "new_stride": 2592,
+   "new_rows": 13
+  },
+  {
+   "type_id": "0x10F7AFF0",
+   "component": "VehicleLocomotionComponentData",
+   "status": "same",
+   "old_stride": 28,
+   "old_rows": 6,
+   "new_stride": 28,
+   "new_rows": 6
+  },
+  {
+   "type_id": "0x83B65443",
+   "component": "VehicleMotionComponentData",
+   "status": "same",
+   "old_stride": 456,
+   "old_rows": 14,
+   "new_stride": 456,
+   "new_rows": 14
+  },
+  {
+   "type_id": "0x34C6ECB6",
+   "component": "VehicleShuttleComponentData",
+   "status": "same",
+   "old_stride": 28,
+   "old_rows": 11,
+   "new_stride": 28,
+   "new_rows": 11
+  },
+  {
+   "type_id": "0xAC743282",
+   "component": "VehicleStorageComponentData",
+   "status": "same",
+   "old_stride": 128,
+   "old_rows": 1,
+   "new_stride": 128,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0x8FAA4635",
+   "component": "VehicleTracksComponentData",
+   "status": "same",
+   "old_stride": 1272,
+   "old_rows": 3,
+   "new_stride": 1272,
+   "new_rows": 3
+  },
+  {
+   "type_id": "0xE96BCA35",
+   "component": "VisibilityComponentData",
+   "status": "changed",
+   "old_stride": 12,
+   "old_rows": 77,
+   "new_stride": 12,
+   "new_rows": 90
+  },
+  {
+   "type_id": "0x8EC31141",
+   "component": "VisibilityMaskComponentData",
+   "status": "changed",
+   "old_stride": 640,
+   "old_rows": 274,
+   "new_stride": 640,
+   "new_rows": 276
+  },
+  {
+   "type_id": "0x676C9741",
+   "component": "VistaEffectComponentData",
+   "status": "same",
+   "old_stride": 4,
+   "old_rows": 1,
+   "new_stride": 4,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0xC9C881DD",
+   "component": "VistaShipPositionComponentData",
+   "status": "changed",
+   "old_stride": 16,
+   "old_rows": 3,
+   "new_stride": 16,
+   "new_rows": 4
+  },
+  {
+   "type_id": "0xBAE6F839",
+   "component": "VoIntensityComponentData",
+   "status": "changed",
+   "old_stride": 124,
+   "old_rows": 1,
+   "new_stride": 124,
+   "new_rows": 2
+  },
+  {
+   "type_id": "0x5A2F6F30",
+   "component": "WarHologramComponentData",
+   "status": "same",
+   "old_stride": 44,
+   "old_rows": 1,
+   "new_stride": 44,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0x617D43CE",
+   "component": "WeaponAssistedReloadComponentData",
+   "status": "same",
+   "old_stride": 104,
+   "old_rows": 7,
+   "new_stride": 104,
+   "new_rows": 7
+  },
+  {
+   "type_id": "0xB8459EC0",
+   "component": "WeaponAttachmentComponentData",
+   "status": "same",
+   "old_stride": 4,
+   "old_rows": 11,
+   "new_stride": 4,
+   "new_rows": 11
+  },
+  {
+   "type_id": "0xEAC335A1",
+   "component": "WeaponChargeComponentData",
+   "status": "same",
+   "old_stride": 216,
+   "old_rows": 11,
+   "new_stride": 216,
+   "new_rows": 11
+  },
+  {
+   "type_id": "0xEBA8F3D0",
+   "component": "WeaponCustomizationComponentData",
+   "status": "changed",
+   "old_stride": 4872,
+   "old_rows": 197,
+   "new_stride": 4872,
+   "new_rows": 201
+  },
+  {
+   "type_id": "0x88E4DBB1",
+   "component": "WeaponDataComponentData",
+   "status": "changed",
+   "old_stride": 1240,
+   "old_rows": 374,
+   "new_stride": 1272,
+   "new_rows": 397
+  },
+  {
+   "type_id": "0x88ACC7BD",
+   "component": "WeaponFlashlightComponentData",
+   "status": "same",
+   "old_stride": 52,
+   "old_rows": 7,
+   "new_stride": 52,
+   "new_rows": 7
+  },
+  {
+   "type_id": "0x4C981CD9",
+   "component": "WeaponHeatComponentData",
+   "status": "changed",
+   "old_stride": 592,
+   "old_rows": 31,
+   "new_stride": 592,
+   "new_rows": 33
+  },
+  {
+   "type_id": "0xACC2ECAE",
+   "component": "WeaponLaserComponentData",
+   "status": "same",
+   "old_stride": 24,
+   "old_rows": 10,
+   "new_stride": 24,
+   "new_rows": 10
+  },
+  {
+   "type_id": "0x7A7039D8",
+   "component": "WeaponLinkedAmmoComponentData",
+   "status": "same",
+   "old_stride": 56,
+   "old_rows": 7,
+   "new_stride": 56,
+   "new_rows": 7
+  },
+  {
+   "type_id": "0xEBD7729C",
+   "component": "WeaponLinkerComponentData",
+   "status": "changed",
+   "old_stride": 12,
+   "old_rows": 4,
+   "new_stride": 20,
+   "new_rows": 6
+  },
+  {
+   "type_id": "0xFB8D88A3",
+   "component": "WeaponMagazineComponentData",
+   "status": "changed",
+   "old_stride": 160,
+   "old_rows": 277,
+   "new_stride": 160,
+   "new_rows": 295
+  },
+  {
+   "type_id": "0x991D454E",
+   "component": "WeaponReloadComponentData",
+   "status": "changed",
+   "old_stride": 80,
+   "old_rows": 255,
+   "new_stride": 80,
+   "new_rows": 263
+  },
+  {
+   "type_id": "0x66081072",
+   "component": "WeaponRoundsComponentData",
+   "status": "changed",
+   "old_stride": 136,
+   "old_rows": 26,
+   "new_stride": 136,
+   "new_rows": 27
+  },
+  {
+   "type_id": "0x42732FD7",
+   "component": "WeaponScreenComponentData",
+   "status": "same",
+   "old_stride": 4,
+   "old_rows": 2,
+   "new_stride": 4,
+   "new_rows": 2
+  },
+  {
+   "type_id": "0x1F5AB323",
+   "component": "WeaponWielderComponentData",
+   "status": "changed",
+   "old_stride": 36,
+   "old_rows": 221,
+   "new_stride": 36,
+   "new_rows": 236
+  },
+  {
+   "type_id": "0x84CE7EEE",
+   "component": "WeaponWindUpComponentData",
+   "status": "changed",
+   "old_stride": 36,
+   "old_rows": 10,
+   "new_stride": 36,
+   "new_rows": 11
+  },
+  {
+   "type_id": "0x5CB52A3E",
+   "component": "WeatherControlComponentData",
+   "status": "same",
+   "old_stride": 40,
+   "old_rows": 9,
+   "new_stride": 40,
+   "new_rows": 9
+  },
+  {
+   "type_id": "0xD96628BB",
+   "component": "WeatheringComponentData",
+   "status": "same",
+   "old_stride": 124,
+   "old_rows": 17,
+   "new_stride": 124,
+   "new_rows": 17
+  },
+  {
+   "type_id": "0x3BF780F6",
+   "component": "WieldableComponentData",
+   "status": "changed",
+   "old_stride": 32,
+   "old_rows": 515,
+   "new_stride": 32,
+   "new_rows": 544
+  },
+  {
+   "type_id": "0x7F05D34E",
+   "component": "WorldLootManagerComponentData",
+   "status": "same",
+   "old_stride": 1548,
+   "old_rows": 19,
+   "new_stride": 1548,
+   "new_rows": 19
+  },
+  {
+   "type_id": "0x466D128E",
+   "component": "WoundableComponentData",
+   "status": "changed",
+   "old_stride": 24,
+   "old_rows": 114,
+   "new_stride": 24,
+   "new_rows": 115
+  },
+  {
+   "type_id": "0xA43A4273",
+   "component": null,
+   "status": "same",
+   "old_stride": 4,
+   "old_rows": 1,
+   "new_stride": 4,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0xCE728CA9",
+   "component": null,
+   "status": "same",
+   "old_stride": 96,
+   "old_rows": 2,
+   "new_stride": 96,
+   "new_rows": 2
+  },
+  {
+   "type_id": "0xD74E6E1A",
+   "component": null,
+   "status": "same",
+   "old_stride": 96,
+   "old_rows": 1,
+   "new_stride": 96,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0xDE5E42AA",
+   "component": null,
+   "status": "added",
+   "old_stride": null,
+   "old_rows": null,
+   "new_stride": 64,
+   "new_rows": 2
+  },
+  {
+   "type_id": "0xE3F485C7",
+   "component": null,
+   "status": "same",
+   "old_stride": 112,
+   "old_rows": 1,
+   "new_stride": 112,
+   "new_rows": 1
+  },
+  {
+   "type_id": "0xF087811C",
+   "component": null,
+   "status": "same",
+   "old_stride": 48,
+   "old_rows": 2,
+   "new_stride": 48,
+   "new_rows": 2
+  },
+  {
+   "type_id": "0xF34610E9",
+   "component": null,
+   "status": "same",
+   "old_stride": 4,
+   "old_rows": 3,
+   "new_stride": 4,
+   "new_rows": 3
+  },
+  {
+   "type_id": "0xF57457DA",
+   "component": null,
+   "status": "same",
+   "old_stride": 8256,
+   "old_rows": 13,
+   "new_stride": 8256,
+   "new_rows": 13
+  }
+ ]
+}

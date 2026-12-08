@@ -1,5 +1,20 @@
 # 战备字段与实机验证（呼叫时间 / 冷却 / 散布 / 使用次数）
 
+<!-- BUILD-REFRESH:26926980 -->
+> **build `26926980` 复核块** · 自动生成（`tools/doc_refresh.py`），改数值请改正文不要改这里
+>
+> 本文数值取自 **26088801**。下面这些是它依赖的表，在当前 build 上的实测状态：
+>
+> | 表 | 明文字节 | 当前几何 | 与上一 build |
+> |---|---:|---|---|
+> | `generated_entities` | 48,884,826 | 279 个组件块 | ✓ 整表变了，但本文提到的组件 stride 未变 |
+> | `generated_stratagem_settings` | 78,312 | 14 组 · 167 行 × 392 B · 尾块 12,284 B | ◆ (82,376 → 78,312) |
+>
+> **有 1 张依赖表已变** ⇒ 引用这些表的几何 / 行号 / 行 id 必须按新 build 重取；其余结论不受影响。
+>
+> 全库几何口径见 [`TABLE-GEOMETRY-26926980`](TABLE-GEOMETRY-26926980.md)；逐篇状态见 [`BUILD-26926980-REFRESH`](BUILD-26926980-REFRESH.md)
+<!-- /BUILD-REFRESH -->
+
 > **build `26088801`**。改数据文件路线，不碰进程内存、不需要 Lua/FFI/注入。
 > 本文把散落的战备行结论合并成一张表，并把"面板为什么显示这个数"写清楚。
 > 相关：`../explosions/EXPLOSION-VISUAL-26088801.md`（视觉与资源包）· `docs/tables/STRATAGEM-SETTINGS-DECODED.md`（行结构全文）

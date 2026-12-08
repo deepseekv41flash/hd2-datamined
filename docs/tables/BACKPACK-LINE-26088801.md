@@ -1,5 +1,26 @@
 # 背包线开线档：Dark Fluid Vessel 的物品 id 与背包相关表（build 26088801）
 
+<!-- BUILD-REFRESH:26926980 -->
+> **build `26926980` 复核块** · 自动生成（`tools/doc_refresh.py`），改数值请改正文不要改这里
+>
+> 本文数值取自 **26088801**。下面这些是它依赖的表，在当前 build 上的实测状态：
+>
+> | 表 | 明文字节 | 当前几何 | 与上一 build |
+> |---|---:|---|---|
+> | `generated_entities` | 48,884,826 | 279 个组件块 | ◆ (47,259,396 → 48,884,826) |
+>
+> ★ **组件步长变了**：本文里这几个组件的字段偏移图**已失效**，要按新 stride 重取
+>
+> - `ObjectiveCarryComponentData` 128 → 152
+> - `MountComponentData` 120 → 128
+> - `ShieldComponentData` 344 → 296
+> - `WeaponDataComponentData` 1240 → 1272
+>
+> **有 1 张依赖表已变** ⇒ 引用这些表的几何 / 行号 / 行 id 必须按新 build 重取；其余结论不受影响。
+>
+> 全库几何口径见 [`TABLE-GEOMETRY-26926980`](TABLE-GEOMETRY-26926980.md)；逐篇状态见 [`BUILD-26926980-REFRESH`](BUILD-26926980-REFRESH.md)
+<!-- /BUILD-REFRESH -->
+
 > 起因：想做未发布战备 **Dark Fluid Vessel**。本文只记**已查到的事实**（物品 id / 资产 / 包 / 相关表几何 / 35 件背包普查），
 > 以及可走的两条投放路线。三态：`✓` 离线可复算 · `⚠` 未验 · `✗` 否证。
 

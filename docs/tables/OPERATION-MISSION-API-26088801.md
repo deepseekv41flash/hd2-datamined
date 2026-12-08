@@ -1,5 +1,19 @@
 # Operation / Mission API 字段含义（build 26251122，2026-10-29 + 11-01 抓包 + game.dll 对表）
 
+<!-- BUILD-REFRESH:26926980 -->
+> **build `26926980` 复核块** · 自动生成（`tools/doc_refresh.py`），改数值请改正文不要改这里
+>
+> 本文数值取自 **26088801**。下面这些是它依赖的表，在当前 build 上的实测状态：
+>
+> | 表 | 明文字节 | 当前几何 | 与上一 build |
+> |---|---:|---|---|
+> | `generated_entities` | 48,884,826 | 279 个组件块 | ✓ 整表变了，但本文提到的组件 stride 未变 |
+>
+> **依赖表未变 / 实体库里本文提到的组件 stride 未变** ⇒ 本文的几何、行号与字段偏移在新 build 上仍然成立。
+>
+> 全库几何口径见 [`TABLE-GEOMETRY-26926980`](TABLE-GEOMETRY-26926980.md)；逐篇状态见 [`BUILD-26926980-REFRESH`](BUILD-26926980-REFRESH.md)
+<!-- /BUILD-REFRESH -->
+
 > 数据源：`variant_mod` MITM 代理（本机 hosts 劫持 `api.live.prod.thehelldiversgame.com`，只改写 `/api/WarSeason/801/Status`，
 > 其余端点只读落盘）。本版本基于 **6 局任务**的完整请求/响应 + 前后 Status 快照：
 > `D:\mod\out\gwe\`（`req_*_api_Operation_*.json` / `*_api_Operation_*.json` / `*_api_WarSeason_801_Status.json`）。

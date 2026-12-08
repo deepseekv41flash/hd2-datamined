@@ -1,5 +1,23 @@
 # 锁定 / 制导武器（lock-on / seek）—— 武器线遗漏项（build 26088801）
 
+<!-- BUILD-REFRESH:26926980 -->
+> **build `26926980` 复核块** · 自动生成（`tools/doc_refresh.py`），改数值请改正文不要改这里
+>
+> 本文数值取自 **26088801**。下面这些是它依赖的表，在当前 build 上的实测状态：
+>
+> | 表 | 明文字节 | 当前几何 | 与上一 build |
+> |---|---:|---|---|
+> | `generated_entities` | 48,884,826 | 279 个组件块 | ◆ (47,259,396 → 48,884,826) |
+>
+> ★ **组件步长变了**：本文里这几个组件的字段偏移图**已失效**，要按新 stride 重取
+>
+> - `WeaponDataComponentData` 1240 → 1272
+>
+> **有 1 张依赖表已变** ⇒ 引用这些表的几何 / 行号 / 行 id 必须按新 build 重取；其余结论不受影响。
+>
+> 全库几何口径见 [`TABLE-GEOMETRY-26926980`](TABLE-GEOMETRY-26926980.md)；逐篇状态见 [`BUILD-26926980-REFRESH`](BUILD-26926980-REFRESH.md)
+<!-- /BUILD-REFRESH -->
+
 > **状态：✓ 结项。** 数据表侧已验证 **两** 个可改旋钮：**锁定距离**（`SensorEye.distance`）与
 > **锁定所需时间**（`GuidanceTarget.lock_on_target_time`）；锥角与可锁目标集合**在引擎侧**（五轮否证）。
 > 本篇把 memmod 时期 `c9-seek` 那条线与当前 build 的**明文表**对上，给出可编辑落点、映射与已跑通的做法。

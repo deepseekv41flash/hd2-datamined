@@ -1,5 +1,24 @@
 # 背包自身属性：字段表与改法（build 26088801）
 
+<!-- BUILD-REFRESH:26926980 -->
+> **build `26926980` 复核块** · 自动生成（`tools/doc_refresh.py`），改数值请改正文不要改这里
+>
+> 本文数值取自 **26088801**。下面这些是它依赖的表，在当前 build 上的实测状态：
+>
+> | 表 | 明文字节 | 当前几何 | 与上一 build |
+> |---|---:|---|---|
+> | `generated_entities` | 48,884,826 | 279 个组件块 | ◆ (47,259,396 → 48,884,826) |
+>
+> ★ **组件步长变了**：本文里这几个组件的字段偏移图**已失效**，要按新 stride 重取
+>
+> - `ShieldComponentData` 344 → 296
+> - `HealthComponentData` 22096 → 22072
+>
+> **有 1 张依赖表已变** ⇒ 引用这些表的几何 / 行号 / 行 id 必须按新 build 重取；其余结论不受影响。
+>
+> 全库几何口径见 [`TABLE-GEOMETRY-26926980`](TABLE-GEOMETRY-26926980.md)；逐篇状态见 [`BUILD-26926980-REFRESH`](BUILD-26926980-REFRESH.md)
+<!-- /BUILD-REFRESH -->
+
 > 目标：**改一件背包自己的数值**——跳跃冷却、跳跃高度、补给的次数、护盾半径/耐久、位移距离……不涉及"给别的背包加能力"（那条线已否证，见 [BACKPACK-LINE §8](BACKPACK-LINE-26088801.md)）。
 > 所有字段名都是 `✓` 证据：**类型名**来自本 build 的 typelib（`tools/typelib.py`，引擎剥掉了成员名但**保留了类型名**），
 > **语义名**来自 HD2Runtime 的 `schemas/entity_fields.json`（pinned build 与本 build 同源 `F5FEE03DCFDB`），两者**逐条偏移对上**。

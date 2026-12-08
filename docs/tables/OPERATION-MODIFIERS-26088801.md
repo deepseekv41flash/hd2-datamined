@@ -1,5 +1,17 @@
 # Operation Modifiers（任务级修饰符）：不在 API，硬编码在 `game.dll` —— build 26088801/26251122
 
+<!-- BUILD-REFRESH:26926980 -->
+> **build `26926980` 复核块** · 自动生成（`tools/doc_refresh.py`），改数值请改正文不要改这里
+>
+> 本文数值取自 **26088801**。下面这些是它依赖的表，在当前 build 上的实测状态：
+>
+> （本文没有直接引用任何 `generated_*.dl_bin`）
+>
+> **有 0 张依赖表已变** ⇒ 引用这些表的几何 / 行号 / 行 id 必须按新 build 重取；其余结论不受影响。
+>
+> 全库几何口径见 [`TABLE-GEOMETRY-26926980`](TABLE-GEOMETRY-26926980.md)；逐篇状态见 [`BUILD-26926980-REFRESH`](BUILD-26926980-REFRESH.md)
+<!-- /BUILD-REFRESH -->
+
 > 目标：wiki 有 [Operation Modifiers](https://helldivers.wiki.gg/wiki/Effects#Operation_Modifiers) 条目
 > （General / Faction-Specific / Removed），想确认「任务级 modifier 字段」是否由服务器下发、能否像
 > GWE type94 / presence 一样用 MITM 注入。

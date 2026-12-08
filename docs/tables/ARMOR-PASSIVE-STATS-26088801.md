@@ -1,5 +1,20 @@
 # 护甲被动 / stat 行的文件侧能力模型（build 26088801）
 
+<!-- BUILD-REFRESH:26926980 -->
+> **build `26926980` 复核块** · 自动生成（`tools/doc_refresh.py`），改数值请改正文不要改这里
+>
+> 本文数值取自 **26088801**。下面这些是它依赖的表，在当前 build 上的实测状态：
+>
+> | 表 | 明文字节 | 当前几何 | 与上一 build |
+> |---|---:|---|---|
+> | `generated_customization_passive_bonuses` | 4,112 | 34 组 · 41 行 × 56 B · 尾块 996 B | ◆ (4,016 → 4,112) |
+> | `generated_entities` | 48,884,826 | 279 个组件块 | ✓ 整表变了，但本文提到的组件 stride 未变 |
+>
+> **有 1 张依赖表已变** ⇒ 引用这些表的几何 / 行号 / 行 id 必须按新 build 重取；其余结论不受影响。
+>
+> 全库几何口径见 [`TABLE-GEOMETRY-26926980`](TABLE-GEOMETRY-26926980.md)；逐篇状态见 [`BUILD-26926980-REFRESH`](BUILD-26926980-REFRESH.md)
+<!-- /BUILD-REFRESH -->
+
 > **一页速查。** 详细证据与逐轮实机记录在 [ARMOR-KIT-WEIGHTS](ARMOR-KIT-WEIGHTS-26088801.md)（§1–§20）。
 > 想改**三数字**（rating / speed / stamina）→ 那个文档；想改**被动与效果**（弹容 / 装填 / 抗性…）→ 本页。
 > 这些「乘数层」与玩家 `AvatarComponentData` 基准字段的连接图（F 缩放体力、S 写 locomotion、Oxygenator=jog/sprint…）

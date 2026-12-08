@@ -1,5 +1,17 @@
 # 任务目标定义表（game.dll .data 0x2CA65D0，build 26251122）
 
+<!-- BUILD-REFRESH:26926980 -->
+> **build `26926980` 复核块** · 自动生成（`tools/doc_refresh.py`），改数值请改正文不要改这里
+>
+> 本文数值取自 **26251122**。下面这些是它依赖的表，在当前 build 上的实测状态：
+>
+> （本文没有直接引用任何 `generated_*.dl_bin`）
+>
+> **有 0 张依赖表已变** ⇒ 引用这些表的几何 / 行号 / 行 id 必须按新 build 重取；其余结论不受影响。
+>
+> 全库几何口径见 [`TABLE-GEOMETRY-26926980`](TABLE-GEOMETRY-26926980.md)；逐篇状态见 [`BUILD-26926980-REFRESH`](BUILD-26926980-REFRESH.md)
+<!-- /BUILD-REFRESH -->
+
 > 一句话：`Mission/end` 请求里的 `objectives[].id` **不是黑盒 hash** —— 它是 game.dll `.data` 里一张
 > 152 条记录的「目标定义表」的行键；每条记录带**名称 locid、描述 locid**，以及一个**关联 badge/统计 id**。
 > 本轮据此把 6 局任务的目标全部翻译成了游戏内文案（见 §3）。

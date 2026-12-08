@@ -1,5 +1,45 @@
 # 表的本地化 ID 槽：从"内部名"走到"游戏内名字"（build 25988413）
 
+<!-- BUILD-REFRESH:26926980 -->
+> **build `26926980` 复核块** · 自动生成（`tools/doc_refresh.py`），改数值请改正文不要改这里
+>
+> 本文数值取自 **25988413**。下面这些是它依赖的表，在当前 build 上的实测状态：
+>
+> | 表 | 明文字节 | 当前几何 | 与上一 build |
+> |---|---:|---|---|
+> | `generated_add_resource_dependencies` | 196 | 2 组 · 7 行 × 16 B | ◆ (180 → 196) |
+> | `generated_arc_settings` | 1,708 | 1 组 · 16 行 × 104 B | ◆ (1,708 → 1,708) |
+> | `generated_beam_settings` | 3,884 | 1 组 · 32 行 × 120 B | ◆ (3,404 → 3,884) |
+> | `generated_candidate_descs` | 812 | 1 组 · 12 行 × 40 B · 尾块 288 B | ✓ sha256 未变 |
+> | `generated_customization_armor_sets` | 460,916 | 434 组 · 6,934 行 × 64 B · 尾块 6,720 B | ◆ (453,204 → 460,916) |
+> | `generated_customization_passive_bonuses` | 4,112 | 34 组 · 41 行 × 56 B · 尾块 996 B | ◆ (4,016 → 4,112) |
+> | `generated_damage_settings` | 57,472 | 2 组 · 683 行 × 84 B（主组 DamageSettings） | ◆ (50,336 → 57,472) |
+> | `generated_entities` | 48,884,826 | 279 个组件块 | ◆ (47,259,396 → 48,884,826) |
+> | `generated_entity_deltas` | 362,608 | 1 组 · 4,532 行 × 80 B · 尾块 20 B | ◆ (352,345 → 362,608) |
+> | `generated_explosion_settings` | 71,548 | 1 组 · 445 行 × 152 B · 尾块 3,864 B | ◆ (68,156 → 71,548) |
+> | `generated_generation_settings` | 50,476 | 1 组 · 106 行 × 472 B · 尾块 416 B | ◆ (10,396 → 50,476) |
+> | `generated_hit_effect_settings` | 84,860 | 1 组 · 1,767 行 × 48 B | ◆ (72,620 → 84,860) |
+> | `generated_modifier_settings` | 1,764 | 15 组 · 52 行 × 24 B · 尾块 32 B | ✓ sha256 未变 |
+> | `generated_planet_data` | 373,044 | 438 组 · 438 行 × 632 B · 尾块 82,208 B | ◆ (369,540 → 373,044) |
+> | `generated_policy_settings` | 480 | 1 组 · 14 行 × 32 B · 尾块 4 B | ✓ sha256 未变 |
+> | `generated_projectile_settings` | 101,500 | 1 组 · 373 行 × 272 B | ◆ (96,604 → 101,500) |
+> | `generated_region_settings` | 3,182,383 | 83 组 · 182 行 × 64 B（主组 GenerationRegionGroup） · 尾块 255 B | ◆ (259,627 → 3,182,383) |
+> | `generated_status_effect_settings` | 14,464 | 2 组 · 75 行 × 160 B（主组 StatusEffectSettings） · 尾块 1,140 B | ◆ (14,020 → 14,464) |
+> | `generated_stratagem_settings` | 78,312 | 14 组 · 167 行 × 392 B · 尾块 12,284 B | ◆ (82,376 → 78,312) |
+> | `generated_stratagem_upgrade_settings` | 133 | 1 组 · 1 行 × 64 B · 尾块 25 B | ✓ sha256 未变 |
+> | `generated_unit_customization_settings` | 24,792 | 12 组 · 377 行 × 64 B · 尾块 372 B | ◆ (27,744 → 24,792) |
+> | `generated_weapon_customization_settings` | 31,056 | 9 组 · 254 行 × 88 B · 尾块 8,340 B | ◆ (30,824 → 31,056) |
+> | `generated_zone_data` | 505,524 | 87 组 · 421 行 × 1064 B · 尾块 44,253 B | ◆ (518,478 → 505,524) |
+>
+> ★ **组件步长变了**：本文里这几个组件的字段偏移图**已失效**，要按新 stride 重取
+>
+> - `BombardmentComponentData` 192 → 216
+>
+> **有 19 张依赖表已变** ⇒ 引用这些表的几何 / 行号 / 行 id 必须按新 build 重取；其余结论不受影响。
+>
+> 全库几何口径见 [`TABLE-GEOMETRY-26926980`](TABLE-GEOMETRY-26926980.md)；逐篇状态见 [`BUILD-26926980-REFRESH`](BUILD-26926980-REFRESH.md)
+<!-- /BUILD-REFRESH -->
+
 一句话：**表行里存的不是字符串，是 32 位本地化 ID**；`.strings` 资源是一张全局的
 ID→文本表（英文 18 个 blob / 24,846 条 / 15 种语言同构）。把这条打通之后，**六张表**
 的绝大多数行都拿到了游戏内文本：

@@ -1,5 +1,24 @@
 # 蓄力武器（charge-up）—— 组件表定位与字段图（build 26088801）
 
+<!-- BUILD-REFRESH:26926980 -->
+> **build `26926980` 复核块** · 自动生成（`tools/doc_refresh.py`），改数值请改正文不要改这里
+>
+> 本文数值取自 **26088801**。下面这些是它依赖的表，在当前 build 上的实测状态：
+>
+> | 表 | 明文字节 | 当前几何 | 与上一 build |
+> |---|---:|---|---|
+> | `generated_entities` | 48,884,826 | 279 个组件块 | ◆ (47,259,396 → 48,884,826) |
+> | `generated_explosion_settings` | 71,548 | 1 组 · 445 行 × 152 B · 尾块 3,864 B | ◆ (68,156 → 71,548) |
+>
+> ★ **组件步长变了**：本文里这几个组件的字段偏移图**已失效**，要按新 stride 重取
+>
+> - `WeaponDataComponentData` 1240 → 1272
+>
+> **有 2 张依赖表已变** ⇒ 引用这些表的几何 / 行号 / 行 id 必须按新 build 重取；其余结论不受影响。
+>
+> 全库几何口径见 [`TABLE-GEOMETRY-26926980`](TABLE-GEOMETRY-26926980.md)；逐篇状态见 [`BUILD-26926980-REFRESH`](BUILD-26926980-REFRESH.md)
+<!-- /BUILD-REFRESH -->
+
 > **状态：✓ 主线打通。** 蓄力时间 ✓ 实机（ARC-3 一按即放）· 过蓄伤害 = `DamageMin→DamageOver` 插值 ·
 > 过蓄自毁爆炸行已定位（Railgun type 326 → 伤害类型 362）且 **✓ 实机**（过蓄不伤己）·
 > 射击模式另有专篇 [WEAPON-FIRE-MODES](WEAPON-FIRE-MODES-26088801.md)。

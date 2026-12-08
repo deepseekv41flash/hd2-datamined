@@ -1,5 +1,25 @@
 # `weapon_customization_settings` 解码（build 25988413）
 
+<!-- BUILD-REFRESH:26926980 -->
+> **build `26926980` 复核块** · 自动生成（`tools/doc_refresh.py`），改数值请改正文不要改这里
+>
+> 本文数值取自 **25988413**。下面这些是它依赖的表，在当前 build 上的实测状态：
+>
+> | 表 | 明文字节 | 当前几何 | 与上一 build |
+> |---|---:|---|---|
+> | `generated_entities` | 48,884,826 | 279 个组件块 | ◆ (47,259,396 → 48,884,826) |
+> | `generated_entity_deltas` | 362,608 | 1 组 · 4,532 行 × 80 B · 尾块 20 B | ◆ (352,345 → 362,608) |
+> | `generated_weapon_customization_settings` | 31,056 | 9 组 · 254 行 × 88 B · 尾块 8,340 B | ◆ (30,824 → 31,056) |
+>
+> ★ **组件步长变了**：本文里这几个组件的字段偏移图**已失效**，要按新 stride 重取
+>
+> - `WeaponDataComponentData` 1240 → 1272
+>
+> **有 3 张依赖表已变** ⇒ 引用这些表的几何 / 行号 / 行 id 必须按新 build 重取；其余结论不受影响。
+>
+> 全库几何口径见 [`TABLE-GEOMETRY-26926980`](TABLE-GEOMETRY-26926980.md)；逐篇状态见 [`BUILD-26926980-REFRESH`](BUILD-26926980-REFRESH.md)
+<!-- /BUILD-REFRESH -->
+
 > 这张表是**武器配件总表**：252 行 = 弹种 82 + 弹匣 57 + 枪口 37 + 瞄具 22 + 下挂 20 +
 > 备选弹种 15 + 涂装 12 + 内部件 4 + 扳机 3。
 > 整表可读导出：`refs/exports/weapon_customization_settings.csv`（252 行 × 13 字段，含行名）。

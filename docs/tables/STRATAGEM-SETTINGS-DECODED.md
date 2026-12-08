@@ -1,5 +1,20 @@
 # `stratagem_settings` 解码（build 25988413）
 
+<!-- BUILD-REFRESH:26926980 -->
+> **build `26926980` 复核块** · 自动生成（`tools/doc_refresh.py`），改数值请改正文不要改这里
+>
+> 本文数值取自 **25988413**。下面这些是它依赖的表，在当前 build 上的实测状态：
+>
+> | 表 | 明文字节 | 当前几何 | 与上一 build |
+> |---|---:|---|---|
+> | `generated_explosion_settings` | 71,548 | 1 组 · 445 行 × 152 B · 尾块 3,864 B | ◆ (68,156 → 71,548) |
+> | `generated_stratagem_settings` | 78,312 | 14 组 · 167 行 × 392 B · 尾块 12,284 B | ◆ (82,376 → 78,312) |
+>
+> **有 2 张依赖表已变** ⇒ 引用这些表的几何 / 行号 / 行 id 必须按新 build 重取；其余结论不受影响。
+>
+> 全库几何口径见 [`TABLE-GEOMETRY-26926980`](TABLE-GEOMETRY-26926980.md)；逐篇状态见 [`BUILD-26926980-REFRESH`](BUILD-26926980-REFRESH.md)
+<!-- /BUILD-REFRESH -->
+
 > 153 行 × 400 B，12 个组（每组一个系族）。**行名由每行自带的指针解析，153/153。**
 > 整表导出：`refs/exports/stratagem_settings.csv`（153 行 × 68 字段，含 name / name_key / desc_key）。
 

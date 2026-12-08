@@ -1,5 +1,19 @@
 # `StickyComponentData`（粘附组件）全解 —— build 26088801
 
+<!-- BUILD-REFRESH:26926980 -->
+> **build `26926980` 复核块** · 自动生成（`tools/doc_refresh.py`），改数值请改正文不要改这里
+>
+> 本文数值取自 **26088801**。下面这些是它依赖的表，在当前 build 上的实测状态：
+>
+> | 表 | 明文字节 | 当前几何 | 与上一 build |
+> |---|---:|---|---|
+> | `generated_entities` | 48,884,826 | 279 个组件块 | ✓ 整表变了，但本文提到的组件 stride 未变 |
+>
+> **依赖表未变 / 实体库里本文提到的组件 stride 未变** ⇒ 本文的几何、行号与字段偏移在新 build 上仍然成立。
+>
+> 全库几何口径见 [`TABLE-GEOMETRY-26926980`](TABLE-GEOMETRY-26926980.md)；逐篇状态见 [`BUILD-26926980-REFRESH`](BUILD-26926980-REFRESH.md)
+<!-- /BUILD-REFRESH -->
+
 > **一句话**：块 payload **2,056 B** = 索引 608 B（**38 槽 × 16 B**）+ **19 行 × 76 B**（19 行全部被引用）。
 > 行里有**附着旋转/偏移**、两组 flag、**一个命中伤害行**、两个 `AbilityId`，以及若干未解哈希。
 > 相关：[STATUS-EFFECTS](STATUS-EFFECTS-26088801.md)（热熔专题）· [WEAPON-FIRE-MODES](WEAPON-FIRE-MODES-26088801.md)

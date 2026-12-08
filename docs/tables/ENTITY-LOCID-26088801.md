@@ -1,5 +1,29 @@
 # 实体库的本地化 ID 字段：`实体 → 游戏内名字`（build 26088801）
 
+<!-- BUILD-REFRESH:26926980 -->
+> **build `26926980` 复核块** · 自动生成（`tools/doc_refresh.py`），改数值请改正文不要改这里
+>
+> 本文数值取自 **26088801**。下面这些是它依赖的表，在当前 build 上的实测状态：
+>
+> | 表 | 明文字节 | 当前几何 | 与上一 build |
+> |---|---:|---|---|
+> | `generated_candidate_descs` | 812 | 1 组 · 12 行 × 40 B · 尾块 288 B | ✓ sha256 未变 |
+> | `generated_entities` | 48,884,826 | 279 个组件块 | ◆ (47,259,396 → 48,884,826) |
+>
+> ★ **组件步长变了**：本文里这几个组件的字段偏移图**已失效**，要按新 stride 重取
+>
+> - `WeaponDataComponentData` 1240 → 1272
+> - `InteractableComponentData` 1104 → 1136
+> - `InteractableMinigameComponentData` 10432 → 14064
+> - `ObjectiveCarryComponentData` 128 → 152
+> - `HealthComponentData` 22096 → 22072
+> - `BombardmentComponentData` 192 → 216
+>
+> **有 1 张依赖表已变** ⇒ 引用这些表的几何 / 行号 / 行 id 必须按新 build 重取；其余结论不受影响。
+>
+> 全库几何口径见 [`TABLE-GEOMETRY-26926980`](TABLE-GEOMETRY-26926980.md)；逐篇状态见 [`BUILD-26926980-REFRESH`](BUILD-26926980-REFRESH.md)
+<!-- /BUILD-REFRESH -->
+
 > 状态：**✓ 实测**（只读静态解析，2026-10-22）。对象是 `data/game/generated_entities.dl_bin`
 > 明文 47,259,396 B（Murmur64A `8E49771B181FFAA1`，sha256 `dc6d52a1…f5f98b`；
 > 与 build 25988413 的 entities 明文**逐字节相同**，所以本文结论对两个 build 同时成立）。

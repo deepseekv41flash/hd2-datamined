@@ -1,5 +1,20 @@
 # `SquadTransportComponentData` 全解：谁在用、每个字段是什么 —— build `26251122`
 
+<!-- BUILD-REFRESH:26926980 -->
+> **build `26926980` 复核块** · 自动生成（`tools/doc_refresh.py`），改数值请改正文不要改这里
+>
+> 本文数值取自 **26251122**。下面这些是它依赖的表，在当前 build 上的实测状态：
+>
+> | 表 | 明文字节 | 当前几何 | 与上一 build |
+> |---|---:|---|---|
+> | `generated_entities` | 48,884,826 | 279 个组件块 | ✓ 整表变了，但本文提到的组件 stride 未变 |
+> | `generated_stratagem_settings` | 78,312 | 14 组 · 167 行 × 392 B · 尾块 12,284 B | ◆ (82,376 → 78,312) |
+>
+> **有 1 张依赖表已变** ⇒ 引用这些表的几何 / 行号 / 行 id 必须按新 build 重取；其余结论不受影响。
+>
+> 全库几何口径见 [`TABLE-GEOMETRY-26926980`](TABLE-GEOMETRY-26926980.md)；逐篇状态见 [`BUILD-26926980-REFRESH`](BUILD-26926980-REFRESH.md)
+<!-- /BUILD-REFRESH -->
+
 > **一句话**：它**不是** SEAF 小队运输机独有的表 —— 6 个实体在用它（2 架 `Dropship`、1 艘 `Warp Ship`、
 > 1 个 SEAF 运输穿梭机、2 台 `Factory Strider`）。它定义的是「**这个载体怎么把一小队单位放出来**」：
 > 走哪个节点（`+0x08` 是节点名的 murmur32）、放几组、每组引用什么资源。

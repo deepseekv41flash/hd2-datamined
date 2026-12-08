@@ -1,5 +1,23 @@
 # 状态效果表 `generated_status_effect_settings` 全解（build 26088801）
 
+<!-- BUILD-REFRESH:26926980 -->
+> **build `26926980` 复核块** · 自动生成（`tools/doc_refresh.py`），改数值请改正文不要改这里
+>
+> 本文数值取自 **26088801**。下面这些是它依赖的表，在当前 build 上的实测状态：
+>
+> | 表 | 明文字节 | 当前几何 | 与上一 build |
+> |---|---:|---|---|
+> | `generated_entities` | 48,884,826 | 279 个组件块 | ✓ 整表变了，但本文提到的组件 stride 未变 |
+> | `generated_explosion_settings` | 71,548 | 1 组 · 445 行 × 152 B · 尾块 3,864 B | ◆ (68,156 → 71,548) |
+> | `generated_projectile_settings` | 101,500 | 1 组 · 373 行 × 272 B | ◆ (96,604 → 101,500) |
+> | `generated_projectile_settings2` | — | — | 不在本 build 明文里 |
+> | `generated_status_effect_settings` | 14,464 | 2 组 · 75 行 × 160 B（主组 StatusEffectSettings） · 尾块 1,140 B | ◆ (14,020 → 14,464) |
+>
+> **有 3 张依赖表已变** ⇒ 引用这些表的几何 / 行号 / 行 id 必须按新 build 重取；其余结论不受影响。
+>
+> 全库几何口径见 [`TABLE-GEOMETRY-26926980`](TABLE-GEOMETRY-26926980.md)；逐篇状态见 [`BUILD-26926980-REFRESH`](BUILD-26926980-REFRESH.md)
+<!-- /BUILD-REFRESH -->
+
 > **一句话**：73 行 × **160 B** + 末尾 **1,096 B 名字 blob**，**第 i 条名字 = 第 i 行**；
 > 从此每个 status id 都有名字和"每跳伤害行"。**Thermite = id 13**（tick 伤害行 533），
 > 但全库**没有任何字段引用它**（见 §5）。

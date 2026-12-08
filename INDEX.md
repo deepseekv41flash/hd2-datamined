@@ -2,8 +2,13 @@
 
 > **本仓库唯一索引入口。** [README](README.md) 只讲「这是什么、怎么上手」；所有文档都从这里进。
 >
-> 当前验证 build **`26251122`** ｜ 历史基线 `25480438` → `25988413` → `26088801`
+> 当前验证 build **`26926980`** ｜ 历史基线 `25480438` → `25988413` → `26088801` → `26251122` → `26568081`
 > **事实类**文档文件名带 build 号，结论只对那个 build 成立；**方法类**不带 build 号，跨 build 有效。
+> ★ **换 build 后哪篇还能信**：每篇 `docs/tables/*.md` 顶上现在都有一段自动生成的
+> 「build 复核块」（依赖表逐张 sha256 状态 + 组件 stride 是否变了 + 当前几何），
+> 汇总在 **[BUILD-26926980-REFRESH](docs/tables/BUILD-26926980-REFRESH.md)**，
+> 全库 56 张表的当前几何在 **[TABLE-GEOMETRY-26926980](docs/tables/TABLE-GEOMETRY-26926980.md)**；
+> 两者都由 `tools/doc_refresh.py` / `tools/table_geometry_now.py` 生成，可重跑。
 > 每个 build 到底改了什么 → [§2 的 `builds/` 小节（跨 build 对照表）](#builds)；新 build 到手先跑哪三步 → **[BUILDS.md](BUILDS.md)**。
 > 链接自检：`python tools/check_links.py`（0 断链才算过）。
 >
@@ -39,7 +44,7 @@
 | 换弹头（整行搬运）/ 换爆炸效果 | [EXPLOSION-PROJECTILE](docs/explosions/EXPLOSION-PROJECTILE-25988413.md) | 全文 | `25988413` |
 | 武器数值 / 可选弹种 / 独立弹药池 | [ENTITY-TABLE](docs/tables/ENTITY-TABLE-25988413.md) | §9 | `25988413` |
 | 武器配件与槽位 | [WEAPON-CUSTOMIZATION-DECODED](docs/tables/WEAPON-CUSTOMIZATION-DECODED.md) | 全文 | `25988413` |
-| **改武器伤害 / 穿甲** | [DAMAGE-SETTINGS](docs/tables/DAMAGE-SETTINGS-26088801.md) | **§2 字段图 · §4 共享行 · §5 宿主策略**（行内零 padding 也能改） | `26088801` |
+| **改武器伤害 / 穿甲** | [DAMAGE-SETTINGS](docs/tables/DAMAGE-SETTINGS-26088801.md) | **§2 字段图 · §2.9 本 build 的 84 B 布局（`+44` 新字段）· §2.10 BOM-30 爆炸伤害行 502 · §4 共享行 · §5 宿主策略** | `26088801` → §2.9/§2.10 `26926980` |
 | **武器备弹 / 让背包武器自带备弹** | [WEAPON-AMMO-RESERVE](docs/tables/WEAPON-AMMO-RESERVE-26088801.md) | **§2 `Rounds +0x50/+0x54/+0x58` · §3 `Magazine +0x88/+0x8C/+0x94` · §5 四把配方** | `26088801` |
 | **近炸引信（空炸 / 破片弹）** | [PROJECTILE-PROXIMITY](docs/tables/PROJECTILE-PROXIMITY-26088801.md) | **§1 引信段字段 · §3 AC-8 为什么要找备弹 289 · §4 怎么改** | `26088801` |
 | 弹幕轮数 / 每轮弹数 / 散布 | [STRATAGEM-FIELDS](docs/tables/STRATAGEM-FIELDS-26088801.md) · [ENTITY-TABLE](docs/tables/ENTITY-TABLE-25988413.md) | §3 散布 · §5 弹幕组件 | `26088801` |
@@ -127,7 +132,7 @@
 |---|---|---:|
 | [`builds/`](docs/builds/) | 每个 build 的总体变化、差异、路线取舍 | 5 |
 | [`engine/`](docs/engine/) | 引擎侧：格式封装（含明文层容器布局）、API 面、Lua 运行时、探针、加载器、**有限数量的跨包加载** | 11 |
-| [`tables/`](docs/tables/) | 数据表与实体库的解码 / 改写 | 24 |
+| [`tables/`](docs/tables/) | 数据表与实体库的解码 / 改写（含自动生成的几何/复核两篇） | 26 |
 | [`explosions/`](docs/explosions/) | 爆炸与弹头（玩法层 + 外观层） | 2 |
 | [`boundaries/`](docs/boundaries/) | 被挡住的路：进程内存、虚拟机 | 2 |
 | [`cases/`](docs/cases/) | 案例与外部参照：社区包、贴图委托、wiki 数据、**完整工作流**、**老 mod→数据路线修复版 playbook（含两个 C 档样板）**、**第三方护甲多被动 / Sterilizer 改治疗 / P-11 Self-Heal / VanillaPlus 两件 / SHODAN 额外战备 侦察**、**网络复制层探针系列**、**实体表在线改写实机证明**、**EXO-45 换臂（memmod 复现）**、**HD2 Integrated Armor System（闭源护甲外观系统）侦察** | 27 |
@@ -175,6 +180,8 @@
 
 | 文档 | 一句话 | build |
 |---|---|---|
+| ★★ [BUILD-26926980-REFRESH](docs/tables/BUILD-26926980-REFRESH.md) | **换 build 后「哪篇还能信」的台账**（`tools/doc_refresh.py` 生成）：49 篇旧 build 文档 × 它依赖的表 × 逐张 sha256 三态（✓ 未变 / ◆ 已变 / ＋ 新增）+ **实体库里 stride 真变了的组件点名**（只有 13 个：AiEnemy 736→744 · Bombardment 192→216 · Health 22096→22072 · Interactable 1104→1136 · InteractableMinigame 10432→14064 · MeleeWeapon 192→224 · Mount 120→128 · ObjectiveCarry 128→152 · Shield 344→296 · Throwable 360→400 · Vehicle 3704→3712 · WeaponData 1240→1272 · WeaponLinker 12→20） | `26926980` |
+| ★★ [TABLE-GEOMETRY-26926980](docs/tables/TABLE-GEOMETRY-26926980.md) | **56 张明文表的当前几何**（`tools/table_geometry_now.py --md` 生成）：每张的明文字节 / 组数 / 容器→元素类型 / **行 × 步长** / 尾块 / 行数来源。口径三条：stride 取**元素类型**不是容器、行数以**描述符**为准（爆炸表 445 不是 470）、尾块是组内字符串 blob 不是 padding | `26926980` |
 | ★★ [BOOSTER-COMPLETE-26088801](docs/tables/BOOSTER-COMPLETE-26088801.md) | **Booster 线收口**：定义在 `game.dll` 21 行硬编码表（`0x2CB4840`/`0x38`：`+0` itemId · **`+4` granted StratagemType** · **`+8` 调谐标量** · locids），55 张明文表 0 命中；**标量不是指针**（行内无 64 位槽；`FLEXIBLE 0.75 ↔ wiki 2:00→1:30` 逐值吻合）；数据侧落点四形态，**能改的只有 6 条**（Firebomb 83 · Stun 335 · Concealed 401 · ARP 实体 · Surplus EAT 战备 15 · Experimental 状态 29）；目录 30 条里 10 条本地无定义；改倍率/新增行只能动 `game.dll`（不碰） | `26251122` |
 | ★★ [FACTION-BEHAVIOR-26088801](docs/tables/FACTION-BEHAVIOR-26088801.md) | **阵营/AI 行为/外来件/特效的全线台账**：`Faction +0` 位掩码（2=终结者 4=光明族 8=自动化 1=超级地球）· `Behavior +0`（645→658 把 AI 领走）· 挂载换件 · **§17 特效根因：粒子包写在教学关行 138 ⇒ 普通任务不读；搬到 SOS 行 59 后拖尾/命中爆炸全出（✓ 实机）** · `+0xC8` 额外战备链把声明口带进栏（✓ 实机） | `26088801` |
 | ★ [EXO-ARM-VARIANTS-26088801](docs/tables/EXO-ARM-VARIANTS-26088801.md) | **机甲臂件变体普查**：社区编号 MK2/MK3 对应哪些实体键；200 发机炮件与原版只差「弹匣 100→200 + 默认射速 175→300 rpm」；真正的 `_MK2` 类型在导弹家族（伤害/AP/爆炸逐项对照） | `26088801` |
@@ -201,7 +208,7 @@
 | ★★ [WEAPON-CUSTOMIZATION-26251122](docs/tables/WEAPON-CUSTOMIZATION-26251122.md) | **武器配件 + 装备槽 + 世界拾取门 + 实体蓝图**：§9 L0 对支援/副武器生效、§10 投送舱送武器（rack 槽吃武器实体键）、§11 LAS-22 全功能配方（舱送 + 整包驻留 + L0 换配件 + 附件资源逐条驻留）；**§12 本轮新增：`LoadoutEntry +0x04` 槽类型枚举 1主/2支援/3副/4投掷（139/139 统计 + 主↔副双向实机互换可装备可开火；支援武器惰性；投掷 4→1 军械库进 PRIMARY 可装备但**进任务崩**=槽可换≠武器能力）· `Interactable +0x30` 交互形态 1=掉落物拾取 / 13=舱附着取用 / 2=无 · 10 组实机拾取门矩阵 · 实体表块 0 顶层蓝图（4096×32B + 27,050 u16 组件清单，Interactable=247）· P-41 未发布副武器三连败否证（补组件 = 舱落地卡死）** | `26251122` |
 | ★ [STRATAGEM-SETTINGS-DECODED](docs/tables/STRATAGEM-SETTINGS-DECODED.md) | 战备表 400 B 行 / 12 组解码，含三处旧结论的自我否证 | `25988413` |
 | ★ [STRATAGEM-FIELDS-26088801](docs/tables/STRATAGEM-FIELDS-26088801.md) | 战备字段总表：面板公式（先预测后实测）、散布、**Eagle 回收（§5.4）**、条目 ID 重复=崩溃 | `26088801` |
-| ★ [DAMAGE-SETTINGS-26088801](docs/tables/DAMAGE-SETTINGS-26088801.md) | 伤害表 76 B 行字段图：5 张引用表 / 共享伤害行 / **行内零 padding 的宿主策略** / 完整改值链 | `26088801` |
+| ★ [DAMAGE-SETTINGS-26088801](docs/tables/DAMAGE-SETTINGS-26088801.md) | 伤害表字段图：5 张引用表 / 共享伤害行 / **行内零 padding 的宿主策略** / 完整改值链；**§2.9 84 B 新布局（`+44` 插入新 f32，全表只有 DI-2 的 id 245 是 1.25）· §2.10 BOM-30 爆炸伤害行 502 = 10000/10000 AP 10** | `26088801` · §2.9/§2.10 `26926980` |
 | ★★ [SENTRY-TURRET-FIELDS-26088801](docs/tables/SENTRY-TURRET-FIELDS-26088801.md) | **哨戒/阵地炮塔的字段图**：寿命 = `HellpodPayloadComponentData +0x04`（f32 秒；MG-43=150、迫击炮=180、人操阵地=0 不自毁）—— 三源交叉（本仓库数据 / SHODAN「Time deployed (s)」/ wiki）；另给 StratagemInfo、Turret（转速/俯仰·水平限位）、弹匣、射速三档、ergonomics、护甲的逐字段对照表 | `26088801` |
 | ★ [POD-RACK-26088801](docs/tables/POD-RACK-26088801.md) | 投送舱换载荷：rack 568 B 行 / 槽位语义 / **`+0xA8`+`+0xF8` 双包声明** / item→包解析表 / 六轮实机 / **§8 整包补丁驻留（✓✓：一个舱三件、两个零声明）** | `26088801` |
 | ★★ [TURRET-SM-RECIPES-26088801](docs/tables/TURRET-SM-RECIPES-26088801.md) | **炮塔/工事状态机配方总表（手册型）**：一个 u32 修好一件（出场即展开、不自转、能瞄准）。五条判据 = 模板 A 选展开态 / 模板 B 钉"部署过渡末帧定格" / 按 state 名 `0x9EA750D5` 关扫视层 / 人操两轴只看"是不是常开 `Time` 层 + 有键 clip" / 字节级自检；**11 件逐件配方**（AC-8·火箭·火焰·激光·迫击炮·特斯拉·MG-43·加特林·HMG-101·AT-12·FX-12）+ 一件一行总表 + 11 条已踩坑 | `26088801` |

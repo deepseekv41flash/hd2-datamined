@@ -1,5 +1,24 @@
 # 表内逐行名字的两种取法（build 25988413）
 
+<!-- BUILD-REFRESH:26926980 -->
+> **build `26926980` 复核块** · 自动生成（`tools/doc_refresh.py`），改数值请改正文不要改这里
+>
+> 本文数值取自 **25988413**。下面这些是它依赖的表，在当前 build 上的实测状态：
+>
+> | 表 | 明文字节 | 当前几何 | 与上一 build |
+> |---|---:|---|---|
+> | `generated_language_settings` | 3,948 | 1 组 · 15 行 × 208 B · 尾块 784 B | ✓ sha256 未变 |
+> | `generated_planet_override_settings` | 37,298 | 13 组 · 44 行 × 40 B · 尾块 35,014 B | ◆ (35,474 → 37,298) |
+> | `generated_status_effect_settings` | 14,464 | 2 组 · 75 行 × 160 B（主组 StatusEffectSettings） · 尾块 1,140 B | ◆ (14,020 → 14,464) |
+> | `generated_stratagem_settings` | 78,312 | 14 组 · 167 行 × 392 B · 尾块 12,284 B | ◆ (82,376 → 78,312) |
+> | `generated_stratagem_upgrade_settings` | 133 | 1 组 · 1 行 × 64 B · 尾块 25 B | ✓ sha256 未变 |
+> | `generated_weapon_customization_settings` | 31,056 | 9 组 · 254 行 × 88 B · 尾块 8,340 B | ◆ (30,824 → 31,056) |
+>
+> **有 4 张依赖表已变** ⇒ 引用这些表的几何 / 行号 / 行 id 必须按新 build 重取；其余结论不受影响。
+>
+> 全库几何口径见 [`TABLE-GEOMETRY-26926980`](TABLE-GEOMETRY-26926980.md)；逐篇状态见 [`BUILD-26926980-REFRESH`](BUILD-26926980-REFRESH.md)
+<!-- /BUILD-REFRESH -->
+
 > 55 张 `.dl_bin` 里**只有 6 张**带行级名字，而且它们的取法不能混用。这篇讲清楚判据、证据、
 > 以及**上一版在哪两张表上取错了名**。
 

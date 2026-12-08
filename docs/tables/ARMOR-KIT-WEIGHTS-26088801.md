@@ -1,5 +1,20 @@
 # 护甲三数字的文件侧入口：`generated_customization_armor_sets.dl_bin` 的「部件档位」
 
+<!-- BUILD-REFRESH:26926980 -->
+> **build `26926980` 复核块** · 自动生成（`tools/doc_refresh.py`），改数值请改正文不要改这里
+>
+> 本文数值取自 **26088801**。下面这些是它依赖的表，在当前 build 上的实测状态：
+>
+> | 表 | 明文字节 | 当前几何 | 与上一 build |
+> |---|---:|---|---|
+> | `generated_customization_armor_sets` | 460,916 | 434 组 · 6,934 行 × 64 B · 尾块 6,720 B | ◆ (453,204 → 460,916) |
+> | `generated_customization_passive_bonuses` | 4,112 | 34 组 · 41 行 × 56 B · 尾块 996 B | ◆ (4,016 → 4,112) |
+>
+> **有 2 张依赖表已变** ⇒ 引用这些表的几何 / 行号 / 行 id 必须按新 build 重取；其余结论不受影响。
+>
+> 全库几何口径见 [`TABLE-GEOMETRY-26926980`](TABLE-GEOMETRY-26926980.md)；逐篇状态见 [`BUILD-26926980-REFRESH`](BUILD-26926980-REFRESH.md)
+<!-- /BUILD-REFRESH -->
+
 > build `26088801` · 2026-10-24 · 状态：**✓✓ 实机**（面板 200/450/050 与预测逐位相同，移速变慢，受伤等同 200 甲）· **✓ 离线**（135/135 数值复现）
 
 ## 0. 一句话

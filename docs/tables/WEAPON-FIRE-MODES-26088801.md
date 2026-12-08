@@ -1,5 +1,36 @@
 # 武器射击模式 / 射速档位（fire modes & ROF）—— 数据表能力模型（build 26088801）
 
+<!-- BUILD-REFRESH:26926980 -->
+> **build `26926980` 复核块** · 自动生成（`tools/doc_refresh.py`），改数值请改正文不要改这里
+>
+> 本文数值取自 **26088801**。下面这些是它依赖的表，在当前 build 上的实测状态：
+>
+> | 表 | 明文字节 | 当前几何 | 与上一 build |
+> |---|---:|---|---|
+> | `generated_animation_event_trigger_settings` | 175,052 | 1 组 · 221 行 × 24 B · 尾块 169,704 B | ◆ (165,068 → 175,052) |
+> | `generated_damage_settings` | 57,472 | 2 组 · 683 行 × 84 B（主组 DamageSettings） | ◆ (50,336 → 57,472) |
+> | `generated_destruction_settings` | 1,689,804 | 1693 组 · 8,206 行 × 168 B（主组 DestructionSettings） · 尾块 139,280 B | ◆ (1,643,910 → 1,689,804) |
+> | `generated_distant_war_effect_settings` | 1,588 | 8 组 · 28 行 × 48 B · 尾块 48 B | ◆ (1,468 → 1,588) |
+> | `generated_entities` | 48,884,826 | 279 个组件块 | ◆ (47,259,396 → 48,884,826) |
+> | `generated_entity_deltas` | 362,608 | 1 组 · 4,532 行 × 80 B · 尾块 20 B | ◆ (352,345 → 362,608) |
+> | `generated_explosion_settings` | 71,548 | 1 组 · 445 行 × 152 B · 尾块 3,864 B | ◆ (68,156 → 71,548) |
+> | `generated_hit_effect_settings` | 84,860 | 1 组 · 1,767 行 × 48 B | ◆ (72,620 → 84,860) |
+> | `generated_status_effect_settings` | 14,464 | 2 组 · 75 行 × 160 B（主组 StatusEffectSettings） · 尾块 1,140 B | ◆ (14,020 → 14,464) |
+> | `generated_stratagem_settings` | 78,312 | 14 组 · 167 行 × 392 B · 尾块 12,284 B | ◆ (82,376 → 78,312) |
+> | `generated_surface_effect_settings` | 317,004 | 1 组 · 7,924 行 × 40 B | ◆ (305,804 → 317,004) |
+> | `generated_unit_effect_settings` | 72,436 | 1 组 · 488 行 × 112 B · 尾块 17,736 B | ◆ (63,004 → 72,436) |
+> | `generated_weapon_customization_settings` | 31,056 | 9 组 · 254 行 × 88 B · 尾块 8,340 B | ◆ (30,824 → 31,056) |
+>
+> ★ **组件步长变了**：本文里这几个组件的字段偏移图**已失效**，要按新 stride 重取
+>
+> - `WeaponDataComponentData` 1240 → 1272
+> - `MeleeWeaponComponentData` 192 → 224
+>
+> **有 13 张依赖表已变** ⇒ 引用这些表的几何 / 行号 / 行 id 必须按新 build 重取；其余结论不受影响。
+>
+> 全库几何口径见 [`TABLE-GEOMETRY-26926980`](TABLE-GEOMETRY-26926980.md)；逐篇状态见 [`BUILD-26926980-REFRESH`](BUILD-26926980-REFRESH.md)
+<!-- /BUILD-REFRESH -->
+
 > **状态：核心已实机打通。** 能给**任意武器**加「全自动」「齐射」「全射」，能造/删安全模式，
 > 也能改 rpm 三档。尚未打通：槽位上限 3、齐射的"多发"（受枪管数约束，在模型侧）。
 > 相关：[CHARGE-WEAPONS](CHARGE-WEAPONS-26088801.md)（蓄力 / 过蓄 / 爆炸）·

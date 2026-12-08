@@ -1,5 +1,25 @@
 # `game.dll` 两张硬编码目录：Operation 类型/impact 族 + 舰船升级模块（build 26251122，✓ 只读）
 
+<!-- BUILD-REFRESH:26926980 -->
+> **build `26926980` 复核块** · 自动生成（`tools/doc_refresh.py`），改数值请改正文不要改这里
+>
+> 本文数值取自 **26088801**。下面这些是它依赖的表，在当前 build 上的实测状态：
+>
+> | 表 | 明文字节 | 当前几何 | 与上一 build |
+> |---|---:|---|---|
+> | `generated_entities` | 48,884,826 | 279 个组件块 | ◆ (47,259,396 → 48,884,826) |
+> | `generated_stratagem_settings` | 78,312 | 14 组 · 167 行 × 392 B · 尾块 12,284 B | ◆ (82,376 → 78,312) |
+> | `generated_stratagem_upgrade_settings` | 133 | 1 组 · 1 行 × 64 B · 尾块 25 B | ✓ sha256 未变 |
+>
+> ★ **组件步长变了**：本文里这几个组件的字段偏移图**已失效**，要按新 stride 重取
+>
+> - `MountComponentData` 120 → 128
+>
+> **有 2 张依赖表已变** ⇒ 引用这些表的几何 / 行号 / 行 id 必须按新 build 重取；其余结论不受影响。
+>
+> 全库几何口径见 [`TABLE-GEOMETRY-26926980`](TABLE-GEOMETRY-26926980.md)；逐篇状态见 [`BUILD-26926980-REFRESH`](BUILD-26926980-REFRESH.md)
+<!-- /BUILD-REFRESH -->
+
 > 承接 [GAME-DLL-PLAINTEXT-26088801](GAME-DLL-PLAINTEXT-26088801.md) 的“高价值线索”。本文把两个数据簇解到可用粒度；
 > 提取器：`tools/gamedll_catalog_extract.py`（`--json out/gamedll-catalogs.json`）。
 

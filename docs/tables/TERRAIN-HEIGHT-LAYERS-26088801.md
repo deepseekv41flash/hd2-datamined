@@ -1,5 +1,20 @@
 # 地形高度层与 `zone_data` height generators（build `26088801`）
 
+<!-- BUILD-REFRESH:26926980 -->
+> **build `26926980` 复核块** · 自动生成（`tools/doc_refresh.py`），改数值请改正文不要改这里
+>
+> 本文数值取自 **26088801**。下面这些是它依赖的表，在当前 build 上的实测状态：
+>
+> | 表 | 明文字节 | 当前几何 | 与上一 build |
+> |---|---:|---|---|
+> | `generated_region_settings` | 3,182,383 | 83 组 · 182 行 × 64 B（主组 GenerationRegionGroup） · 尾块 255 B | ◆ (259,627 → 3,182,383) |
+> | `generated_zone_data` | 505,524 | 87 组 · 421 行 × 1064 B · 尾块 44,253 B | ◆ (518,478 → 505,524) |
+>
+> **有 2 张依赖表已变** ⇒ 引用这些表的几何 / 行号 / 行 id 必须按新 build 重取；其余结论不受影响。
+>
+> 全库几何口径见 [`TABLE-GEOMETRY-26926980`](TABLE-GEOMETRY-26926980.md)；逐篇状态见 [`BUILD-26926980-REFRESH`](BUILD-26926980-REFRESH.md)
+<!-- /BUILD-REFRESH -->
+
 > **一句话**：行星地形起伏不是一个字段，而是**至少两层**：`region_settings` 段 0 的区域高度参数
 > （实测有效）＋ **`zone_data` 的 `HeightGenerators`（+0x080）**——每个 zone 1～3 个噪声生成器，
 > 参数名已用哈希爆破解出 `noise_scale` / `power` / `amplitude`。城市 zone 完全没有生成器，这正是

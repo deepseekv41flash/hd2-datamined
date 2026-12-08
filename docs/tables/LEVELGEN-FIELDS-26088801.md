@@ -1,4 +1,33 @@
 # 关卡生成链表：字段图 + 本地敌人组成开关判定（build 26088801）
+<!-- BUILD-REFRESH:26926980 -->
+> **build `26926980` 复核块** · 自动生成（`tools/doc_refresh.py`），改数值请改正文不要改这里
+>
+> 本文数值取自 **26088801**。下面这些是它依赖的表，在当前 build 上的实测状态：
+>
+> | 表 | 明文字节 | 当前几何 | 与上一 build |
+> |---|---:|---|---|
+> | `generated_entities` | 48,884,826 | 279 个组件块 | ✓ 整表变了，但本文提到的组件 stride 未变 |
+> | `generated_galactic_presence_settings` | 161,392 | 142 组 · 142 行 × 1000 B · 尾块 14,844 B | ◆ (155,853 → 161,392) |
+> | `generated_generation_settings` | 50,476 | 1 组 · 106 行 × 472 B · 尾块 416 B | ◆ (10,396 → 50,476) |
+> | `generated_location_groups` | 418,110 | 13 组 · 7,454 行 × 56 B · 尾块 370 B | ◆ (397,106 → 418,110) |
+> | `generated_modifier_settings` | 1,764 | 15 组 · 52 行 × 24 B · 尾块 32 B | ✓ sha256 未变 |
+> | `generated_planet_color_set_settings` | 1,964 | 1 组 · 30 行 × 64 B | ✓ sha256 未变 |
+> | `generated_planet_data` | 373,044 | 438 组 · 438 行 × 632 B · 尾块 82,208 B | ◆ (369,540 → 373,044) |
+> | `generated_planet_override_settings` | 37,298 | 13 组 · 44 行 × 40 B · 尾块 35,014 B | ◆ (35,474 → 37,298) |
+> | `generated_planet_region_settings` | 61,485 | 369 组 · 369 行 × 128 B · 尾块 2,441 B | ✓ sha256 未变 |
+> | `generated_planet_types_settings` | 16,844 | 1 组 · 88 行 × 24 B · 尾块 14,688 B | ✓ sha256 未变 |
+> | `generated_region_settings` | 3,182,383 | 83 组 · 182 行 × 64 B（主组 GenerationRegionGroup） · 尾块 255 B | ◆ (259,627 → 3,182,383) |
+> | `generated_satellite_groups` | 83,413 | 36 组 · 3,429 行 × 24 B · 尾块 249 B | ◆ (83,413 → 83,413) |
+> | `generated_scenario_settings` | 8,092 | 39 组 · 149 行 × 48 B | ✓ sha256 未变 |
+> | `generated_solar_system_settings` | 91,764 | 1 组 · 3,822 行 × 24 B · 尾块 8 B | ✓ sha256 未变 |
+> | `generated_weather_settings` | 164,380 | 184 组 · 190 行 × 656 B · 尾块 35,320 B | ◆ (162,908 → 164,380) |
+> | `generated_zone_data` | 505,524 | 87 组 · 421 行 × 1064 B · 尾块 44,253 B | ◆ (518,478 → 505,524) |
+>
+> **有 9 张依赖表已变** ⇒ 引用这些表的几何 / 行号 / 行 id 必须按新 build 重取；其余结论不受影响。
+>
+> 全库几何口径见 [`TABLE-GEOMETRY-26926980`](TABLE-GEOMETRY-26926980.md)；逐篇状态见 [`BUILD-26926980-REFRESH`](BUILD-26926980-REFRESH.md)
+<!-- /BUILD-REFRESH -->
+
 > 入库版：本文由并行解码产出，已提升进 `docs/tables/`；批量探针脚本留在 `out/planet/`（可重跑、不入库），
 > 一键复算脚本在 `tools/probes/planet/analyze_levelgen.py`。
 

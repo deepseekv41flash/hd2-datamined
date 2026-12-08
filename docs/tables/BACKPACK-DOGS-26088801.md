@@ -1,5 +1,32 @@
 # AX 系列背包（Guard Dog 家族）：武器是"挂"上去的（build 26088801）
 
+<!-- BUILD-REFRESH:26926980 -->
+> **build `26926980` 复核块** · 自动生成（`tools/doc_refresh.py`），改数值请改正文不要改这里
+>
+> 本文数值取自 **26088801**。下面这些是它依赖的表，在当前 build 上的实测状态：
+>
+> | 表 | 明文字节 | 当前几何 | 与上一 build |
+> |---|---:|---|---|
+> | `generated_add_resource_dependencies` | 196 | 2 组 · 7 行 × 16 B | ◆ (180 → 196) |
+> | `generated_animation_event_trigger_settings` | 175,052 | 1 组 · 221 行 × 24 B · 尾块 169,704 B | ◆ (165,068 → 175,052) |
+> | `generated_collision_event_settings` | 14,444 | 1 组 · 180 行 × 80 B | ✓ sha256 未变 |
+> | `generated_damage_settings` | 57,472 | 2 组 · 683 行 × 84 B（主组 DamageSettings） | ◆ (50,336 → 57,472) |
+> | `generated_entities` | 48,884,826 | 279 个组件块 | ◆ (47,259,396 → 48,884,826) |
+> | `generated_entity_deltas` | 362,608 | 1 组 · 4,532 行 × 80 B · 尾块 20 B | ◆ (352,345 → 362,608) |
+> | `generated_planet_territory_graphs` | 1,574,628 | 11 组 · 28,105 行 × 56 B · 尾块 480 B | ✓ sha256 未变 |
+> | `generated_stratagem_settings` | 78,312 | 14 组 · 167 行 × 392 B · 尾块 12,284 B | ◆ (82,376 → 78,312) |
+> | `generated_weapon_customization_settings` | 31,056 | 9 组 · 254 行 × 88 B · 尾块 8,340 B | ◆ (30,824 → 31,056) |
+>
+> ★ **组件步长变了**：本文里这几个组件的字段偏移图**已失效**，要按新 stride 重取
+>
+> - `MountComponentData` 120 → 128
+> - `WeaponDataComponentData` 1240 → 1272
+>
+> **有 7 张依赖表已变** ⇒ 引用这些表的几何 / 行号 / 行 id 必须按新 build 重取；其余结论不受影响。
+>
+> 全库几何口径见 [`TABLE-GEOMETRY-26926980`](TABLE-GEOMETRY-26926980.md)；逐篇状态见 [`BUILD-26926980-REFRESH`](BUILD-26926980-REFRESH.md)
+<!-- /BUILD-REFRESH -->
+
 > 问题：`AX/AR-23 Guard Dog` 这类背包，武器是怎么装上去的？
 > 答案（`✓` 离线逐字节）：**三层实体，武器是第三层，挂载句柄就是 `MountComponentData+0x00` 这一个 u64**——和载具挂点同一个组件、同一个字段。
 > 另有第二条线索：**战备行 `+0xF0` 也写着同一把武器**（全表 153 行只有 4 行非零）。第一轮实验就是判这两个句柄谁说话。

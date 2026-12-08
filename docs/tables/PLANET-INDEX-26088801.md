@@ -1,5 +1,20 @@
 # 行星索引表（build 26088801）
 
+<!-- BUILD-REFRESH:26926980 -->
+> **build `26926980` 复核块** · 自动生成（`tools/doc_refresh.py`），改数值请改正文不要改这里
+>
+> 本文数值取自 **26088801**。下面这些是它依赖的表，在当前 build 上的实测状态：
+>
+> | 表 | 明文字节 | 当前几何 | 与上一 build |
+> |---|---:|---|---|
+> | `generated_planet_data` | 373,044 | 438 组 · 438 行 × 632 B · 尾块 82,208 B | ◆ (369,540 → 373,044) |
+> | `generated_region_settings` | 3,182,383 | 83 组 · 182 行 × 64 B（主组 GenerationRegionGroup） · 尾块 255 B | ◆ (259,627 → 3,182,383) |
+>
+> **有 2 张依赖表已变** ⇒ 引用这些表的几何 / 行号 / 行 id 必须按新 build 重取；其余结论不受影响。
+>
+> 全库几何口径见 [`TABLE-GEOMETRY-26926980`](TABLE-GEOMETRY-26926980.md)；逐篇状态见 [`BUILD-26926980-REFRESH`](BUILD-26926980-REFRESH.md)
+<!-- /BUILD-REFRESH -->
+
 > **两套编号**：`行` = `planet_data` 的表行（0..437）；`游戏索引` = 服务器/客户端用的编号
 > （`planetStatus.index` / `planetActiveEffects.index`），只有上战场的 273 颗有。
 > 两者的桥是 `settingsHash`：`planet_data` 尾部 `438 × 8 B` 的第 4 字节 = 该行的 settingsHash，

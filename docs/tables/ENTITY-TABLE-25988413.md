@@ -1,5 +1,26 @@
 # `generated_entities.dl_bin` 可写化 —— 实体/组件表离线改写（build 25988413）
 
+<!-- BUILD-REFRESH:26926980 -->
+> **build `26926980` 复核块** · 自动生成（`tools/doc_refresh.py`），改数值请改正文不要改这里
+>
+> 本文数值取自 **25988413**。下面这些是它依赖的表，在当前 build 上的实测状态：
+>
+> | 表 | 明文字节 | 当前几何 | 与上一 build |
+> |---|---:|---|---|
+> | `generated_damage_settings` | 57,472 | 2 组 · 683 行 × 84 B（主组 DamageSettings） | ◆ (50,336 → 57,472) |
+> | `generated_entities` | 48,884,826 | 279 个组件块 | ◆ (47,259,396 → 48,884,826) |
+> | `generated_projectile_settings` | 101,500 | 1 组 · 373 行 × 272 B | ◆ (96,604 → 101,500) |
+> | `generated_stratagem_settings` | 78,312 | 14 组 · 167 行 × 392 B · 尾块 12,284 B | ◆ (82,376 → 78,312) |
+>
+> ★ **组件步长变了**：本文里这几个组件的字段偏移图**已失效**，要按新 stride 重取
+>
+> - `WeaponDataComponentData` 1240 → 1272
+>
+> **有 4 张依赖表已变** ⇒ 引用这些表的几何 / 行号 / 行 id 必须按新 build 重取；其余结论不受影响。
+>
+> 全库几何口径见 [`TABLE-GEOMETRY-26926980`](TABLE-GEOMETRY-26926980.md)；逐篇状态见 [`BUILD-26926980-REFRESH`](BUILD-26926980-REFRESH.md)
+<!-- /BUILD-REFRESH -->
+
 > ⚠ **build 26926980 已变（2026-12-08）**：`LoadoutItemType` 值数 **8 → 10**，
 > 旧 `7 = Count` 已移到 **9** ⇒ **type 7 与 type 8 是全新类别**
 > （type 8 = Utility Items，官方 8.0.0 点名 MS-11 指示器与 C4 引爆器）。
