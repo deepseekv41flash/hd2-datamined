@@ -16,11 +16,12 @@
 > 战况接口（`Status` / `GWE`）的抓包、effect 菜单、以及「改写 Status 能做什么」的实验记录。
 > 本仓库只管离线数据表；两边唯一的接口是本地 presence 表的 137 个身份键。
 
-## 0. 对外交接：开发者索取的 6 项
+## 0. 对外交接：开发者索取的数据结构部分
 
-→ **[DEV-HANDOFF-26926980](docs/DEV-HANDOFF-26926980.md)**：表→文件→块偏移、逐表字段字典（含 entities 277 个组件块）、
-名字表覆盖度、`helldivers2.exe` `.text`/`.pdata` 的可得性、以及 `game.dll` 内存映射形态（按需解密明文，非整份密文只读）。
-机器可读产物在 [`exports/`](exports/)：`tables-map-26926980.{json,md}` · `field-dictionary-26926980.{json,md}` · `names-26926980.{json,md}`。
+机器可读产物在 [`exports/`](exports/)：`tables-map-26926980.{json,md}`（表→文件→块偏移）、
+`field-dictionary-26926980.{json,md}`（56 表元素类型 + entities 277 个组件块逐成员偏移）、
+`names-26926980.{json,md}`（名字来源与缺口）。全部由 `tools/dev_export.py` 生成，纯数据结构。
+进程内存 / 模块映射相关内容不在本仓。
 
 ## 0. 三十秒：我该从哪进
 
