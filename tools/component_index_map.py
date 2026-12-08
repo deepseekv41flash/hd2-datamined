@@ -22,9 +22,10 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from pod_rack_swap import parse_blocks  # noqa: E402
 from typelib import TypeLib              # noqa: E402
+from build_paths import plaintext_file as _pf   # 明文目录单一事实源（见 refs/build.json）
 
-PLAIN = r"D:\mod\refs\dlbin\plaintext-26251122\generated_entities.dl_bin"
-TYPELIB = r"D:\mod\refs\dlbin\plaintext-26251122\dl_library.dl_typelib"
+PLAIN = str(_pf("generated_entities.dl_bin"))
+TYPELIB = str(_pf("dl_library.dl_typelib"))
 B0_TID = 0x80C1CA70
 NAMES_MANIFEST = r"C:\Users\Admin\HD2SDK-CommunityEdition\.tmp-c9data\shal_files.txt"
 

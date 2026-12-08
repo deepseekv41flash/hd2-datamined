@@ -57,6 +57,7 @@ sys.path.insert(0, str(HERE))
 from murmur64 import murmur64, padding_word_for_hash        # noqa: E402
 from pod_rack_swap import parse_blocks, check_container     # noqa: E402
 from typelib import TypeLib                                 # noqa: E402
+from build_paths import plaintext_file as _pf   # 明文目录单一事实源（见 refs/build.json）
 
 for _s in (sys.stdout, sys.stderr):
     try:
@@ -65,8 +66,8 @@ for _s in (sys.stdout, sys.stderr):
         pass
 
 # ---- 默认路径（本工作区约定：明文缓存与参考数据在 D:\\mod\\refs 下）
-PLAIN = r"D:\mod\refs\dlbin\plaintext-26251122\generated_entities.dl_bin"
-TYPELIB = r"D:\mod\refs\dlbin\plaintext-26251122\dl_library.dl_typelib"
+PLAIN = str(_pf("generated_entities.dl_bin"))
+TYPELIB = str(_pf("dl_library.dl_typelib"))
 ENTITY_NAMES = r"D:\mod\refs\entity-locid-names.json"
 COMPONENTS = r"D:\mod\refs\entity-components.json"
 CATALOG = r"D:\mod\refs\srkit-names.json"

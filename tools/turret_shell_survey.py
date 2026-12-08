@@ -47,6 +47,7 @@ for _s in (sys.stdout, sys.stderr):
 
 from entity_field_set import row_of                          # noqa: E402
 from typelib import TypeLib                                   # noqa: E402
+from build_paths import plaintext_file as _pf   # 明文目录单一事实源（见 refs/build.json）
 import animation_probe as AP                                  # noqa: E402
 import state_machine_edit as SME                              # noqa: E402
 
@@ -64,8 +65,8 @@ LIFT_RE = re.compile(r"elevator|elevation|slider|lift", re.I)
 FIVE = ["TurretComponentData", "WieldableComponentData", "WeaponWielderComponentData",
         "UnitComponentData", "WeaponDataComponentData"]
 
-DEFAULT_PLAIN = r"D:\mod\refs\dlbin\plaintext-26251122\generated_entities.dl_bin"
-DEFAULT_TYPELIB = r"D:\mod\refs\dlbin\plaintext-26251122\dl_library.dl_typelib"
+DEFAULT_PLAIN = str(_pf("generated_entities.dl_bin"))
+DEFAULT_TYPELIB = str(_pf("dl_library.dl_typelib"))
 DEFAULT_SMINDEX = r"D:\mod\out\sm-all.json"
 DEFAULT_GAME = r"D:\SteamLibrary\steamapps\common\Helldivers 2\data"
 

@@ -39,6 +39,7 @@ sys.path.insert(0, str(HERE))
 
 from murmur64 import murmur64, padding_word_for_hash        # noqa: E402
 from pod_rack_swap import parse_blocks, check_container     # noqa: E402
+from build_paths import plaintext_file as _pf   # 明文目录单一事实源（见 refs/build.json）
 
 for _s in (sys.stdout, sys.stderr):
     try:
@@ -46,7 +47,7 @@ for _s in (sys.stdout, sys.stderr):
     except Exception:                                       # noqa: BLE001
         pass
 
-PLAIN = r"D:\mod\refs\dlbin\plaintext-26251122\generated_entities.dl_bin"
+PLAIN = str(_pf("generated_entities.dl_bin"))
 ANCHOR = 0x8E49771B181FFAA1
 TAIL = 8
 HM_BYTES = 4096 * 32          # 块 0 前 131,072 B = 实体哈希图

@@ -45,7 +45,7 @@ for _s in (sys.stdout, sys.stderr):
     except Exception:                                              # noqa: BLE001
         pass
 
-DEFAULT_PLAIN = r"D:\mod\refs\dlbin\plaintext-26251122"
+DEFAULT_PLAIN = r"D:\mod\refs\dlbin\plaintext-26926980"
 NAMES_JSON = HERE.parent / "refs" / "entity-locid-names.json"
 ALIAS_JSON = HERE.parent / "refs" / "pod-rack-aliases.json"
 RACK_TID = 0xA98BB156

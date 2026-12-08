@@ -1,5 +1,13 @@
 # `generated_entities.dl_bin` 可写化 —— 实体/组件表离线改写（build 25988413）
 
+> ⚠ **build 26926980 已变（2026-12-08）**：`LoadoutItemType` 值数 **8 → 10**，
+> 旧 `7 = Count` 已移到 **9** ⇒ **type 7 与 type 8 是全新类别**
+> （type 8 = Utility Items，官方 8.0.0 点名 MS-11 指示器与 C4 引爆器）。
+> `LoadoutEntryComponentData` 块 13,536 → 13,944 B、行 199 → 205。
+> 另：该块是 **3 成员**结构，旧 `entity_dump.find_rows` 的「恰好 2 成员」假设会**静默跳过**它
+> —— 已于 2026-12-08 修为成员数宽容。详见
+> [`BUILD-26926980-DIFF`](../builds/BUILD-26926980-DIFF.md) §2.2、§3。
+
 > 状态：**✓ 已实机验证**（2026-10-22）。这是本项目第一条「47 MB 实体库」级别的离线改写路线。
 > 相关：`docs/engine/DLBIN-SEALED-BOX.md`（封装与内容哈希模型的由来）、`WEAPONDATA-FIELDS`（字段图，见 `D:\mod\work\share-25988413-plaintext\WEAPONDATA-FIELDS.md`）。
 

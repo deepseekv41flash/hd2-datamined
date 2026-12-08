@@ -1,5 +1,11 @@
 # WeaponDataComponentData 字段图（build 25988413）
 
+> ⚠ **build 26926980 已变（2026-12-08）**：行宽 1,240 → **1,272**，在 **`+192`** 处插入了
+> 一个 32 B 新结构 ⇒ **所有 ≥ `+192` 的字段整体 +32**（`Ergonomics` 356 → **388**）。
+> 下表 ≤ `+184` 的偏移仍有效。自校准读法见 [`tools/weapon_fields.py`](../tools/weapon_fields.py)
+> （用 AR-23 的 `Ergonomics = 65.0` 反解位移，7 项自检）。详见
+> [`BUILD-26926980-DIFF`](../docs/builds/BUILD-26926980-DIFF.md) §2。
+
 > 这份文档回答「`entities` 里 `WeaponData` 每行记录的字段在第几字节」。
 > 结论来自三处交叉：DLC `dl_library.dl_typelib` 的成员偏移、`xypwn/filediver` 的 Go 结构体字段名与顺序、以及**真实数据取值核对**。
 

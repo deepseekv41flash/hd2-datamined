@@ -30,7 +30,7 @@
 
 spec.json
     {
-      "src": "D:/mod/refs/dlbin/plaintext-26251122/generated_entities.dl_bin",
+      "src": "D:/mod/refs/dlbin/plaintext-26926980/generated_entities.dl_bin",
       "dst": "D:/mod/out/apc-recon/assets/entities-template.bin",
       "shell_old": "<旧壳单位 id>", "shell_new": "<新壳单位 id>",
       "shell_new_pkg": "<从哪个包读新壳节点表>",
@@ -52,6 +52,7 @@ sys.path.insert(0, str(HERE))
 from murmur64 import murmur64, padding_word_for_hash        # noqa: E402
 from pod_rack_swap import parse_blocks, check_container     # noqa: E402
 from typelib import TypeLib                                 # noqa: E402
+from build_paths import plaintext_file as _pf   # 明文目录单一事实源（见 refs/build.json）
 
 for _s in (sys.stdout, sys.stderr):
     try:
@@ -59,7 +60,7 @@ for _s in (sys.stdout, sys.stderr):
     except Exception:                                       # noqa: BLE001
         pass
 
-TYPELIB = r"D:\mod\refs\dlbin\plaintext-26251122\dl_library.dl_typelib"
+TYPELIB = str(_pf("dl_library.dl_typelib"))
 SDK = r"C:\Users\Admin\HD2SDK-CommunityEdition"
 GAME = r"D:\SteamLibrary\steamapps\common\Helldivers 2\data"
 TYPE_UNIT = 0xE0A48D0BE9A7453F

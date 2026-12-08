@@ -2,7 +2,8 @@
 
 > **本文件只讲「换 build 怎么做」**：新 build 到手跑哪几步、哪些结论能直接沿用、锚点怎么复验、基线放哪。**各 build 的验证记录不在本文件** —— 逐层记录与跨 build 对照表在 [INDEX §2 的 `builds/` 小节](INDEX.md#builds)。
 >
-> 当前验证 build **`26251122`** ｜ 历史基线 `25480438` → `25988413` → `26088801`。仓库不绑定某个 build（热点更新一两周一次）：**工具与方法论**文档不带 build 号，**事实类**文档文件名带 build 号（见 §2 末）。
+> 当前验证 build **`26926980`**（8.0.0「Wings of Annihilation」） ｜ 历史基线 `25480438` → `25988413` → `26088801` → `26251122` → `26568081`。
+> 每表 sha256 清单：[`refs/build.json`](refs/build.json)（`tools/build_manifest.py` 生成）；本次变化：[`BUILD-26926980-DIFF`](docs/builds/BUILD-26926980-DIFF.md)。仓库不绑定某个 build（热点更新一两周一次）：**工具与方法论**文档不带 build 号，**事实类**文档文件名带 build 号（见 §2 末）。
 
 ## 1. 这份文件管什么
 
@@ -46,6 +47,7 @@ python tools/build_geometry_diff.py --sk <recipient.sk>   # -> refs/build-geomet
 
 | 文件 | 是什么 | 属于哪个 build |
 |---|---|---|
+| `refs/build.json` | **当前 build 的逐表指纹**：文件名 / 明文大小 / sha256 前 16 位 / 组数，外加与上一 build 的逐表 diff | 26926980（对比 26568081：24 同 / 31 变 / 1 新增） |
 | `refs/table-geometry.json` | 55 张表的几何（明文大小 / 组数 / 行数 / 步长 / 类型） | 25988413（26088801 与 26251122 实测结构仅 2 张变，仍是有效基线） |
 | `refs/build-diff.json` | 某一次「旧 → 新」的逐表 diff | 25988413 → 26088801 |
 | `refs/build-geometry-diff.json` | 55 张表对旧几何的对照结果 | 26088801 |

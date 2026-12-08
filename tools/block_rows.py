@@ -26,6 +26,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from pod_rack_swap import parse_blocks          # noqa: E402
+from entity_dump import _geometry                # noqa: E402  （成员数宽容）
 from typelib import TypeLib                     # noqa: E402
 
 for _s in (sys.stdout, sys.stderr):
@@ -34,8 +35,10 @@ for _s in (sys.stdout, sys.stderr):
     except Exception:                            # noqa: BLE001
         pass
 
-PLAIN = r"D:\mod\refs\dlbin\plaintext-26251122\generated_entities.dl_bin"
-TYPELIB = r"D:\mod\refs\dlbin\plaintext-26251122\dl_library.dl_typelib"
+from build_paths import plain as _plain, typelib as _typelib   # noqa: E402
+
+PLAIN = str(_plain("generated_entities"))       # 当前 build，见 refs/build.json
+TYPELIB = str(_typelib())
 
 
 def main() -> int:
@@ -55,13 +58,14 @@ def main() -> int:
     if len(blocks) != 1:
         raise SystemExit(f"✗ 期望恰好 1 个块 0x{tid:08X}，实际 {len(blocks)}")
     b = blocks[0]
+    g = _geometry(lib, b)
+    if g is None:
+        raise SystemExit(f"✗ 块 0x{tid:08X} 认不出「哈希图 + 行数组」几何")
+    hm, rows_m, stride = g
     members = lib.members(tid)
-    if len(members) != 2:
-        raise SystemExit(f"✗ 块 0x{tid:08X} 不是「哈希图 + 行数组」形态")
-    slots = members[0]["size64"]
-    stride = lib.desc(members[1]["type_id"])[3]
+    slots = hm["size64"]
     body = b["head"] + 28
-    rows = members[1]["size64"] // stride
+    rows = rows_m["size64"] // stride
 
     keys = []
     for i in range(slots // 16):

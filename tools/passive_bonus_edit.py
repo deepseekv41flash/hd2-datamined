@@ -45,6 +45,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 
 from murmur64 import murmur64, padding_word_for_hash        # noqa: E402
+from build_paths import plaintext_file as _pf   # 明文目录单一事实源（见 refs/build.json）
 
 for _s in (sys.stdout, sys.stderr):
     try:
@@ -52,7 +53,7 @@ for _s in (sys.stdout, sys.stderr):
     except Exception:                                       # noqa: BLE001
         pass
 
-DEFAULT = r"D:\mod\refs\dlbin\plaintext-26251122\generated_customization_passive_bonuses.dl_bin"
+DEFAULT = str(_pf("generated_customization_passive_bonuses.dl_bin"))
 PASSIVE_TYPE = 0x63CE0FEB
 HEADER = 24
 TAIL = 8

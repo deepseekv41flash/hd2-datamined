@@ -32,7 +32,7 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from ref_scan import load_delta_store, delta_patches  # noqa: E402
 
-PLAIN = r"D:\mod\refs\dlbin\plaintext-26251122"
+PLAIN = r"D:\mod\refs\dlbin\plaintext-26926980"
 FIELDS = pathlib.Path(r"D:\mod\work\repo-datamined\refs\avatar-component-fields-26251122.json")
 AVATAR_COMPONENT = 235
 

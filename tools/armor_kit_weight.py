@@ -60,6 +60,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 from plain_edit import parse_blocks, rebuild, TAIL                        # noqa: E402
 from murmur64 import murmur64, padding_word_for_hash                     # noqa: E402
+from build_paths import plaintext_file as _pf   # 明文目录单一事实源（见 refs/build.json）
 
 for _stream in (sys.stdout, sys.stderr):
     try:
@@ -67,7 +68,7 @@ for _stream in (sys.stdout, sys.stderr):
     except Exception:                                                    # noqa: BLE001
         pass
 
-DEFAULT = r"D:\mod\refs\dlbin\plaintext-26251122\generated_customization_armor_sets.dl_bin"
+DEFAULT = str(_pf("generated_customization_armor_sets.dl_bin"))
 SDK = r"D:\mod\c11-recon\sdk-0.30.3\ArmorStatsCapabilities.json"
 
 REC = 64          # HelldiverCustomizationKit (size64)

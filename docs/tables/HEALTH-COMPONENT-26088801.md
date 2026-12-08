@@ -1,5 +1,13 @@
 # HealthComponentData 字段表（build 26088801）
 
+> ⚠ **build 26926980 已变（2026-12-08）**：行宽 22,096 → **22,072**（−24），
+> 伤害区数组起点 **+520 → +512**；ⓐ **主血块头部被重排**（`+44` 的成员由 4 B 长成 8 B，
+> 吞掉旧的 `+0x30 KillScore`）⇒ 主块字段**只有 `+0` health 可照用**，下表里
+> constitution / durable_resistance / armor 的主块偏移已失效；
+> ⓑ `DamageZone` 结构（552 B）**逐成员未变** ⇒ §3 的**区内偏移仍有效**。
+> 结构推导版读法见 [`tools/enemy_stats.py`](../../tools/enemy_stats.py)。详见
+> [`BUILD-26926980-DIFF`](../builds/BUILD-26926980-DIFF.md) §2、§3.2。
+
 > **一句话**：`HealthComponentData` 是**主血量块 + 1 个默认区 + 38 个伤害区槽**的结构，
 > 每行 **22,096 B**、伤害区从 `+520` 起、每槽 **552 B**。武器/载具/敌人/哨戒/可部署物**共用这一套 schema**。
 >
@@ -73,8 +81,10 @@
 ⇒ 要把 GATER 弄成「落地前被摧毁」，靠这几项是解释不了的，得往**非血量机制**找：
 `ObjectiveDynamicLinkComponentData`（已试：把 `+0x04`/`+0x08` 清 0，见
 [UNRELEASED-INVENTORY](UNRELEASED-INVENTORY-26088801.md) §7.2.3）、吊挂尺寸、或区结构差异
-（GATER 只有 10 个活跃区 vs M-104 的 29 个）。
-
+（GATER 只有 10 个活跃区 vs M-104 的 29 个）。
+
+
+
 > **2026-10-29 更正**：上面「往非血量机制找」的结论被 wiki 解剖表推翻了一半 —— 「太脆」确实不成立，但致死路径**仍是血量**：主血量被打空后还有 **10 秒 constitution 倒计时**（见 §8）。
 
 ## 6 证据来源

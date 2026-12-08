@@ -28,10 +28,11 @@ HERE = pathlib.Path(__file__).resolve().parent
 sys.path.insert(0, str(HERE))
 from pod_rack_swap import parse_blocks  # noqa: E402
 from typelib import TypeLib              # noqa: E402
+from build_paths import plaintext_file as _pf   # 明文目录单一事实源（见 refs/build.json）
 
 GO_SRC = pathlib.Path(r"D:\mod\refs\web\filediver_datalibrary_avatar_component.go")
-PLAIN = r"D:\mod\refs\dlbin\plaintext-26251122\generated_entities.dl_bin"
-TYPELIB = r"D:\mod\refs\dlbin\plaintext-26251122\dl_library.dl_typelib"
+PLAIN = str(_pf("generated_entities.dl_bin"))
+TYPELIB = str(_pf("dl_library.dl_typelib"))
 BLOCK_TID = 0x40EF204C          # AvatarComponentData
 ROW_TID = 0xB501F712            # AvatarComponent
 HELLDIVER_KEY = 0x4D1C334D294DFA97

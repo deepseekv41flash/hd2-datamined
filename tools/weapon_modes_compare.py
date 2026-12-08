@@ -11,9 +11,10 @@ sys.path.insert(0, r"D:\mod\work\repo-datamined\tools")
 sys.path.insert(0, r"D:\mod\c12-recon")
 from typelib import TypeLib                       # noqa: E402
 from pod_rack_swap import parse_blocks            # noqa: E402
+from build_paths import plaintext_file as _pf   # 明文目录单一事实源（见 refs/build.json）
 
-PLAIN = r"D:\mod\refs\dlbin\plaintext-26251122\generated_entities.dl_bin"
-TYPELIB = r"D:\mod\refs\dlbin\plaintext-26251122\dl_library.dl_typelib"
+PLAIN = str(_pf("generated_entities.dl_bin"))
+TYPELIB = str(_pf("dl_library.dl_typelib"))
 NAMES = r"D:\mod\filediver-dl-type-names.txt"
 
 WEAPONS = {

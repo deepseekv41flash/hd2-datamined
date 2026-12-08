@@ -40,8 +40,10 @@ for _s in (sys.stdout, sys.stderr):
     except Exception:                                      # noqa: BLE001
         pass
 
-PLAIN = r"D:\mod\refs\dlbin\plaintext-26251122\generated_entities.dl_bin"
-TYPELIB = r"D:\mod\refs\dlbin\plaintext-26251122\dl_library.dl_typelib"
+from build_paths import plain as _plain, typelib as _typelib   # noqa: E402
+
+PLAIN = str(_plain("generated_entities"))          # 当前 build，见 refs/build.json
+TYPELIB = str(_typelib())
 BLOCK_TYPES = HERE.parent / "refs" / "entity-block-types.json"
 
 
@@ -55,22 +57,61 @@ def block_name_map() -> dict[int, str | None]:
     return out
 
 
+HM_TID = 0xFCDFC705          # ComponentIndexData：16 B/槽 {u64 key, u32 row, 4 pad}
+
+
+def _geometry(lib: TypeLib, b: dict):
+    """→ (hashmap_member, rows_member, stride) 或 None。**不假设成员个数**。
+
+    历史 bug（2026-12-08 修）：这里原本是 `if len(ms) != 2: continue`，
+    于是任何 3 成员的块被**静默跳过** —— `LoadoutEntryComponentData` 自 build 26088801
+    起就是 3 成员（哈希图 + 行数组 + 一个并行 u32 数组），因此它对 `entity_dump` /
+    `component_diff` / `block_rows` 长期不可见，脚本不报错、只给空结果。
+    """
+    try:
+        ms = lib.members(b["type_id"])
+    except Exception:                                      # noqa: BLE001
+        return None
+    if len(ms) < 2:
+        return None
+    hm = None
+    for m in ms:
+        if m["type_id"] == HM_TID:
+            hm = m
+            break
+    if hm is None:                       # 退一步：按 16 B 元素的结构找
+        for m in ms:
+            if m["type_id"] and m["size32"] >= 16 and m["size32"] % 16 == 0:
+                try:
+                    if lib.desc(m["type_id"])[3] == 16:
+                        hm = m
+                        break
+                except Exception:                          # noqa: BLE001
+                    pass
+    if hm is None:
+        return None
+    for m in ms:
+        if m is hm or m["type_id"] == 0:
+            continue
+        try:
+            stride = lib.desc(m["type_id"])[3]
+        except Exception:                                  # noqa: BLE001
+            continue
+        if stride and m["size64"] % stride == 0:
+            return hm, m, stride
+    return None
+
+
 def find_rows(data: bytes, lib: TypeLib, key: int):
     """→ [(block_index, type_id, row_index, row_offset, stride, slots, members)]"""
     hits = []
     for bi, b in enumerate(parse_blocks(data)):
-        try:
-            ms = lib.members(b["type_id"])
-        except Exception:                                  # noqa: BLE001
+        g = _geometry(lib, b)
+        if g is None:
             continue
-        if len(ms) != 2:
-            continue
-        slots = ms[0]["size64"]
-        try:
-            stride = lib.desc(ms[1]["type_id"])[3]
-        except Exception:                                  # noqa: BLE001
-            continue
-        if not stride or slots % 16:
+        hm, rows_m, stride = g
+        slots = hm["size64"]
+        if slots % 16:
             continue
         body = b["head"] + 28
         if body + slots > len(data):
@@ -78,9 +119,10 @@ def find_rows(data: bytes, lib: TypeLib, key: int):
         for i in range(slots // 16):
             k, v = struct.unpack_from("<QI", data, body + 16 * i)
             if k == key:
-                if v * stride + stride > ms[1]["size64"]:
+                if v * stride + stride > rows_m["size64"]:
                     continue
-                hits.append((bi, b["type_id"], v, body + slots + v * stride, stride, slots, ms))
+                hits.append((bi, b["type_id"], v, body + slots + v * stride, stride,
+                             slots, lib.members(b["type_id"])))
                 break
     return hits
 

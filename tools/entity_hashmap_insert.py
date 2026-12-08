@@ -41,6 +41,7 @@ sys.path.insert(0, str(HERE))
 from murmur64 import murmur64, padding_word_for_hash       # noqa: E402
 from pod_rack_swap import parse_blocks, check_container    # noqa: E402
 from typelib import TypeLib                                # noqa: E402
+from build_paths import plaintext_file as _pf   # 明文目录单一事实源（见 refs/build.json）
 
 for _s in (sys.stdout, sys.stderr):
     try:
@@ -48,8 +49,8 @@ for _s in (sys.stdout, sys.stderr):
     except Exception:                                      # noqa: BLE001
         pass
 
-DEFAULT_PLAIN = r"D:\mod\refs\dlbin\plaintext-26251122\generated_entities.dl_bin"
-DEFAULT_LIB = r"D:\mod\refs\dlbin\plaintext-26251122\dl_library.dl_typelib"
+DEFAULT_PLAIN = str(_pf("generated_entities.dl_bin"))
+DEFAULT_LIB = str(_pf("dl_library.dl_typelib"))
 TAIL = 8
 
 

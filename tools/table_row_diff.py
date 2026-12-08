@@ -14,8 +14,8 @@
 
 用法
     python tools/table_row_diff.py \
-        --old refs/dlbin/plaintext-26251122/generated_projectile_settings.dl_bin \
-        --new refs/dlbin/plaintext-26251122/generated_projectile_settings.dl_bin \
+        --old refs/dlbin/plaintext-26926980/generated_projectile_settings.dl_bin \
+        --new refs/dlbin/plaintext-26926980/generated_projectile_settings.dl_bin \
         [--stride 92] [--match 60,20,405,486] [--max 40] [--json-out x.json]
 
     --match 逗号分隔的数字：命中任一（旧值/新值/旧f32/新f32）就在输出里标 ★

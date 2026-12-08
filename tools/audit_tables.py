@@ -18,7 +18,7 @@ import sys
 sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
 
 DEFAULT_GAME = pathlib.Path(r"D:\SteamLibrary\steamapps\common\Helldivers 2\data\game")
-DEFAULT_REFS = pathlib.Path(r"D:\mod\refs\dlbin\plaintext-26251122")
+DEFAULT_REFS = pathlib.Path(r"D:\mod\refs\dlbin\plaintext-26926980")
 SK = pathlib.Path(r"D:\mod\refs\dlbin\keys\recipient.sk")
 
 

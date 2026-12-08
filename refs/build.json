@@ -1,0 +1,767 @@
+{
+ "build": "26926980",
+ "source": "D:\\mod\\refs\\dlbin\\plaintext-26926980",
+ "table_count": 56,
+ "total_bytes": 60319170,
+ "plaintext": {
+  "generated_add_resource_dependencies.dl_bin": {
+   "size": 196,
+   "sha256_16": "f7be6620bc77a62b",
+   "groups": 2
+  },
+  "generated_animation_event_trigger_settings.dl_bin": {
+   "size": 175052,
+   "sha256_16": "e895ed47ca713a70",
+   "groups": 1
+  },
+  "generated_arc_settings.dl_bin": {
+   "size": 1708,
+   "sha256_16": "1ec6acefcacdd423",
+   "groups": 1
+  },
+  "generated_beam_settings.dl_bin": {
+   "size": 3884,
+   "sha256_16": "76c01eeb599b600e",
+   "groups": 1
+  },
+  "generated_body_settings.dl_bin": {
+   "size": 116,
+   "sha256_16": "2c147330fcd3f561",
+   "groups": 2
+  },
+  "generated_candidate_descs.dl_bin": {
+   "size": 812,
+   "sha256_16": "c12c82a09bf7bf29",
+   "groups": 1
+  },
+  "generated_collision_event_settings.dl_bin": {
+   "size": 14444,
+   "sha256_16": "0b9b54bba6a43b42",
+   "groups": 1
+  },
+  "generated_corporation_logos.dl_bin": {
+   "size": 364,
+   "sha256_16": "55ccd39bf4815fff",
+   "groups": 1
+  },
+  "generated_credits_settings.dl_bin": {
+   "size": 368228,
+   "sha256_16": "0ca98707ab06e0c3",
+   "groups": 1
+  },
+  "generated_customization_armor_sets.dl_bin": {
+   "size": 460916,
+   "sha256_16": "c48e6252d34c258b",
+   "groups": 434
+  },
+  "generated_customization_passive_bonuses.dl_bin": {
+   "size": 4112,
+   "sha256_16": "05baf0391cc8413a",
+   "groups": 34
+  },
+  "generated_damage_settings.dl_bin": {
+   "size": 57472,
+   "sha256_16": "96a6907343b491fe",
+   "groups": 2
+  },
+  "generated_destruction_settings.dl_bin": {
+   "size": 1689804,
+   "sha256_16": "835d4ffc6ed2adb5",
+   "groups": 1691
+  },
+  "generated_distant_war_effect_settings.dl_bin": {
+   "size": 1588,
+   "sha256_16": "af39d62b34b43e95",
+   "groups": 8
+  },
+  "generated_entities.dl_bin": {
+   "size": 48884826,
+   "sha256_16": "a668370512f18561",
+   "groups": 1
+  },
+  "generated_entity_deltas.dl_bin": {
+   "size": 362608,
+   "sha256_16": "ed95d9ca573c8abe",
+   "groups": 1
+  },
+  "generated_environment_settings.dl_bin": {
+   "size": 10962,
+   "sha256_16": "2b988ba4856238d0",
+   "groups": 17
+  },
+  "generated_explosion_settings.dl_bin": {
+   "size": 71548,
+   "sha256_16": "6e1c029fd13d8873",
+   "groups": 1
+  },
+  "generated_font_lookup.dl_bin": {
+   "size": 604,
+   "sha256_16": "b55fdbbe69bbd377",
+   "groups": 6
+  },
+  "generated_font_settings.dl_bin": {
+   "size": 5980,
+   "sha256_16": "1b87061138031b79",
+   "groups": 6
+  },
+  "generated_galactic_presence_settings.dl_bin": {
+   "size": 161392,
+   "sha256_16": "e773152613f631dd",
+   "groups": 142
+  },
+  "generated_generation_settings.dl_bin": {
+   "size": 50476,
+   "sha256_16": "e32c8a3362a44297",
+   "groups": 1
+  },
+  "generated_hit_effect_settings.dl_bin": {
+   "size": 84860,
+   "sha256_16": "45bb38e4c49af270",
+   "groups": 1
+  },
+  "generated_language_settings.dl_bin": {
+   "size": 3948,
+   "sha256_16": "f419102b4e1d8178",
+   "groups": 1
+  },
+  "generated_layer_package_indirection_settings.dl_bin": {
+   "size": 108,
+   "sha256_16": "41502ccf11e32e7a",
+   "groups": 1
+  },
+  "generated_location_groups.dl_bin": {
+   "size": 418110,
+   "sha256_16": "b838d9bfdd82da5c",
+   "groups": 13
+  },
+  "generated_minigames_settings.dl_bin": {
+   "size": 18020,
+   "sha256_16": "85bbc1e619d810c0",
+   "groups": 1
+  },
+  "generated_modifier_settings.dl_bin": {
+   "size": 1764,
+   "sha256_16": "a59b96b1b2bbfe46",
+   "groups": 15
+  },
+  "generated_planet_color_set_settings.dl_bin": {
+   "size": 1964,
+   "sha256_16": "a065fba95479bfe4",
+   "groups": 1
+  },
+  "generated_planet_data.dl_bin": {
+   "size": 373044,
+   "sha256_16": "aaa219597075d517",
+   "groups": 438
+  },
+  "generated_planet_override_settings.dl_bin": {
+   "size": 37298,
+   "sha256_16": "0bcfd76ca3f5cc70",
+   "groups": 13
+  },
+  "generated_planet_region_settings.dl_bin": {
+   "size": 61485,
+   "sha256_16": "ba5172a9b0ce7a32",
+   "groups": 369
+  },
+  "generated_planet_territory_graphs.dl_bin": {
+   "size": 1574628,
+   "sha256_16": "196090b052bc051c",
+   "groups": 11
+  },
+  "generated_planet_types_settings.dl_bin": {
+   "size": 16844,
+   "sha256_16": "da5219e23b715dce",
+   "groups": 1
+  },
+  "generated_policy_settings.dl_bin": {
+   "size": 480,
+   "sha256_16": "6ecbfe937809ebe1",
+   "groups": 1
+  },
+  "generated_projectile_settings.dl_bin": {
+   "size": 101500,
+   "sha256_16": "59fdb8e0ddb94879",
+   "groups": 1
+  },
+  "generated_region_settings.dl_bin": {
+   "size": 3182383,
+   "sha256_16": "32daf093d73f135a",
+   "groups": 70
+  },
+  "generated_resource_swap.dl_bin": {
+   "size": 24,
+   "sha256_16": "634f61bbd3c121cf",
+   "groups": 0
+  },
+  "generated_route_settings.dl_bin": {
+   "size": 436,
+   "sha256_16": "5f40f2e6a56cabd4",
+   "groups": 3
+  },
+  "generated_satellite_groups.dl_bin": {
+   "size": 83413,
+   "sha256_16": "72c0a817593f3115",
+   "groups": 36
+  },
+  "generated_scenario_settings.dl_bin": {
+   "size": 8092,
+   "sha256_16": "bc29d8d0cc8dd6c0",
+   "groups": 39
+  },
+  "generated_sky_settings.dl_bin": {
+   "size": 12484,
+   "sha256_16": "08108d616eb05449",
+   "groups": 40
+  },
+  "generated_solar_system_settings.dl_bin": {
+   "size": 91764,
+   "sha256_16": "ca189695f092382a",
+   "groups": 1
+  },
+  "generated_stamp_settings.dl_bin": {
+   "size": 682348,
+   "sha256_16": "2b67fba2206664dc",
+   "groups": 1
+  },
+  "generated_status_effect_settings.dl_bin": {
+   "size": 14464,
+   "sha256_16": "5f5e2ef605841aff",
+   "groups": 2
+  },
+  "generated_stratagem_settings.dl_bin": {
+   "size": 78312,
+   "sha256_16": "d5dae760a001ac25",
+   "groups": 14
+  },
+  "generated_stratagem_upgrade_settings.dl_bin": {
+   "size": 133,
+   "sha256_16": "6632186bd3f34074",
+   "groups": 1
+  },
+  "generated_surface_effect_settings.dl_bin": {
+   "size": 317004,
+   "sha256_16": "83ed66ffaa6c97d2",
+   "groups": 1
+  },
+  "generated_unit_customization_settings.dl_bin": {
+   "size": 24792,
+   "sha256_16": "c33d9f7f311e37eb",
+   "groups": 12
+  },
+  "generated_unit_effect_settings.dl_bin": {
+   "size": 72436,
+   "sha256_16": "07b76c2ba295c20a",
+   "groups": 1
+  },
+  "generated_video_flow_settings.dl_bin": {
+   "size": 1940,
+   "sha256_16": "eb752ba001586a8a",
+   "groups": 1
+  },
+  "generated_video_ui_settings.dl_bin": {
+   "size": 1124,
+   "sha256_16": "eb0c7ca4f8edf361",
+   "groups": 1
+  },
+  "generated_weapon_customization_settings.dl_bin": {
+   "size": 31056,
+   "sha256_16": "6064f1541e707c50",
+   "groups": 9
+  },
+  "generated_weather_color_set_settings.dl_bin": {
+   "size": 25916,
+   "sha256_16": "3b8a62d9bd929f00",
+   "groups": 1
+  },
+  "generated_weather_settings.dl_bin": {
+   "size": 164380,
+   "sha256_16": "4868238988e68a93",
+   "groups": 184
+  },
+  "generated_zone_data.dl_bin": {
+   "size": 505524,
+   "sha256_16": "1289dcc0a01a64f9",
+   "groups": 0
+  }
+ },
+ "previous": {
+  "build": "26568081",
+  "source": "D:\\mod\\refs\\dlbin\\plaintext-26568081",
+  "table_count": 55,
+  "total_bytes": 55571750,
+  "plaintext": {
+   "generated_add_resource_dependencies.dl_bin": {
+    "size": 180,
+    "sha256_16": "95e5884620701548",
+    "groups": 2
+   },
+   "generated_animation_event_trigger_settings.dl_bin": {
+    "size": 165068,
+    "sha256_16": "0a6c5df714b36dc6",
+    "groups": 1
+   },
+   "generated_arc_settings.dl_bin": {
+    "size": 1708,
+    "sha256_16": "b9319245ea9c0183",
+    "groups": 1
+   },
+   "generated_beam_settings.dl_bin": {
+    "size": 3404,
+    "sha256_16": "19989b016123c1f0",
+    "groups": 1
+   },
+   "generated_body_settings.dl_bin": {
+    "size": 116,
+    "sha256_16": "2c147330fcd3f561",
+    "groups": 2
+   },
+   "generated_candidate_descs.dl_bin": {
+    "size": 812,
+    "sha256_16": "c12c82a09bf7bf29",
+    "groups": 1
+   },
+   "generated_collision_event_settings.dl_bin": {
+    "size": 14444,
+    "sha256_16": "0b9b54bba6a43b42",
+    "groups": 1
+   },
+   "generated_corporation_logos.dl_bin": {
+    "size": 364,
+    "sha256_16": "55ccd39bf4815fff",
+    "groups": 1
+   },
+   "generated_credits_settings.dl_bin": {
+    "size": 368228,
+    "sha256_16": "0ca98707ab06e0c3",
+    "groups": 1
+   },
+   "generated_customization_armor_sets.dl_bin": {
+    "size": 453204,
+    "sha256_16": "9dab2ea0b40a11e5",
+    "groups": 422
+   },
+   "generated_customization_passive_bonuses.dl_bin": {
+    "size": 4016,
+    "sha256_16": "6ba67061fa05b1aa",
+    "groups": 33
+   },
+   "generated_damage_settings.dl_bin": {
+    "size": 50336,
+    "sha256_16": "240343e52c73c7d5",
+    "groups": 2
+   },
+   "generated_destruction_settings.dl_bin": {
+    "size": 1643910,
+    "sha256_16": "de7fd850f68bf0e7",
+    "groups": 1645
+   },
+   "generated_distant_war_effect_settings.dl_bin": {
+    "size": 1468,
+    "sha256_16": "11b400be43359f99",
+    "groups": 7
+   },
+   "generated_entities.dl_bin": {
+    "size": 47259396,
+    "sha256_16": "dc6d52a14900942b",
+    "groups": 1
+   },
+   "generated_entity_deltas.dl_bin": {
+    "size": 352345,
+    "sha256_16": "78841155dfe02f56",
+    "groups": 1
+   },
+   "generated_environment_settings.dl_bin": {
+    "size": 10962,
+    "sha256_16": "23aeed3201f99ddd",
+    "groups": 17
+   },
+   "generated_explosion_settings.dl_bin": {
+    "size": 68156,
+    "sha256_16": "96d0b30f5ef3e68d",
+    "groups": 1
+   },
+   "generated_font_lookup.dl_bin": {
+    "size": 604,
+    "sha256_16": "b55fdbbe69bbd377",
+    "groups": 6
+   },
+   "generated_font_settings.dl_bin": {
+    "size": 5980,
+    "sha256_16": "1b87061138031b79",
+    "groups": 6
+   },
+   "generated_galactic_presence_settings.dl_bin": {
+    "size": 155853,
+    "sha256_16": "8666e05a3a1a29d9",
+    "groups": 137
+   },
+   "generated_generation_settings.dl_bin": {
+    "size": 10396,
+    "sha256_16": "caa3510fc1531976",
+    "groups": 1
+   },
+   "generated_hit_effect_settings.dl_bin": {
+    "size": 72620,
+    "sha256_16": "3cdf78281377b8d6",
+    "groups": 1
+   },
+   "generated_language_settings.dl_bin": {
+    "size": 3948,
+    "sha256_16": "f419102b4e1d8178",
+    "groups": 1
+   },
+   "generated_layer_package_indirection_settings.dl_bin": {
+    "size": 108,
+    "sha256_16": "41502ccf11e32e7a",
+    "groups": 1
+   },
+   "generated_location_groups.dl_bin": {
+    "size": 397106,
+    "sha256_16": "a8a67054d0ed09da",
+    "groups": 13
+   },
+   "generated_modifier_settings.dl_bin": {
+    "size": 1764,
+    "sha256_16": "a59b96b1b2bbfe46",
+    "groups": 15
+   },
+   "generated_planet_color_set_settings.dl_bin": {
+    "size": 1964,
+    "sha256_16": "a065fba95479bfe4",
+    "groups": 1
+   },
+   "generated_planet_data.dl_bin": {
+    "size": 369540,
+    "sha256_16": "a17701ac3b0f2221",
+    "groups": 438
+   },
+   "generated_planet_override_settings.dl_bin": {
+    "size": 35474,
+    "sha256_16": "b1663c622efebbf7",
+    "groups": 13
+   },
+   "generated_planet_region_settings.dl_bin": {
+    "size": 61485,
+    "sha256_16": "ba5172a9b0ce7a32",
+    "groups": 369
+   },
+   "generated_planet_territory_graphs.dl_bin": {
+    "size": 1574628,
+    "sha256_16": "196090b052bc051c",
+    "groups": 11
+   },
+   "generated_planet_types_settings.dl_bin": {
+    "size": 16844,
+    "sha256_16": "da5219e23b715dce",
+    "groups": 1
+   },
+   "generated_policy_settings.dl_bin": {
+    "size": 480,
+    "sha256_16": "6ecbfe937809ebe1",
+    "groups": 1
+   },
+   "generated_projectile_settings.dl_bin": {
+    "size": 96604,
+    "sha256_16": "18419e3ee058fbd4",
+    "groups": 1
+   },
+   "generated_region_settings.dl_bin": {
+    "size": 259627,
+    "sha256_16": "8a075df5971ee4f8",
+    "groups": 74
+   },
+   "generated_resource_swap.dl_bin": {
+    "size": 24,
+    "sha256_16": "634f61bbd3c121cf",
+    "groups": 0
+   },
+   "generated_route_settings.dl_bin": {
+    "size": 436,
+    "sha256_16": "5f40f2e6a56cabd4",
+    "groups": 3
+   },
+   "generated_satellite_groups.dl_bin": {
+    "size": 83413,
+    "sha256_16": "6769077ea080da45",
+    "groups": 36
+   },
+   "generated_scenario_settings.dl_bin": {
+    "size": 8092,
+    "sha256_16": "bc29d8d0cc8dd6c0",
+    "groups": 39
+   },
+   "generated_sky_settings.dl_bin": {
+    "size": 12484,
+    "sha256_16": "08108d616eb05449",
+    "groups": 40
+   },
+   "generated_solar_system_settings.dl_bin": {
+    "size": 91764,
+    "sha256_16": "ca189695f092382a",
+    "groups": 1
+   },
+   "generated_stamp_settings.dl_bin": {
+    "size": 678124,
+    "sha256_16": "19d9d3c4308ce851",
+    "groups": 1
+   },
+   "generated_status_effect_settings.dl_bin": {
+    "size": 14020,
+    "sha256_16": "19a98ff7151ddad0",
+    "groups": 2
+   },
+   "generated_stratagem_settings.dl_bin": {
+    "size": 82376,
+    "sha256_16": "5a5d54a1d0acab62",
+    "groups": 12
+   },
+   "generated_stratagem_upgrade_settings.dl_bin": {
+    "size": 133,
+    "sha256_16": "6632186bd3f34074",
+    "groups": 1
+   },
+   "generated_surface_effect_settings.dl_bin": {
+    "size": 305804,
+    "sha256_16": "0829754ef10eafb6",
+    "groups": 1
+   },
+   "generated_unit_customization_settings.dl_bin": {
+    "size": 27744,
+    "sha256_16": "e287dec5d09541c4",
+    "groups": 12
+   },
+   "generated_unit_effect_settings.dl_bin": {
+    "size": 63004,
+    "sha256_16": "9e3cb1cad224a076",
+    "groups": 1
+   },
+   "generated_video_flow_settings.dl_bin": {
+    "size": 1940,
+    "sha256_16": "eb752ba001586a8a",
+    "groups": 1
+   },
+   "generated_video_ui_settings.dl_bin": {
+    "size": 1124,
+    "sha256_16": "eb0c7ca4f8edf361",
+    "groups": 1
+   },
+   "generated_weapon_customization_settings.dl_bin": {
+    "size": 30824,
+    "sha256_16": "b6de74a8c70d27a9",
+    "groups": 9
+   },
+   "generated_weather_color_set_settings.dl_bin": {
+    "size": 25916,
+    "sha256_16": "3b8a62d9bd929f00",
+    "groups": 1
+   },
+   "generated_weather_settings.dl_bin": {
+    "size": 162908,
+    "sha256_16": "b040c96f2b7a6b41",
+    "groups": 184
+   },
+   "generated_zone_data.dl_bin": {
+    "size": 518478,
+    "sha256_16": "a0dba92e7031a464",
+    "groups": 0
+   }
+  }
+ },
+ "diff_vs_previous": {
+  "unchanged": 24,
+  "changed": 31,
+  "added": [
+   "generated_minigames_settings.dl_bin"
+  ],
+  "gone": [],
+  "changed_tables": [
+   {
+    "table": "generated_region_settings.dl_bin",
+    "old_size": 259627,
+    "new_size": 3182383,
+    "delta": 2922756
+   },
+   {
+    "table": "generated_entities.dl_bin",
+    "old_size": 47259396,
+    "new_size": 48884826,
+    "delta": 1625430
+   },
+   {
+    "table": "generated_destruction_settings.dl_bin",
+    "old_size": 1643910,
+    "new_size": 1689804,
+    "delta": 45894
+   },
+   {
+    "table": "generated_generation_settings.dl_bin",
+    "old_size": 10396,
+    "new_size": 50476,
+    "delta": 40080
+   },
+   {
+    "table": "generated_location_groups.dl_bin",
+    "old_size": 397106,
+    "new_size": 418110,
+    "delta": 21004
+   },
+   {
+    "table": "generated_zone_data.dl_bin",
+    "old_size": 518478,
+    "new_size": 505524,
+    "delta": -12954
+   },
+   {
+    "table": "generated_hit_effect_settings.dl_bin",
+    "old_size": 72620,
+    "new_size": 84860,
+    "delta": 12240
+   },
+   {
+    "table": "generated_surface_effect_settings.dl_bin",
+    "old_size": 305804,
+    "new_size": 317004,
+    "delta": 11200
+   },
+   {
+    "table": "generated_entity_deltas.dl_bin",
+    "old_size": 352345,
+    "new_size": 362608,
+    "delta": 10263
+   },
+   {
+    "table": "generated_animation_event_trigger_settings.dl_bin",
+    "old_size": 165068,
+    "new_size": 175052,
+    "delta": 9984
+   },
+   {
+    "table": "generated_unit_effect_settings.dl_bin",
+    "old_size": 63004,
+    "new_size": 72436,
+    "delta": 9432
+   },
+   {
+    "table": "generated_customization_armor_sets.dl_bin",
+    "old_size": 453204,
+    "new_size": 460916,
+    "delta": 7712
+   },
+   {
+    "table": "generated_damage_settings.dl_bin",
+    "old_size": 50336,
+    "new_size": 57472,
+    "delta": 7136
+   },
+   {
+    "table": "generated_galactic_presence_settings.dl_bin",
+    "old_size": 155853,
+    "new_size": 161392,
+    "delta": 5539
+   },
+   {
+    "table": "generated_projectile_settings.dl_bin",
+    "old_size": 96604,
+    "new_size": 101500,
+    "delta": 4896
+   },
+   {
+    "table": "generated_stamp_settings.dl_bin",
+    "old_size": 678124,
+    "new_size": 682348,
+    "delta": 4224
+   },
+   {
+    "table": "generated_stratagem_settings.dl_bin",
+    "old_size": 82376,
+    "new_size": 78312,
+    "delta": -4064
+   },
+   {
+    "table": "generated_planet_data.dl_bin",
+    "old_size": 369540,
+    "new_size": 373044,
+    "delta": 3504
+   },
+   {
+    "table": "generated_explosion_settings.dl_bin",
+    "old_size": 68156,
+    "new_size": 71548,
+    "delta": 3392
+   },
+   {
+    "table": "generated_unit_customization_settings.dl_bin",
+    "old_size": 27744,
+    "new_size": 24792,
+    "delta": -2952
+   },
+   {
+    "table": "generated_planet_override_settings.dl_bin",
+    "old_size": 35474,
+    "new_size": 37298,
+    "delta": 1824
+   },
+   {
+    "table": "generated_weather_settings.dl_bin",
+    "old_size": 162908,
+    "new_size": 164380,
+    "delta": 1472
+   },
+   {
+    "table": "generated_beam_settings.dl_bin",
+    "old_size": 3404,
+    "new_size": 3884,
+    "delta": 480
+   },
+   {
+    "table": "generated_status_effect_settings.dl_bin",
+    "old_size": 14020,
+    "new_size": 14464,
+    "delta": 444
+   },
+   {
+    "table": "generated_weapon_customization_settings.dl_bin",
+    "old_size": 30824,
+    "new_size": 31056,
+    "delta": 232
+   },
+   {
+    "table": "generated_distant_war_effect_settings.dl_bin",
+    "old_size": 1468,
+    "new_size": 1588,
+    "delta": 120
+   },
+   {
+    "table": "generated_customization_passive_bonuses.dl_bin",
+    "old_size": 4016,
+    "new_size": 4112,
+    "delta": 96
+   },
+   {
+    "table": "generated_add_resource_dependencies.dl_bin",
+    "old_size": 180,
+    "new_size": 196,
+    "delta": 16
+   },
+   {
+    "table": "generated_arc_settings.dl_bin",
+    "old_size": 1708,
+    "new_size": 1708,
+    "delta": 0
+   },
+   {
+    "table": "generated_environment_settings.dl_bin",
+    "old_size": 10962,
+    "new_size": 10962,
+    "delta": 0
+   },
+   {
+    "table": "generated_satellite_groups.dl_bin",
+    "old_size": 83413,
+    "new_size": 83413,
+    "delta": 0
+   }
+  ]
+ }
+}
