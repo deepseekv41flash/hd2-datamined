@@ -2027,3 +2027,15 @@ carrier 载荷替换路线唯一的悬而未决项是「BUZZARD 的载荷资产�
 
 流程：**船坞 → `--apply` → 进任务试 → 回船坞 → `--restore`**。
 不需要检测任务起止、不需要进程常驻。
+
+---
+
+### 13.24 路线定稿 → 见独立方案文档
+
+客户端注册表路线已封死（§13.21/§13.22），Lua 插件不可行（当前 build 是 Lua 5.1，无 `ffi`）。
+最终方案改为**内存侧等效替代**，独立成文：
+
+> **[PLAN-BUZZARD-MEMORY-EQUIVALENT-26926980](../cases/PLAN-BUZZARD-MEMORY-EQUIVALENT-26926980.md)**
+
+一句话：**不改军械库、不改注册表、不写 Lua —— 在船坞里把一条已拥有战备的 `StratagemInfo` 行
+的载荷字段换成 BUZZARD 对应行的值，进任务后这条战备就叫下 BUZZARD 的打击，回船坞还原。**
