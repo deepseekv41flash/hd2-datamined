@@ -290,3 +290,61 @@ LoadoutPackage + Unit + WeaponWielder`。
 > 「弹种指针 + 爆炸/伤害行 + 载荷包 + 资产 id + 文案 locid + 冷却/次数」，
 > 再加一条自己的 REARM 行、并单独放进一个表组。
 > **字段形式与 EAGLE 完全一致，没有一个为 BUZZARD 新增的字段。**
+
+## 10. ★ 弹头来源：6 个自建、1 个整套照搬 EAGLE、1 个用通用机炮弹
+
+做法：先枚举**所有能出现弹丸类型（`ProjectileType` 枚举 `0xA2B5F333`）的字段** ——
+从 typelib 反推，`generated_entities` 里共 **8 个容器 / 9 个字段**：
+
+```
+EagleComponent +24          ProjectileWeaponComponent +0 / +576
+SeekingMissileComponent +176  BombardmentComponent +64
+OrbitalAbilityComponent +532  SprayWeaponComponent +196
+ObjectiveShellComponent +0    0x3A242F14（未命名）+0
+```
+（另有 `ProjectileInfo+0`、`ExplosionInfo+76` 在各自的表里，不属于实体表。）
+
+再把 8 个 BUZZARD 弹丸 id 反查这 9 个字段的全部行：
+
+| 变种 | 弹丸 | 引用者 |
+|---|---:|---|
+| NAPALM | 296 | **仅自己** |
+| **BOMB** | **137** | 自己 + **EAGLE 弹实体 `0xCA2C37FE5B5D2ACB`**（`EagleComponent` row 2）|
+| NUKE | 105 | **仅自己** |
+| **GUNPODS** | **180** | 自己 + **3 个非 EAGLE 武器实体**（`ProjectileWeapon` row 51 / 172 / 173）|
+| SMOKE | 331 | **仅自己** |
+| GAS | 171 | **仅自己** |
+| WASP | 34 | 自己 + 容器 `0x3A242F14` row 0 的宿主 `0xFBE953FA904E2385`（= WASP 弹 `EagleComponent+32` 里那个 u64，同一个件）|
+| 500 | 335 | **仅自己** |
+
+⇒ **弹丸层：6/8 是全新独有；BOMB 直接复用一颗 EAGLE 弹；GUNPODS 复用通用机炮弹。**
+
+再往下一层看**爆炸行是否复用**（BUZZARD 用到的爆炸 label 集合：
+`{77, 78, 85, 170, 194, 205, 291, 310, 334, 395}`），与 EAGLE 的 13 颗弹逐个比：
+
+| 变种 | 命中/到期爆炸 | 与 EAGLE 的重叠 |
+|---|---|---|
+| NAPALM | 78 → 伤害 409 | 无 |
+| **BOMB** | 194 → 伤害 473 | **完全来自 EAGLE**：弹丸 137 / 爆炸 194 / 伤害 473 与 `EagleComponent` row 2 一模一样 |
+| NUKE | 170 → 440；到期 310 → **501（10000/10000 AP10）** | 无 |
+| GUNPODS | 395 → 230（350/200 AP5/5/4/0） | 无（弹种通用，但爆炸与伤害是自己的）|
+| **SMOKE** | 命中 **205** → 440；到期 **77**（dmgrow 0，无伤害）| **205 = `EAGLE. 500KG BOMB` 的命中爆炸**；**77 = `EAGLE. AIRSTRIKE SMOKE` 的爆炸** |
+| **GAS** | 命中 **205** → 440；到期 85 → 467（2500/2500 AP6）| **205 = `EAGLE. 500KG BOMB` 的命中爆炸** |
+| WASP | 334 → 416（600/600 AP3）| 无（但 **416 = W.A.S.P. Launcher 的 AoE**，见 §4.2）|
+| **500** | 命中 **205** → 440；到期 **291** → 473 | **两条都来自 `EAGLE. 500KG BOMB`**（它的弹 PT 257 正是 `+0x90=205 / +0x9C=291`）|
+
+（EAGLE 侧的锚点：`EagleComponent` row 11 → 包 → `EAGLE. AIRSTRIKE SMOKE`；row 12 → 包 → `EAGLE. 500KG BOMB`；
+row 2 的包 `0x6C08AB3EF1CE0290` **没有任何战备行引用** ⇒ 是一颗"挂在表里但没人叫"的 EAGLE 弹。）
+
+### 10.1 结论
+
+> **不是"全部自己独有"，但也不是"整套换皮"：**
+>
+> * **弹丸层**：6/8 独有；`BOMB` **整套照搬**一颗 EAGLE 弹（连弹丸都不新建）；`GUNPODS` 用通用机炮弹（4 个实体共用，非 EAGLE）。
+> * **爆炸/伤害层**：另有 `GAS` / `SMOKE` / `500` 三个变种**共用 `EAGLE. 500KG BOMB` 的命中爆炸（label 205 → 伤害 440）**，
+>   `SMOKE` 的到期爆炸还与 `EAGLE. AIRSTRIKE SMOKE` 共用，`500` 的到期爆炸直接是 500KG 的那一条（291 → 473）。
+> * **三层都完全不与别人共用**的只有 **`NAPALM` 与 `NUKE`**；`NUKE` 是唯一有独立大当量到期爆炸（10000）的。
+> * 唯二的外部"跨家族"引用：`WASP` 的 AoE 伤害行 416 = **W.A.S.P. Launcher**（§4.2）；`GUNPODS` 的弹丸 180 = 通用机炮弹。
+>
+> 工程含义：BUZZARD 的**投送框架与 EAGLE 共用**，弹头是"多数新建 + 少数直接借用"的混合，
+> 借用的都是**命中型小爆炸**（500kg 的命中段、烟幕弹的到期段），**主爆/大当量全部是自建**。
