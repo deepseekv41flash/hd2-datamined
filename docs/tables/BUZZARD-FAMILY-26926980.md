@@ -390,3 +390,49 @@ ExplosionInfo +104  status_volume_effect_time       （秒）
 
 ⚠ 那条与 `EAGLE. 500KG BOMB` 共用的 **label 205 只是"起爆电荷"**（半径 1/3/6、无持续体积、无状态体积），
 它给的是命中瞬间的伤害与视觉，**不承担毒气/烟幕语义**。
+
+### 10.3 毒气爆炸 `label 85` 是谁：**弹丸 211 = `ORBITAL. GAS STRIKE` 的炮弹**
+
+把 `ProjectileType` 的 9 个字段全部反查，**弹丸 211 只有一个引用者**：
+
+```
+projectile 211  <-  BombardmentComponentData row 12  +64   弹丸列表槽 0
+                   宿主实体 0x05F3C83A91075766
+                   组件：BombardmentComponent + LoadoutPackage + OrbitalShip + StratagemFiresupport
+                   载荷包 0x6369816737A36A40 -> 战备行 ORBITAL. GAS STRIKE
+                              （行 id 44、∞ 次、冷却 75 s、cost 1）
+```
+
+弹丸 211 自身的关键字段：
+
+```
++0x3C 直击伤害行 276 = 300/300  AP 7/7/6/6  demo50 stun60 push15
++0x90 命中爆炸 85   （半径 1/15/20、伤害 467、**+100=16 毒气体积 / +104=15 s**）
++0x9C 到期爆炸 0
++0x20 400、+0x24 5000、+0x88 80、+0xB8 83、+0xBC 60、+0xC4 12、+0xC8 45、+0xDC 1100
+```
+
+⇒ **`BOMBER. CARPET (GAS)` 与 `ORBITAL. GAS STRIKE` 用的是同一个爆炸行 `85`** ——
+不是"同模板"，是**同一颗毒气爆炸**。BUZZARD GAS 只是把它挂在"到期"那一格，轨道气打击挂在"命中"那一格。
+
+### 10.4 `+100 = 16` 就是 `Gas` 的三方交叉验证
+
+| 爆炸 | `+100` / `+104` | 载体 |
+|---|---|---|
+| 85 | 16 / 15 s | **`ORBITAL. GAS STRIKE`**（弹丸 211）+ **`BOMBER. CARPET (GAS)`**（弹丸 171）|
+| 348 | 16 / 15 s | **`EAGLE. Gas AIRSTRIKE`** |
+| 197 | 16 / 15 s | **`SENTRYS. MORTAR GAS`** |
+| 189 | 16 / 15 s | 实体 `0x0416984F4922757B`，百科名 **"Gas"**（15 组件、可投掷/放置）|
+| 284 | 16 / 15 s | **`EMPLACEMENTS. GAS MINE DEPLOYER`** 的 `MinefieldComponentData +24`，+ 一枚毒气雷 throwable `0x693028644D27FFEF` |
+| **101** | **16 / 10 s** | **S-11 `Speargun`**（`0x3828E2051AA9E897`，百科："…projectiles release a cloud of gas on impact"）|
+
+最后一行是决定性的独立对照：HD2Runtime 的既有研究写的是
+*"The Speargun's gas cloud is exactly this: its spear ends in an explosion with the **Gas** template for **10 s**."*
+—— 本 build 里 S-11 的弹丸 131 的爆炸 101 正好是 `+100=16 / +104=10 s`。
+⇒ **`+100 = 16` 即 `StatusEffectTemplateType_Gas`**，不是推断。
+
+### 10.5 撤回一条误读
+
+上一轮我说"弹丸 211 的 `+0xF4 = 189`，所以 189 也有弹丸引用"—— **这条是错的**。
+`+0xF4` 在几乎每颗弹丸里都有值（125 / 61 / 60 / 181 …），它不是爆炸类型字段，值落在爆炸 label 数值区间纯属巧合。
+`189` 的真实引用是 `ExplosiveComponentData row 59 +36`（见 §10.4 表格）。
