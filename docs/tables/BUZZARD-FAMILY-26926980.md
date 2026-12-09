@@ -436,3 +436,69 @@ projectile 211  <-  BombardmentComponentData row 12  +64   弹丸列表槽 0
 上一轮我说"弹丸 211 的 `+0xF4 = 189`，所以 189 也有弹丸引用"—— **这条是错的**。
 `+0xF4` 在几乎每颗弹丸里都有值（125 / 61 / 60 / 181 …），它不是爆炸类型字段，值落在爆炸 label 数值区间纯属巧合。
 `189` 的真实引用是 `ExplosiveComponentData row 59 +36`（见 §10.4 表格）。
+
+### 10.6 ★ "起爆电荷"到底是什么：`impact_explosion` 那一支
+
+字段名有现成的权威来源（`refs/hd2runtime-repo/docs/attack-outputs.md` §Slots）：
+
+| 字段 | 成员 | 官方说明 |
+|---|---|---|
+| `hd2.fields.projectile.direct_damage` | **+60** DamageInfoType | 直击的伤害 / 穿甲 / 状态 |
+| `hd2.fields.projectile.impact_explosion` | **+144** ExplosionType | **released when the projectile hits** |
+| `hd2.fields.projectile.expiry_explosion` | **+156** ExplosionType | **released when the projectile expires** |
+
+即：`+0x3C` / `+0x90` / `+0x9C` 是三支**互相独立**的钩子（直击伤害 / 击中时释放的爆炸 / 到期时释放的爆炸）。
+373 颗弹丸的分类：`impact+expiry 都有` **40**、`只有 impact` **142**、`只有 expiry` **9**、`都没有` **182**。
+
+**205 的完整使用面只有 4 颗弹丸，而且这 4 颗共用同一套"接触包"**：
+
+| 弹丸 | 归属 | `+0x3C` 直击伤害 | **`+0x90` impact** | `+0x9C` expiry |
+|---|---|---|---|---|
+| 257 | **EAGLE. 500KG BOMB** | 265 | **205** | 291（473、半径 10/25/35）|
+| 335 | **BOMBER. CARPET (500)** | 265 | **205** | 291（同上，同一行）|
+| 171 | **BOMBER. CARPET (GAS)** | 265 | **205** | **85（毒气云）** |
+| 331 | **BOMBER. CARPET (SMOKE)** | 265 | **205** | **77（烟幕）** |
+
+```
+direct_damage 265 = 2000 / 2000   AP 7/7/7/7   demo50 stun20 push15     ← 直击伤害
+impact  205      = 150  / 150     AP 10        demo20 stun40 push20
+                   半径 1 / 3 / 6 m，fire 14、SE 7、**+100 无持续体积**  ← 接触小爆
+expiry  按变种     = 毒气云 / 烟幕 / 473 大爆 / 10000 核爆
+```
+
+⇒ **205 不是"通用起爆特效"，而是这 4 颗重炸弹共用的"接触爆炸"**：
+弹丸**砸到东西**时给一发小范围高穿甲（AP 10）的接触爆 + 直击伤害 265；
+真正的载荷（气云 / 烟幕 / 大当量）挂在 **expiry** 那一支。
+
+**旁证：205 与 NUKE 用的 170 是一对双胞胎。** 两行 152 字节逐 dword 比，只有 **3 个**不同：
+
+```
++0x00  205 vs 170          label 本身
++0x28  70192 vs 70200      ← 资源 id（连号，像命中特效资源）
++0x40  3803630160 vs 2871140711   SurfaceImpactType
+其余全部逐字节相同（伤害 440、半径 1/3/6、fire 14、SE 7、无体积）
+```
+⇒ 同一发接触爆的两个视觉变体，按"砸到什么表面/哪一型炸弹"分工。
+
+⚠ 仍未定（数据到头了，需要 RE 或实机）：见 §11。
+
+## 11. 未定项：`impact` 与 `expiry` 的运行期语义
+
+§10.6 已经把"205 是什么"从数据侧定死（= `impact_explosion`，4 颗重炸弹共用的接触爆，与 NUKE 的 170 是双胞胎）。
+剩下四件事**只能从运行期拿**：
+
+| # | 问题 | 为什么数据不够 | 验证手段 |
+|--:|---|---|---|
+| 1 | `impact` 与 `expiry` 的**触发条件分界**：命中实体 / 命中地形 / 命中水面 / 寿命耗尽，各走哪一支 | 表里只有"两支都存在"，没有触发谓词 | RE：找弹丸 tick 里两处 spawn-explosion 的调用点及其前置分支 |
+| 2 | **是否互斥**：命中实体后还会不会继续走 `expiry` | 决定"毒气雷直接砸中敌人时还会不会放气"这一条玩法事实 | 实机（用已上架的 `EAGLE. 500KG` 代理：impact 205 + expiry 291，砸中敌人看 291 是否仍触发）|
+| 3 | `+0x28` 资源 id（70192 / 70200）与 `+0x40 SurfaceImpactType` 如何解析成粒子/音效；为什么 500KG 与 NUKE 要用两发不同的接触爆 | 这两个都不是表内引用 | RE：找这两个字段的读者 |
+| 4 | `direct_damage 265` 与 `impact 205` 是否**同帧叠加**（两段伤害同时结算）| 同上 | RE 或带读数的实机计量 |
+
+**建议的 RE 简报（最小范围）**：
+
+```
+目标：ProjectileSettings +144 (impact_explosion) 与 +156 (expiry_explosion) 的触发路径
+输入：本 build game.dll 镜像；弹丸 tick 的更新函数
+产出：① 两支的调用点与前置分支（什么条件走哪一支）② 是否互斥 ③ +0x28 / +0x40 的读者
+判据：调用点必须给出分支条件，不能只给"某处 call spawn_explosion"
+```
