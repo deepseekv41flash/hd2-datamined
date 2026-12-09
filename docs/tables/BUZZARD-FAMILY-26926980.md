@@ -1147,3 +1147,64 @@ HD2Runtime 0.24（快照 `F5FEE03DCFDB-20260926`）的 `stratagem_authoring_cata
 同一份目录里还有我们一直没认出来的语义字段 **`has_shared_uses_pool`**（`EAGLE. REARM` 为 `false`），
 以及 `group` / `record_kind` / `max_in_loadout` / `beacon_linger_time` / `extra_travel_time` 等，
 值得拿去逐条核对我们 392 B 行里的字段。⚠ 该目录是 2026-09-26 快照，**不含 BUZZARD**。
+
+---
+
+### 13.9 ★★★ 钉死：战备行的 `+0x14` = 装备注册表 stable id
+
+这是"战备解锁"这条路最关键的一环 —— 必须先知道要往注册表里找哪个 id。
+
+#### 证据（三重独立）
+
+**① 拿老插件的已知 id 撞本 build 的行字段，6/6 精确命中 `+0x14`**
+
+| 已知 stable id | 来源 | 本 build 命中行 |
+|---|---|---|
+| `0xEA902C4B` M-102 Gunner FRV | m104unlock v1.2.0 `TARGETS` | **116** `VEHICLES. FAST RECON VEHICLE (FRV)` |
+| `0x9D28D826` M-103 Supply FRV | 同上 | **28** `VEHICLES. FAST RECON VEHICLE (Resupply Auto…)` |
+| `0xA9A97CD7` M-104 Incinerator FRV | 同上 | **150** `VEHICLES. FAST RECON VEHICLE (Ramming Flamet…)` |
+| `0x1B7853AC` TD-110 Maelstrom | 同上 | **55** `VEHICLES. STORM(tank)` |
+| `0xB7F54989` EXO-51 Lumberer | 同上 | **100** `VEHICLES. COMBAT WALKER LUMBERER` |
+| `0x219BB243` = 563851843 EXO-55 Breakthrough | 同上 | **97** `VEHICLES. COMBAT WALKER BREACHER` |
+
+**② 与 HD2Runtime 目录独立对上**
+`EAGLE. REARM` 行的 `+0x14` = `0xE4B4F558` = **3837064536**，
+正是 `stratagem_authoring_catalog.json` 里 `eagleRearm.historicalIdentity.id` 的数值。
+
+**③ 跨 build 稳定**
+上面的 id 取自 build **26088801** 的插件常量，在本 build **26926980** 的行里全部命中
+⇒ stable id 是**内容哈希**，不随表几何/行号变化 —— 这正是它可以当"稳定锚"的原因。
+
+#### BUZZARD 全族 stable id（`= 行的 +0x14`）
+
+| 行 id | stable id (hex) | 十进制 | 语义 | 次数 |
+|---:|---|---:|---|---:|
+| 46 | `0x324A1CE2` | 843717858 | CARPET (NAPALM) | 2 |
+| 79 | `0xF3EB6203` | 4092289539 | CARPET (BOMB) = 200KG BOMBING RUN | 2 |
+| 156 | `0x90C07F12` | 2428534546 | NUKE = MINI-NUKE STRIKE | 1 |
+| 109 | `0xF1D1D664` | 4057060964 | GUNPODS = HEAVY STRAFING RUN | 3 |
+| 140 | `0x6AB4F479` | 1790243961 | CARPET (SMOKE) | 3 |
+| 20 | `0xC39ACF8C` | 3281702796 | CARPET (GAS) | 2 |
+| 125 | `0x5F1683DB` | 1595311067 | CARPET (WASP) = PURSUIT MISSILE STRIKE | 2 |
+| 115 | `0x15A65E9D` | 363224733 | CARPET (500)（无显示名） | 1 |
+| 155 | `0x84429AAF` | 2218957487 | REARM | ∞ |
+
+对照（已上架，注册表里应有且 state 应为 2 —— 可当工具的**就绪自证**）：
+`0x49CFDA04` EAGLE. AIRSTRIKE · `0xE4B4F558` EAGLE. REARM · `0x33BABE96` CONSUMABLES. RESUPPLY ·
+`0xBE55DB09` ORBITAL. GAS STRIKE · `0xD2062CBC` ORBITAL. PRECISION STRIKE
+
+#### ★ 这一发现同时提出一个必须先答的问题
+
+**BUZZARD 的这些 id 到底在不在注册表里？**
+
+- **在** ⇒ 它们是"已登记但 state=1（未拥有）"，那么"写 2 即解锁"这条路直接成立，M-104 的实机结论可平移。
+- **不在** ⇒ 注册表只登记"发布过/可获取"的战备，那这条路对**完全未上架**的战备无效，
+  得回到「借身份 / 整行移植」（用已登记条目的名额承载 BUZZARD 内容）。
+
+这个问题的答案比"偏移是多少"更关键，已列为 RE 线的**第一优先**（用 5 个已上架 id 当对照组先自证注册表找对了，
+再查 `0x15A65E9D` / `0x84429AAF` 是否存在）。
+
+#### 顺带：`+0x18` 的形态（仅假设，未证）
+
+`+0x18` 在**同型号不同名**的行之间相同：`15` 与 `116` 都是 `0xF7D55E85`；`138` 与 `150` 都是 `0x104E1FA7`。
+⇒ 猜测 `+0x18` 是**载具/载体的型号或模板 id**（一族共用），而非 per-row 身份。待验。
