@@ -348,3 +348,45 @@ row 2 的包 `0x6C08AB3EF1CE0290` **没有任何战备行引用** ⇒ 是一颗"
 >
 > 工程含义：BUZZARD 的**投送框架与 EAGLE 共用**，弹头是"多数新建 + 少数直接借用"的混合，
 > 借用的都是**命中型小爆炸**（500kg 的命中段、烟幕弹的到期段），**主爆/大当量全部是自建**。
+
+### 10.2 ⚠ 重要更正：毒气与烟幕**不是**由"命中爆炸 205"给的
+
+上面那张表只说了"伤害与视觉走哪条爆炸"，但 **`GAS` 的毒气、`SMOKE` 的烟幕都不在伤害/命中爆炸里**，
+它们在 **`ExplosionInfo` 的持续体积字段**上。字段名与语义由 HD2Runtime 的既有研究给出
+（`refs/hd2runtime-repo/docs/weapon-feeds.md` §Stun-field donors、`research/stun-field-donors-*.json`）：
+
+```
+ExplosionInfo +88   FireTemplate
+ExplosionInfo +92   StatusEffectTemplateType        （一次性命中施加的状态）
+ExplosionInfo +100  persistent_status_volume        （StatusEffectTemplateType：爆炸留下一个该模板的体积）
+ExplosionInfo +104  status_volume_effect_time       （秒）
+```
+
+原文：*"A lingering area effect is ExplosionInfo `persistent_status_volume` (+100) and
+`status_volume_effect_time` (+104, seconds): the explosion leaves a volume of that template."*
+体积模板的取值族是 `StaticField / Gas / Smoke / Freezing / …`。
+
+把本 build 爆炸表里**所有带持续体积**的行拉出来（54 行，其中 6 行落在行网格之外属垃圾数据），
+按体积模板分组，族内取值高度一致：
+
+| `+100` 模板 | 时长 | fire / SE / 伤害 | 用它的是谁（按弹药/武器回查）| 结论 |
+|---:|---|---|---|---|
+| **14** | 30 s | 0 / 0 / **0** | `BOMBER. CARPET (SMOKE)`（label 77）、`EAGLE. AIRSTRIKE SMOKE`、另 1 个弹丸 | **烟幕** |
+| **16** | 15 s | 14 / 2 / 有 | `BOMBER. CARPET (GAS)`（label 85）、**`EAGLE. Gas AIRSTRIKE`（label 348）**、**`SENTRYS. MORTAR GAS`（label 197）**、另 3 行 | **毒气** |
+| 31 | 11.5 s | 17 / 5 / 有 | `CARRYABLE BOMB STING`（label 376，= 石烧器/燃烧弹）| 燃烧体积 |
+| 15 | 7–20 s | 14 / 2 / 有 | 4 行（192 / 200 / 24 / 56）| 未定（毒气另一档？）|
+| 30 | 10–18 s | 15 / 1 / 有 | 2 行（177 / 402）| 未定 |
+
+⇒ **`BOMBER. CARPET (GAS)` 的毒气 = 与 `EAGLE. Gas AIRSTRIKE`、`SENTRYS. MORTAR GAS` 同一个 `+100 = 16` 模板**；
+**`BOMBER. CARPET (SMOKE)` 的烟幕 = 与 `EAGLE. AIRSTRIKE SMOKE` 同一个 `+100 = 14` 模板**。
+两者都是**复用既有爆炸体积模板**，只是挂在各自的到期爆炸行上。
+
+同时要修掉 §10 表里一句会误导的写法：
+
+| 变种 | 到期爆炸 | 真实作用 |
+|---|---|---|
+| **GAS** | label **85**：伤害 467（2500/2500 AP6，半径 1/15/20）+ **体积 16 / 15 s** | 主爆伤害 **+ 毒气云** |
+| **SMOKE** | label **77**：伤害行 0（无直伤）+ **体积 14 / 30 s** | **只有烟幕，没有任何直接伤害** |
+
+⚠ 那条与 `EAGLE. 500KG BOMB` 共用的 **label 205 只是"起爆电荷"**（半径 1/3/6、无持续体积、无状态体积），
+它给的是命中瞬间的伤害与视觉，**不承担毒气/烟幕语义**。
