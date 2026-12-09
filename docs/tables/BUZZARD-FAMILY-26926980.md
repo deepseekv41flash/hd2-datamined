@@ -1208,3 +1208,30 @@ HD2Runtime 0.24（快照 `F5FEE03DCFDB-20260926`）的 `stratagem_authoring_cata
 
 `+0x18` 在**同型号不同名**的行之间相同：`15` 与 `116` 都是 `0xF7D55E85`；`138` 与 `150` 都是 `0x104E1FA7`。
 ⇒ 猜测 `+0x18` 是**载具/载体的型号或模板 id**（一族共用），而非 per-row 身份。待验。
+
+---
+
+### 13.10 ★ 待定：definition state 的确切寻址（三条读法，必须由 RE 定死）
+
+§13.8 记的是"注册表**记录**的 `+0x14` = definition state"。但有另一条线读同一份 `m104unlock.lua`
+得出的是**另一张表**的单元格。两者写的位置不同，**写错不会崩，只会静默无效**，所以必须钉死。
+
+| 读法 | 公式 | 依据 |
+|---|---|---|
+| **①** 状态在记录内 | `cell = records + idx*recordStride + 20` | 插件文件头注释原文："the equipment-registry **record's `+0x14`** 'definition state'. Writing 2 makes the game's own stratagem grid builder treat the item as owned." |
+| **②** 状态在 definitions 表 | `cell = definitions + def*definitionStride + 20`，`def` 取自记录 `+0x14` | 从 `REG` 表的字段名组合推出 |
+| **③** 同一张数组 | ② 只是 ① 的同义重复（stride 都是 184，数量级接近） | stride / count 的巧合 |
+
+`REG` 表原文（build 26088801）：
+```
+records 0x1CE4, recordStride 184, recordKey 4, recordId 8, definition 0
+definitions 7396, definitionStride 184, definitionCount 7392
+state 20
+基线形状（对着一条 184 B 记录验）: {12:10, 16:0, 140:1, 144:0xF19BECAF, 180:1}
+```
+
+**判据（已压给 RE 线）**
+1. 哪个读法对 —— 要指令级证据（谁在算这个地址、`definition` 字段被谁消费）；
+2. 目标表的确切基址 + stride + count 的**交叉验证**；
+3. 最硬的一条：5 个已上架对照 id（`0x49CFDA04` / `0xE4B4F558` / `0x33BABE96` / `0xBE55DB09` / `0xD2062CBC`）
+   读出 state 应**全为 2**；未上架 BUZZARD（`0x15A65E9D` / `0x84429AAF`）应为 **1 或"不存在"**。
