@@ -184,7 +184,7 @@ BUZZARD CARPET (WASP)  →  弹丸 **34**
 | 9 行结构齐全（分类/冷却/次数/cost/beacon/enabled 全部有值） | **✓ 完整** |
 | 每行都有内部名与载荷包 | **✓ 完整** |
 | REARM 闭合（8 条打击行都 `+0xC8`→155） | **✓ 完整**，与 EAGLE 家族同构 |
-| 显示名文本 | **5/9 有**（NAPALM / 200KG / STRAFING / PURSUIT / REARM）；NUKE 只有描述无名字；SMOKE / GAS / 500 三行名字、短名、描述三条 locid 全部取不到文本 |
+| 显示名文本 | **游戏内实测（2026-12-09）**：`200KG BOMBING RUN` / **`MINI-NUKE STRIKE`** / `HEAVY STRAFING RUN` / `NAPALM BARRAGE` / `PURSUIT MISSILE STRIKE` 五条**都有名字**；`CARPET (500)` **实机确认无名字**（名字位空白）；`SMOKE` / `GAS` / `REARM` 本轮未上屏（导出串里 REARM 有文本）|
 | `+0xE8` 专属包 | 8 条打击行共用 `0xA4C6ED3D`，REARM 另用 `0x9C0A1D89` |
 | 服务端下发 | **0**（MITM 线 489 个抓包文件按 locid 搜 0 命中） |
 | 客户端 57 表的战团/货币 id | **0 命中**（战团完全服务端驱动） |
@@ -705,3 +705,50 @@ base = *(dll_base + 0x302E1F8)        ; 一次 u64 读
 
 若只满足 1/2 不满足 3 ⇒ 大概率是 `+0xB0` 那个**表外资产 id** 的资源未驻留（紫问号 / 空投无实体），
 此时改用「整行移植」：把宿主行除 `+0x10` 外的 388 B 全抄成 BUZZARD 行，让资源走它自己的加载路径。
+
+
+## 13. 实机注入结果（2026-12-09 第一轮，内存写 `+0xC8`）
+
+宿主 `CONSUMABLES. RESUPPLY`(id 36)，链 A：`36 → 79 → 156 → 109 → 46 → 125 → 115 → 155 → 0`。
+进程内表基址 `*(game.dll+0x302E1F8)`，δ=0，写入后 G3/G4/活链全绿。
+
+**屏幕上出现 6 条，顺序与链一致，次数与表数据逐条吻合**：
+
+| 屏幕条目 | 徽章 | 我方表数据 |
+|---|---:|---|
+| BUZZARD 200KG BOMBING RUN | 2 | id 79 uses 2 ✓ |
+| **BUZZARD MINI-NUKE STRIKE** | 1 | id 156 uses 1 ✓ |
+| BUZZARD HEAVY STRAFING RUN | 3 | id 109 uses 3 ✓ |
+| BUZZARD NAPALM BARRAGE | 2 | id 46 uses 2 ✓ |
+| BUZZARD PURSUIT MISSILE STRIKE | 2 | id 125 uses 2 ✓ |
+| （第 6 条，名字空白，次数 1）| 1 | id 115 CARPET (500) uses 1 ✓（**无名字**，与数据侧一致）|
+
+⇒ ① 战备条出现 ✓ ② 图标 / 呼叫码 / 次数正常 ✓（③ "掉下来东西" 见下）
+⇒ **`+0xC8` 链对未上架战备在本 build 仍然有效**；且**次数徽章 = 表里 `+0x50`**，等于对整表解码做了一次独立实机校验。
+
+**REARM（链尾第 7 条）没上屏**：前 6 条按链顺序齐全、第 7 条被截断 ⇒ HUD 列表长度上限（旧文档亦记
+"the HUD's stratagem list can fill up"），不是链失效。
+
+### 13.1 ★ 实机新事实：extras 进来的 BUZZARD **用完不会 REARM，直接变 unavailable**
+
+`BUZZARD MINI-NUKE STRIKE` 用掉 1 次后显示 unavailable，不是等 rearm。
+这条与 dlbin 时期在已发布 Eagle 上实测的结论**完全同型**（[UNRELEASED-STRATAGEMS §5.1/§5.4](../../docs/tables/UNRELEASED-STRATAGEMS-26088801.md)）：
+
+| 旧结论（✓ 实机，2026-10）| 本轮（✓ 实机，2026-12）|
+|---|---|
+| 额外带来的 Eagle 条目**吃共享 4 次充能**，不是它自己的 `+0x50` | BUZZARD 额外条目徽章 = **它自己的 `+0x50`**（2/1/3/2/2/1 逐条对上）|
+| **Eagle Rearm 补不到额外条目** | **BUZZARD REARM 概念相同：extras 不在补弹名单里** |
+| Rearm 的"装填目标"是**代码侧的已发布战备花名册**（`eagle.rearm_time` 的 consumers 恰好 8 条已发布 Eagle；未发布的 36/150/50 不在其 94 条目录里）⇒ **没有可改的字段** | 迄今无反证 |
+
+⇒ 回答"是不是它不接受 rearm"：**不是行上的开关，而是"补弹名单在代码侧、且只认配装里被选中的已发布条目"**；
+extras 从来不在名单里，所以用完即不可用。**数据侧没有可改字段能让 REARM 补 extras。**
+
+**规避办法（旧文档已验证思路，本 build 同样可用内存写）**：直接调大该行的 `+0x50`。
+对 Eagle 该字段是 `eagle.uses_per_rearm`（每次 rearm 后可次数），对普通行是 `max_uses`。
+本 build 的 BUZZARD 全部是普通行 ⇒ 写 20 就是 20 次。
+
+### 13.2 待验（用来分辨"名单=配装"还是"名单=已发布花名册"）
+
+把宿主 `RESUPPLY`(id 36) **整行移植**成 BUZZARD 某一行（保留 `+0x10` 的 id 36），
+这样它就变成"配装里被选中的条目"。若此时 REARM 能补它 ⇒ 名单按配装走；
+若仍补不上 ⇒ 名单严格按"已发布"判定，与配装无关。
