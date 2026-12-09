@@ -2634,6 +2634,43 @@ BUZZARD HEAVY STRAFING RUN  [3]   Cooldown T-03:28
 
 ---
 
+### 13.35 ★ 服务端目录是**两层**：cat10 战备条目 + cat11 许可行
+
+MITM 线静态评估（2026-12-09）读 `hd2proxy` 的 `hooks/items.py` 与目录数据得出，修正了我先前的简化理解：
+
+| 层 | 行数 | `itemId == mixId`? | 字段形态 |
+|---|---:|---|---|
+| **cat10**（战备条目，`isConsumable=true`） | 113 | **只有 3 行相等** | `EAGLE AIRSTRIKE`：itemId `1238358532`、**mixId `700547364`**、`parentId 2474408748`、tags 4 个 |
+| **cat11**（许可行） | 110 | **110/110 全相等** | `parentId` 指向的那行 `2474408748` 就是 EAGLE 的许可行（cat11，buyPrice 4000） |
+
+⇒ **`mixId` 在 cat10 里是库存键**（`EAGLE AIRSTRIKE` 在库存里该出现的是 `700547364`，不是 itemId）。
+⇒ 因此"给目录追加一行"要决定**追加在哪一层**：只加 cat10 条目 ⇒ `parentId` 仍指 EAGLE 的许可（账号没有）；
+若不出卡，**下一步是连 cat11 许可行一起克隆并持有**，让 `parentId` 指向自造的许可。
+
+#### A. `hooks/items.py` 的真实行为（我先前那条风险被证伪）
+
+```python
+rec = deepcopy(模板行); rec["itemId"] = mid; rec["mixId"] = mid   # ← 两个都改
+rec.update(overrides)   # 支持整行覆盖 itemId/mixId/parentId/progressionCategory/
+                        # isConsumable/requiredLevel/tags/requiredItems/buyPrice/…
+```
+⇒ **不存在"同 key 多记录"**（新行 key=id=新值，天然唯一），**能造新 key**，**不是死结**。
+我先前担心的 key 冲突不成立 —— 因为我只看了 spec 的 `add: [id]`，没读实现。
+
+#### B. 库存行的真实形态
+
+- 引擎把配置归一成 `{mixId, amount, isDiscovered}` 注入 `inventory.items[]`；
+- **真实库存行的 `isDiscovered` 都是 `false`**（历史教训：改成 `true` 会让改装按钮消失）。
+  ⚠ 这条与 `unlock_all` 里 `discovered` 参数的默认语义要注意区分，别混。
+
+#### C. 判据（未变）
+
+军械库 OFFENSIVE 卡片 **22 → 23**（22 是 MITM 能给的全部 Offensive 基线），
+新卡名应为 `BUZZARD 200KG BOMBING RUN`，且能装进配装。
+**必须重启游戏**（客户端仅在登录/重连时用目录响应重建注册表）。
+
+---
+
 ### 13.33 ★★★ 方案 C（用户提出，优于 A/B）：**改写"免费供体"，不走链 ⇒ 只有一个 REARM**
 
 用户提议：
