@@ -143,6 +143,13 @@ type 7 目前只有 1 个成员（id=0，带 `Mount`+`InteractableMinigame`+`Int
 
 0x63EA7ED216ED6BD1  Avatar+Inventory+Shield+Trample
   主血量 125 · 活跃区 6 · 护甲全 0
+  ⚠ **2026-12-09 更正：这个不是敌人，是「带个人护盾的玩家角色模板」。**
+     阵营是掩码(1=超级地球/2=终结虫/4=自动机/8=光明)：它 = **1**，与 `avatar_helldiver`、
+     FX-12 战备同一阵营位；本 build 两个真新敌人都是 **8**。
+     全 279 块完整组件集比对：它 = `avatar_helldiver`(0x4D1C334D294DFA97) **+ 恰好 2 个组件**
+     （`ShieldComponentData` row 10 + 本 build 新增的 `0x65AC9C45`），少的 0 个；
+     两者 Health 行前 24 B 逐字节相同（HP 都 125）；旧 build 无此实体。
+     原分类是"按组件签名"得到的，按签名分不出玩家角色与玩家角色的带盾变体。
   zone0 85（affects_main **1.5**）· zone1 60@1.0 · zone2~5 35/45@0.85
   ⚠ 旧文档把 affects_main 描述为 0–1 的分摊比例；这里实测有 1.5，形态是倍率（爆头区）
 
