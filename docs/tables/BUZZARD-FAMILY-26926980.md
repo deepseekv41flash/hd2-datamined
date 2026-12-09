@@ -1932,3 +1932,52 @@ carrier 就会**像 BUZZARD 那样投送**。这不需要碰注册表、不碰�
 （它们是 donor 的 `EagleComponentData`，属共享定义）。且 `impact_explosion` 只支持
 impact-only 的 donor（Rocket Pods / Airstrike / Gas / Smoke / Napalm），**不含 Cluster 与 500kg**。
 ⇒ 用现成 API 只能「重组已有零件」，做不到「搬 BUZZARD 那一行」。
+
+---
+
+### 13.23 载荷驻留这一环已有成熟方案（不是未知）
+
+carrier 载荷替换路线唯一的悬而未决项是「BUZZARD 的载荷资产会不会驻留」。
+这一环在 dlbin 时期已经解决，方案在 [`docs/engine/RESOURCE-RESIDENCY-26088801`](../engine/RESOURCE-RESIDENCY-26088801.md)。
+
+#### A. 核心口径
+
+> **声明口管「包在不在」，补丁管「资源在不在」。**
+
+| | 声明路线 | **补丁路线（本文要用）** |
+|---|---|---|
+| 改什么 | 战备行 `+0xA8` / `+0xF8` / `+0xC8` | `data/<宿主包>.patch_N` 里的资源条目 |
+| 解决什么 | **包**会不会被加载 | **资源**在不在（能否被解析） |
+| 上限 | 155 个空口，且行必须真的会被读 | 条目数 51 / toc 3.5 MB 已通，**上限未撞到** |
+
+#### B. 机制要点（`✓✓` 全部实机）
+
+```
+文件名 data/<宿主包>.patch_N，启动时按连续序号合并进那一个包（缺号则后面的整体不生效）
+条目按 file_id 进**全局**资源索引 ⇒ 任一已加载包里有的 id 都能解析
+类型不挑：lua / texture / bones / physics / particles / material / state_machine / unit …
+带 GPU / stream 的负载类型必须配套同名 .gpu_resources / .stream（缺了就是白模/紫问号）
+同 id 冲突：高号胜（可用于"只覆盖一个资源"）
+宿主不限于 boot 包 9ba626afa44a3aa3；任意 data/<包>.patch_N 都会被读
+```
+
+#### C. 对本线的意义
+
+| 关键实测 | 对我们的含义 |
+|---|---|
+| **P1**：把 SOS 59 的 `+0xA8` 清零后，79 KB 资源顶掉 68 MB 包，拖尾/命中爆炸/枪口全在 | 载荷只要**资源**到齐，不需要整包 |
+| **P5**：换雷种后毒气雷外形正确、且**毒气云粒子正常** | `particles` / `material` / `texture` 都能这样顶上 |
+| 整包驻留（P2/P3/P4）：50/51 条资源进共享基础包 `f6fb08cc02d24255` | 一个宿主包可挂多条补丁，各自序号连续 |
+
+⇒ **「载荷资产不驻留」不是死路，而是一个已知可解的资源工程问题**：
+把 BUZZARD 载荷实体用到的 `unit` / `material` / `texture` / `particles` / `state_machine` 资源，
+从它们原本的包里抽出来，做成一条挂到常驻包上的 `.patch_N`。
+
+#### D. 因此「BUZZARD 可用」这件事的完整交付由两部分组成
+
+| 部分 | 手段 | 状态 |
+|---|---|---|
+| **让 carrier 投送出 BUZZARD 的载荷** | Lua 插件在任务内把 carrier 行的载荷字段替换成 BUZZARD 行的值 | 设计中（已派工） |
+| **让载荷资源可解析** | `data/<常驻包>.patch_N` 注入 BUZZARD 载荷所需的资源 | **方案已成熟**（本文） |
+
+两条都是既有技术，**不再有原理性未知**。
