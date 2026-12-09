@@ -2784,6 +2784,24 @@ ITEM TRAITS EXPLOSIVE / BUZZARD / ANTI-TANK
 2. `ITEM TRAITS` 里的 `BUZZARD` 从哪来（克隆的 tags 是 EAGLE AIRSTRIKE 的 4 个）待查。
 3. 其余 8 条（含 REARM）的批量注入与卡片数（22→23 已证，后续应 23→30 / 30→31）。
 
+#### G. ★★★ 三条观察的答案（MITM 2026-12-09，一手证据）
+
+| 观察 | 结论 | 证据 |
+|---|---|---|
+| **卡片上的 `USES` / `COOLDOWN` / `CALL-IN` 数字从哪来** | **客户端 `StratagemInfo` 行，不是目录行** | cat10 目录行的字段全集只有 `itemId / mixId / parentId / progressionCategory / requiredLevel / isConsumable / tags / requiredItems / buyPrice / sellPrice` —— **没有任何 uses/cooldown/call-in 字段**；而注入行这些全是空/零，UI 却显示出数值 |
+| **`ITEM TRAITS`（含 `BUZZARD`）从哪来** | **客户端（locid / trait 表），不是 tags** | 注入行 tags 原样继承 EAGLE AIRSTRIKE 的 4 个 `[1342306118,1206320569,787347809,4053527727]`，EAGLE 的 tags 不可能产生 `BUZZARD` |
+| 库存注入是否生效 | **是** | 引擎日志 `17:33:56 INV REWRITE +1 -0 行 [from gzip]` |
+
+#### H. ★★ 由此得出的一条分工结论（重要，写清楚免得以后搞反）
+
+> **服务端目录行决定「这张卡存不存在」；客户端 `StratagemInfo` 行决定「卡上的数值、trait、名字」。**
+>
+> ⇒ **要改 `USES` / `COOLDOWN` / `CALL-IN` / trait / 名字 → 必须改客户端侧（内存或表）。
+> 要改「有没有这张卡」→ 只能改服务端响应。** 两件事在不同层，不要混。
+
+⚠ 附带一个仍未解的小偏移：`CALL-IN TIME 11.00 SEC` 在客户端行里**不在 `+0x54`**（那里是 0）。
+该值的真实偏移待定位 —— 若以后要改呼叫时间，得先找到它。
+
 ---
 
 ### 13.33 ★★★ 方案 C（用户提出，优于 A/B）：**改写"免费供体"，不走链 ⇒ 只有一个 REARM**
