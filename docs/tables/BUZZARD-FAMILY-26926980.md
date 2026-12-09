@@ -2721,6 +2721,71 @@ rec.update(overrides)   # 支持整行覆盖 itemId/mixId/parentId/progressionCa
 
 ---
 
+### 13.37 ★★★★ **BUZZARD 正式上线方案确认（2026-12-09 17:4x）：服务端两发注入，军械库出卡、局内可用**
+
+#### A. 实测结果（用户实机截图）
+
+**军械库**：
+
+```
+OFFENSIVE STRATAGEM PERMIT
+BUZZARD 200KG BOMBING RUN
+The Buzzard will drop multiple 200kg bombs, creating a wide carpet of explosions.
+STATS       CALL-IN TIME 11.00 SEC   USES 2   COOLDOWN TIME 45 SEC
+ITEM TRAITS EXPLOSIVE / BUZZARD / ANTI-TANK
+```
+**局内战备条**：`BUZZARD REARM`（带 4-4-4-4 呼叫码）+ `BUZZARD 200KG BOMBING RUN`（徽章 1、`Cooldown T-00:35`）。
+用户原话：**「出现了，局内也正常，rearm 也出现了。」**
+
+⇒ **卡片可出、可装备、局内投送正常、补弹正常。整条线贯通。**
+
+#### B. 做法：**两发响应注入**（只有两发，不碰客户端内存）
+
+| # | 端点 | 内容 |
+|---|---|---|
+| 1 | `GET /api/Progression/items`（**目录追加**） | 克隆一条 **cat10 战备条目**（模板 = `EAGLE AIRSTRIKE`，itemId `1238358532`），把 `itemId` 与 `mixId` **都改成** BUZZARD 的 itemId，追加进目录 |
+| 2 | `GET /api/Progression/inventory`（**库存行**） | `items[]` 加 `{"mixId": <同一 id>, "amount": 1, "isDiscovered": false}` |
+
+引擎侧工具：`hd2proxy` 的 `hooks/items.py`（`profile["items"] = {"template": …, "add": [{"id": …, "template": …}]}`）
+与 `hooks/inventory.py`（`profile["inventory"]["stratagems"]`）。
+**必须重启游戏**——客户端只在登录/重连时用目录响应重建装备注册表。
+
+#### C. 三条被实测否掉的顾虑（都是我先前提过、MITM 线也列过的）
+
+| 顾虑 | 实测结论 |
+|---|---|
+| 克隆后 `key`(mixId) 与模板重复会撞 | **不成立** —— `hooks/items.py` 把 `itemId` 与 `mixId` **都**改成新值，且已存在就跳过 |
+| `parentId` 指向**未持有**的 EAGLE 许可（cat11）会成门槛 | **不成立** —— 只做 cat10 单层克隆就出卡，**不需要** cat11 许可 |
+| 自造 `mixId` 当库存键会撞 key→itemId 映射 | **不成立** —— 装得上、进任务正常 |
+
+#### D. ★ 对 §13.22 结论的精确修正
+
+§13.22 写的是「**客户端**自注册 / 改造记录让未上架战备可选」在显示层封死 —— **那半仍然成立**。
+但它推不出"整条路封死"：军械库条目 = **服务端拥有清单 ∩ 客户端注册表可解析**，
+**服务端那一半可以由代理注入**，而客户端那一半是**现成的**（注册表本来就从目录响应重建）。
+
+⇒ 正确表述：
+> **客户端自注册做不到；服务端两发注入做得到。** 之前的"封死"只是"只做了半边"。
+
+#### E. 两条路线的最终定位
+
+| | 服务端注入（本文） | 内存侧方案 F（§13.36） |
+|---|---|---|
+| 效果 | **军械库出卡、可正常配装** | 任务内多出 N 条 BUZZARD |
+| 覆盖 | 理论上 9 条全上 | 3 条保底 + N |
+| 依赖 | 需要代理常驻 | 需要每次开机跑一次脚本 |
+| 状态 | **✓✓ 实机贯通（1 条）** | **✓✓ 全链路实测** |
+| 定位 | **正式方案** | 免代理的替代 / 补充 |
+
+#### F. 待补的观察（不影响上线结论）
+
+1. `USES 2` / `COOLDOWN 45 SEC` 与客户端行的 `+0x50`=2 / `+0x68`=45.0 **对得上**；
+   但 `CALL-IN TIME 11.00 SEC` 与行的 `+0x54`=0 **对不上** —— 该值来源待定位（目录行？trait 数据？）。
+2. `ITEM TRAITS` 里的 `BUZZARD` 从哪来（克隆的 tags 是 EAGLE AIRSTRIKE 的 4 个）待查。
+3. 其余 8 条（含 REARM）的批量注入与卡片数（22→23 已证，后续应 23→30 / 30→31）。
+
+---
+
 ### 13.33 ★★★ 方案 C（用户提出，优于 A/B）：**改写"免费供体"，不走链 ⇒ 只有一个 REARM**
 
 用户提议：
