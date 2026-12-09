@@ -10,7 +10,12 @@
 用法：
     python tools/payload_package_audit.py            # 审查 8 行 +0xA8/+0xB0
     python tools/payload_package_audit.py 0x853468ecb8b2b3bd
-⚠ --package 类接口收路径时**必须带 0x 前缀**，否则会走 murmur64(路径) 得到假 id。
+⚠ 三个工具坑（都踩过）：
+  1. `boot_manifest.py --package` 收**路径**，必须带 `0x` 前缀，否则 murmur64(路径) 出假 id。
+  2. `srkit extract --package` 收**包名**，必须**不带** `0x`，否则报 not listed in bundles.nxa。
+  3. `boot_manifest.py --verbose` **只打前 40 条**（`recs[:40]`）—— 拿它 grep 4,419 条的包会漏。
+     本工具用 `parse_manifest()` 读全量，不做截断；要手工查大包请直接解析
+     `D:/mod/out/boot-manifest/<id>/*.toc.bin`（u32 ver | u32 unk | u64 count | count×(u64 type, u64 file_id)）。
 """
 from __future__ import annotations
 
