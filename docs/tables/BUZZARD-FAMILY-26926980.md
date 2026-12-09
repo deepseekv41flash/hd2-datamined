@@ -1,69 +1,169 @@
 # BUZZARD 空中支援家族（build 26926980 · 客户端已预埋，服务端未上架）
 
-> 一句话：客户端里存在一整套新的空中支援（**BUZZARD**，与 EAGLE 同类：带飞行员代号与大量 VO），
-> **6 个战备行齐全、文案大体齐全**，但**名字占位缺失 + 服务端零下发** ⇒ 属于"预埋未上架"。
+> 一句话：客户端里存在一整套新的空中支援（**BUZZARD** = 内部名 `BOMBER.*`，与 EAGLE 同类），
+> **9 个战备行**（比上一版本页记的 6 个多 3 个），结构与数值齐全，但**服务端零下发** ⇒ "预埋未上架"。
+>
+> **2026-12-09 二次解析（本版）修掉了上一版两处硬错误**：①行宽不是 196 而是 **392**（上一版把 196 的
+> 半格当成了行宽，行号因此全部翻倍）；②名字 locid 在本 build 位于 **`+0x28`**，不是 400 B 时代的 `+0x2C`。
+> 详见 §2 与 [STRATAGEM-FIELDS §1](../tables/STRATAGEM-FIELDS-26088801.md) 的 build 复核块。
 
-## 1. 家族成员（战备表里是真实行，不只是字符串）
+## 1. 家族成员（9 行，全部真实存在于战备表）
 
-`generated_stratagem_settings.dl_bin` 里按名字 locid 反查，共 **6 个战备**：
+`generated_stratagem_settings.dl_bin` **组 1（g1）整组就是 BUZZARD**：
 
-| 名称 | 名字 locid | 短名/标题体 locid | 描述 locid | 行号 | 文件偏移 |
-|---|---:|---:|---:|---:|---:|
-| **BUZZARD NAPALM BARRAGE** | 2828579894 | — | — | 31 | 0x1830 |
-| **BUZZARD 200KG BOMBING RUN** | 1746523391 | 3252041496 | 1766893879 | 33 | 0x19B8 |
-| **（迷你核打击，名字无文本）** | **3526455643** | — | 2723841048 | 35 | 0x1B40 |
-| **BUZZARD HEAVY STRAFING RUN** | 3310795957 | 3480287648 | — | 37 | 0x1CC8 |
-| **BUZZARD PURSUIT MISSILE STRIKE** | 1753118391 | — | 1753524252 | 43 | 0x2160 |
-| **BUZZARD REARM** | 40532418 | — | — | 47 | 0x2470 |
+| # | 内部名 | 显示名（locid → 文本） | 行 id | 使用次数 | 冷却 |
+|--:|---|---|---:|---:|---:|
+| 1 | `BOMBER. CARPET (NAPALM)` | 2828579894 → **BUZZARD NAPALM BARRAGE** | 46 | 2 | 45 s |
+| 2 | `BOMBER. CARPET (BOMB)` | 1746523391 → **BUZZARD 200KG BOMBING RUN** | 79 | 2 | 45 s |
+| 3 | `BOMBER. NUKE` | 3526455643 → **（无文本）** | 156 | 1 | 45 s |
+| 4 | `BOMBER. GUNPODS` | 3310795957 → **BUZZARD HEAVY STRAFING RUN** | 109 | 3 | 45 s |
+| 5 | `BOMBER. CARPET (SMOKE)` | 939527895 → **（无文本）** | 140 | 3 | 45 s |
+| 6 | `BOMBER. CARPET (GAS)` | 1571695738 → **（无文本）** | 20 | 2 | 45 s |
+| 7 | `BOMBER. CARPET (WASP)` | 1753118391 → **BUZZARD PURSUIT MISSILE STRIKE** | 125 | 2 | 45 s |
+| 8 | `BOMBER. CARPET (500)` | 5598237 → **（无文本）** | 115 | 1 | 45 s |
+| 9 | `BOMBER. REARM` | 40532418 → **BUZZARD REARM** | 155 | ∞ | 300 s（回收时间） |
 
-另有 **8 处** `BUZZARD`（locid 1809332783）出现在另一组 stride 0x40 的记录里（同组内还有 `EXPLOSIVE` 等标签），
-形态像"按战备展开的子条目"，不是 8 个独立战备。
+要点：
 
-描述文案原文（节选）：
+* **`WASP` 才是"追踪导弹打击"**（显示名 PURSUIT MISSILE STRIKE）。上一版本页把它记成独立的一行，
+  现在看它就是 `CARPET (WASP)` —— 弹种代号 WASP，投的是会散开并各自锁敌的追击弹。
+* **`GUNPODS` 才是"重火力扫射"**（HEAVY STRAFING RUN）。
+* **`NUKE` 是独立行**，不在 CARPET 系列里（单发、1 次、`+0x60`=1）。
+* 上一版只记了 6 行 ⇒ **漏了 `CARPET (SMOKE)` / `CARPET (GAS)` / `CARPET (500)`**。
+
+描述文案（有文本的那几条）：
 
 ```
-200KG BOMBING RUN     The Buzzard will drop multiple 200kg bombs, creating a wide carpet of explosions.
-PURSUIT MISSILE STRIKE The Buzzard will drop a barrage of pursuit missiles that automatically disperse
-                       and home in on individual targets near t…
-迷你核打击             The Buzzard will drop a single mini-nuke, obliterating almost any target close to impact.
+CARPET (BOMB)   The Buzzard will drop multiple 200kg bombs, creating a wide carpet of explosions.
+CARPET (WASP)   The Buzzard will drop a barrage of pursuit missiles that automatically disperse
+                and home in on individual targets near the beacon.
+NUKE            The Buzzard will drop a single mini-nuke, obliterating almost any target close to
+                impact. Extremely effective.
+REARM           Order the Buzzard Bomber to return to the ship, where it can restock its armaments.
 ```
 
-还有整套**飞行员 VO**（70 条含 `Buzzard` 的字符串，例如
-`This is Buzzard 1, standing by.` / `Buzzard 1, heading back to the nest.`），
-以及 `Buzzard Pilot` 这个角色名 —— 与 EAGLE 的"飞行员代号 + 语音"结构相同。
-
-## 2. ★ 表几何（本轮解出）
+## 2. ★ 表几何（本版实测，取代上一版的 196 B 说法）
 
 ```
-行宽 196 B，行内 +116 = 名字 locid，+120 = 短名/标题体 locid，+124 = 描述 locid
-file_off = 116 + row*196
+generated_stratagem_settings.dl_bin  78,312 B
+  = u32 组数(=14) + 14 × [24 B 组头 + payload]
+  行宽 = 392 B（不是 196，也不是 400）
+  行定位指纹：+0x20 = 组内相对偏移 → 该行的内部名字符串（如 "BOMBER. CARPET (NAPALM)"）
+  g1 payload 4,088 B = 9 行 × 392 + 560 B（内部名/描述串池）
 ```
 
-判据：6 个独立已知 locid **全部**落在同一条 196 字节网格上（6/6 整数解，非巧合），
-且"名字 @+116 / 描述 @+124 恒相隔 8 字节"与 §其他章节独立观察到的规律一致。
+**行数自检**：14 组共解出 **167 行**，且 `+0x10` 恰是 **1..167 的精确排列**（167 个值全不同、min 1、max 167）
+⇒ 行定位无漏无误。ID 在本 build 从 `+0x00` 搬到了 **`+0x10`**（400 B 时代在 `+0x00`）。
 
-## 3. 为什么判定"未上架"
+**BUZZARD 行的公共特征**（8 条打击行 + 1 条 REARM）：
+
+```
++0x3C category = 0            CloseAirSupport（与 EAGLE 同）
++0x48          = 6            本组恒 6（语义未解，与 EAGLE=4/5、ORBITAL=3 一样按族分）
++0xC8          = 155          = BUZZARD REARM 的行 id ⇒ 8 条打击行都"附赠"REARM
+                              （与 EAGLE 家族 8 条全指 54 = EAGLE. REARM 完全同构，已双端验证）
++0xBC cost     = 1            打击行 1、REARM 0
++0xD4 beacon   = 1            Red
++0xE8          = 0xA4C6ED3D   8 条打击行共用；表内仅这 8 处出现 ⇒ BUZZARD 专属"弹药/机体包"
++0xA8 / +0xB0  = 每条打击行 2 个 8 字节 loadout 包 id（见 §4）
++0xC0 enabled  = 1
+```
+
+`+0x60`（400 B 时代记作"未知，Eagle 空袭 = 0，EAGLE REARM = 15"）实测是 **f32 小整数**：
+`NUKE`=1、`GUNPODS/SMOKE/GAS`=2、`NAPALM/BOMB/WASP/500`=3、两个 REARM 都=15。
+**候选语义：投弹波次/通场次数**（1 通场 vs 3 通场），⚠ 未证。
+
+## 3. 与"地毯式轰炸"的关系：**同一个玩法概念，两套互不相干的行**
+
+旧 dlbin 文档里那条"地毯式轰炸"是 **`MISSIONS CLAN STATION. Carpet Bombing Run`**，
+它在当前 build 里**仍然存在**（组 7），并且和 BUZZARD 的 CARPET 系列**没有共用任何载荷/包**：
+
+| | 旧文档的"地毯式轰炸" | BUZZARD 的 CARPET 系列 |
+|---|---|---|
+| 内部名 | `MISSIONS CLAN STATION. Carpet Bombing Run` | `BOMBER. CARPET (BOMB / NAPALM / SMOKE / GAS / WASP / 500)` |
+| 显示名 | **CARPET BOMB**（有文本） | BUZZARD 200KG BOMBING RUN 等 |
+| 当前 build 存在 | ✓ 组 g7，**行 id 113**（旧 build 记的是 id 106，行已整体重编号） | ✓ 组 g1，行 id 见 §1 |
+| 家族 | CLAN STATION 任务行 | 空袭家族 |
+| `+0x3C` 分类 | 0（CloseAirSupport） | 0（CloseAirSupport） |
+| 冷却 | **900 s** | **45 s** |
+| 使用次数 | 1 | 1 / 2 / 3 |
+| cost | **5** | 1 |
+| 载荷（`+0xA8/+0xB0`） | **全 0（无声明）** | 每行 2 个 loadout 包 id |
+| `+0xE8` 包 | `0x25C728B8` | **`0xA4C6ED3D`（8 行共用）** |
+| REARM 链 | 无（`+0xC8`=0） | `+0xC8`=155 → BUZZARD REARM |
+
+⇒ **"有关"只在概念层**：两者都是"叫一架轰炸机来铺一片"。
+**数据层完全分开**：不同的行、不同的包、不同的载荷、不同的冷却与花费。
+`MISSIONS CLAN STATION.` 前缀意味着它走**战队空间站那套任务脚本**，载荷不在战备行里声明（靠任务状态）；
+BUZZARD 的是**正规空投战备**，载荷用 loadout 包 id 明写。
+
+## 4. 载荷：每条打击行带 2 个 loadout 包 id
+
+`generated_entities` 里 `LoadoutPackageComponentData`（容器 `0x7A858691`）能查到这些 id 的消费方
+（例：`0x07845048E3F5B64C` 命中该块）⇒ 它们是**配装包 id**，不是实体键（在 `generated_entities`
+里按实体键查全为 0）。
+
+| 行 | `+0xA8` | `+0xB0` |
+|---|---|---|
+| NAPALM | `07845048E3F5B64C` | `9F066B7B5617D0C3` |
+| BOMB | `853468ECB8B2B3BD` | `36EDA77175D3B678` |
+| NUKE | `A32D541A12C6AF80` | `A1434C9EF57B6055` |
+| GUNPODS | `CA0F147128F5889B` | `BD3BF0AD3AF25798` |
+| SMOKE | `7765BD5FA929AC5D` | `BD3BF0AD3AF25798` ← 与 GUNPODS 同 |
+| GAS | `D9E955849D8C500E` | `BD3BF0AD3AF25798` ← 同上 |
+| WASP | `20603956C12A6B3F` | `DFC97B3A114D552A` |
+| 500 | `106265968562BFAB` | `DFC97B3A114D552A` ← 与 WASP 同 |
+| REARM | 0 | `A585D499B10F1C53` |
+
+⇒ 三组"第二个包相同"的配对：`GUNPODS/SMOKE/GAS` 共用一个，`WASP/500` 共用一个。
+第一槽逐行不同 ⇒ 第一个包 = 该弹种专属，第二个包 = 共用的投送/机体侧载荷。
+
+## 5. 完成度判定
 
 | 判据 | 结果 |
 |---|---|
-| 迷你核打击的名字 locid `3526455643` | **在 `.strings` 里没有任何文本**（有结构、无文案 ⇒ 典型占位） |
-| 战备行里是否有后端 catalogue id / mixId | **没有** —— 整行 196 B 全是 locid、枚举、f32 |
-| 服务端 489 个抓包文件按这 6 个 locid 搜 | **0 命中**（MITM 线独立验证） |
+| 9 行结构齐全（分类/冷却/次数/cost/beacon/enabled 全部有值） | **✓ 完整** |
+| 每行都有内部名与载荷包 | **✓ 完整** |
+| REARM 闭合（8 条打击行都 `+0xC8`→155） | **✓ 完整**，与 EAGLE 家族同构 |
+| 显示名文本 | **5/9 有**（NAPALM / 200KG / STRAFING / PURSUIT / REARM）；NUKE 只有描述无名字；SMOKE / GAS / 500 三行名字、短名、描述三条 locid 全部取不到文本 |
+| `+0xE8` 专属包 | 8 条打击行共用 `0xA4C6ED3D`，REARM 另用 `0x9C0A1D89` |
+| 服务端下发 | **0**（MITM 线 489 个抓包文件按 locid 搜 0 命中） |
+| 客户端 57 表的战团/货币 id | **0 命中**（战团完全服务端驱动） |
+
+⚠ **本版修正上一版的判据**：上一版把"名字 locid 在字符串里查不到文本"当成"占位/未写完"的证据。
+这条**不成立** —— 本 build 的导出串表 `exports/locid-strings-us-full.json` 只覆盖 167 行里的 148 个名字，
+连**已上架的 `EAGLE. AIRSTRIKE`（locid 1481032983）**都取不到文本（它在 `refs/strings-en-26088801.json` 里有）。
+⇒ **"取不到文本"是导出不全，不是游戏里没有**。要判文案完成度，必须先用 srkit 把**当前 build** 的
+字符串包重新抽一遍（现存 `refs/strings-26088801/` 是旧 build 的）。在补齐之前，文案完成度只能记为
+**"5/9 确认有文本、其余未知"**，不能记"缺失"。
+
+## 6. 为什么仍判定"未上架"
+
+| 判据 | 结果 |
+|---|---|
+| 服务端 489 个抓包文件按这 9 个名字 locid 搜 | **0 命中**（MITM 线独立验证） |
 | 客户端 57 张 `generated_*.dl_bin` 搜第 27 战团 id 与 4 个货币 mixId | **0 命中** |
 | 客户端是否有"按 1..1023 小序号索引物品"的表 | **没有**（战团 `itemIds` 是不透明序号，纯服务端） |
+| 战备行里是否有后端 catalogue id / mixId | **没有** —— 整行 392 B 全是 locid、枚举、f32、包 id |
 
-⇒ **BUZZARD 家族当前是纯客户端预埋**：结构在客户端、内容不在服务端。
-将来上架的判据很简单：**新战团 16 个位置里出现上表任一 locid**，或 **cat11 新增行的名字 locid 落在上表内**。
+⇒ **BUZZARD 是纯客户端预埋**：结构、数值、载荷包都在客户端；"能不能买/能不能带"由服务端决定。
+上线判据：**新战团 16 个位置里出现上表任一名字 locid**，或 **cat 0 新增行的名字 locid 落在上表内**。
 
-## 4. 与"秃鹳"的对应
+## 7. 与社区名单的对应
 
-社区/泄露图里列的四条与上表一一对应：
+社区/泄露图里的四条与内部名的真实对应：
 
 ```
-迷你核打击      → row 35（名字 locid 3526455643，无文本）
-追踪导弹打击    → row 43  BUZZARD PURSUIT MISSILE STRIKE
-重火力扫射      → row 37  BUZZARD HEAVY STRAFING RUN
-200KG 轰炸      → row 33  BUZZARD 200KG BOMBING RUN
+迷你核打击      → BOMBER. NUKE
+追踪导弹打击    → BOMBER. CARPET (WASP)   （"追击弹"= WASP 弹种）
+重火力扫射      → BOMBER. GUNPODS
+200KG 轰炸      → BOMBER. CARPET (BOMB)
 ```
 
-社区图里没有、但客户端里也存在：**NAPALM BARRAGE**（row 31）与 **REARM**（row 47）。
+社区图里没有、但客户端里也存在：**CARPET (NAPALM)**、**(SMOKE)**、**(GAS)**、**(500)**、**REARM** —— 共 5 条。
+
+## 8. 工具
+
+| 工具 | 用途 |
+|---|---|
+| 私密仓 `tools/stratagem_rows.py` | 本 build 的行定位与全字段解码（`--list` / `--find X` / `--dump N`）。行定位不靠固定 stride，靠 `+0x20`→内部名的自证指纹，stride 是**量出来**的 |
