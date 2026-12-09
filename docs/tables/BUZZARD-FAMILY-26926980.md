@@ -118,6 +118,65 @@ BUZZARD 的是**正规空投战备**，载荷用 loadout 包 id 明写。
 ⇒ 三组"第二个包相同"的配对：`GUNPODS/SMOKE/GAS` 共用一个，`WASP/500` 共用一个。
 第一槽逐行不同 ⇒ 第一个包 = 该弹种专属，第二个包 = 共用的投送/机体侧载荷。
 
+### 4.1 ★ 端到端：8 条打击行各自落什么弹、炸多大
+
+第一个包（`+0xA8`）在 `generated_entities` 的 `LoadoutPackageComponentData` 里**唯一对应一个武器实体**
+（17 个组件：`EagleComponentData` + `ProjectileWeaponComponentData` + `WeaponData` + `WeaponMagazine`
++ `Wieldable` + `Mount` ⇒ 挂在轰炸机挂架上的件）。该实体的 `EagleComponentData` 给出真正投下的弹种：
+
+| 变种 | 弹药武器实体 | Eagle row | `+16` EaglePayload | `+20` 阵型 | **`+24` ProjectileType** |
+|---|---|---:|---:|---:|---:|
+| NAPALM | `0x96E9E6EC17C750D7` | 5 | 6 | 0 | **296** |
+| BOMB | `0x575428472B5E37F4` | 3 | 6 | 0 | **137** |
+| NUKE | `0x58249E9455FD41FC` | 9 | 5 | 6 | **105** |
+| GUNPODS | `0x39974F898014EBC4` | 8 | 1 | 0 | **180** |
+| SMOKE | `0x568631A3DF0CAD8C` | 6 | 6 | 0 | **331** |
+| GAS | `0xC01BC29B92E204F2` | 4 | 6 | 0 | **171** |
+| **WASP** | `0x867E6A333846323C` | 7 | 6 | 0 | **34** |
+| 500 | `0xCF16A8A87B80CEFF` | 20 | 6 | 0 | **335** |
+
+共同参数：`+8` 投放高度 **600**、`+12` **3**、`+40` **180**。
+
+再追到爆炸与伤害（弹丸表 `+0x90` = 命中爆炸、`+0x9C` = 到期爆炸 → `ExplosionInfo` 的 `+0` label →
+`+4` 伤害行 id → `DamageInfo`）：
+
+| 变种 | 弹丸 | 命中爆炸 → 伤害 | 半径(内/外/冲击) | 到期爆炸 → 伤害 | 半径 |
+|---|---|---|---|---|---|
+| NAPALM | 296 | label 78 → id **409** = 150/150 AP3 demo30 stun60 push70 | 1.6 / 8 / 10 | — | — |
+| BOMB | 137 | label 194 → id **473** = 150/150 AP4 demo30 stun15 push20 | 5.3 / 16 / 20 | — | — |
+| NUKE | 105 | label 170 → id **440** = 150/150 AP10 demo20 stun40 push20 | 1 / 3 / 6 | label 310 → **id 501 = 10000/10000 AP10** demo60 stun100 push50 | 17 / 25 / 45 |
+| GUNPODS | 180 | label 395 → id **230** = 350/200 AP 5/5/4/0 demo30 stun35 push3 | 2 / 4 / 5.5 | — | — |
+| SMOKE | 331 | label 205 → id 440（同 NUKE 命中） | 1 / 3 / 6 | label 77 → dmgrow **0** ⇒ **无伤害**（纯烟幕） | — |
+| GAS | 171 | label 205 → id 440 | 1 / 3 / 6 | label 85 → id **467 = 2500/2500 AP 6/6/6/6** demo40 stun100 push40 | 1 / 15 / 20 |
+| **WASP** | **34** | label **334** → id **416 = 600/600 AP 3/0/0/0** demo30 stun25 push50 | **3 / 5 / 7** | label 334（同一行） | 同 |
+| 500 | 335 | label 205 → id 440 | 1 / 3 / 6 | label 291 → id **473**（同 BOMB） | 10 / 25 / 35 |
+
+⚠ `+0x90`/`+0x9C` 的"命中/到期"语义沿用 400 B 时代的弹丸字段图，本 build **未独立复核**；
+其余每一跳（弹丸 id → 爆炸 label → 爆炸行 → 伤害 id）都是按表内容回溯的，可逐步重放。
+
+### 4.2 `CARPET (WASP)` 的弹头 = **就是 W.A.S.P. Launcher 的爆炸那一段**
+
+`W.A.S.P. Launcher` 在本 build 里是完整实体 `0xCC786F6491FE7E65`（26 组件：`ProjectileWeapon` row 269、
+`Equipment` / `LoadoutEntry` / `WeaponCustomization` / `GuidanceTarget` …）：
+
+```
+W.A.S.P. Launcher 0xCC786F6491FE7E65
+   ProjectileWeapon row 269 → ProjectileType **45**
+      弹丸 45：直击伤害 id **258** = 200/200  AP 6/6/6/6  demo30 stun35 push25
+               命中爆炸 label 392 → ExplosionInfo row 238 → 伤害 id **416** = 600/600 AP 3/0/0/0
+                                              （半径 2.5 / 5 / 7）
+BUZZARD CARPET (WASP)  →  弹丸 **34**
+      弹丸 34：**无直击伤害**；命中与到期都是 label 334
+               → ExplosionInfo row 258 → 伤害 id **416** = 600/600 AP 3/0/0/0（半径 3 / 5 / 7）
+```
+
+⇒ **同一个爆炸伤害行（416），同一个弹丸家族，但不是同一颗弹**：
+发射器版是"直击 200 AP6 + 爆开 600 AP3"两段，空袭版只有"爆开 600 AP3"一段、半径略大（3/5/7 vs 2.5/5/7）。
+
+副产物：全表 **只有两行** 携带 `AP(3,0,0,0) / demo30 / stun25 / push50` 这个签名 ——
+**416 = 600/600**（WASP）与 **681 = 400/400**（BE-3「Hive」的微导弹 missileC）。
+⇒ Hive 的微导弹与 WASP 是同一套破片/爆破模板的两个系数档，不是同一个弹头。
+
 ## 5. 完成度判定
 
 | 判据 | 结果 |
