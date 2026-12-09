@@ -1878,3 +1878,57 @@ cat 10 行数 = 109   （A[11]-A[10]=2800-2691）
 但它解析到的元数据/载荷指向 BUZZARD。**不需要碰 A/B**（A/B 存记录索引，索引不变）。
 
 ⇒ 这是当前唯一还能走的客户端路线，且工具（`--repurpose <donor_idx> --to <item_id>`）已就绪、自检 32 项全过。
+
+---
+
+### 13.22 ★★★ 决定性实测：军械库 = 服务端拥有清单 ∩ 注册表可解析；客户端自注册路线封死
+
+#### A. 实测（方案 C：把 donor 记录的 itemId 换成 BUZZARD 的）
+
+```
+改动：records[1274].+0x08  毒气 itemId 0xBE55DB09 → BUZZARD 0x15A65E9D
+      records[1274].+0x04  key 换成唯一值；mapping[1274] 同步（A/B / count 全未动）
+结果：军械库 OFFENSIVE **少了一项，少的正是 Orbital Gas Strike**；BUZZARD 的卡**没有出现**
+```
+
+⇒ **军械库条目 = 服务端「账号拥有哪些 itemId」清单 ∩ 注册表能按 itemId 解析出元数据的条目**
+
+- 把毒气的 itemId 从注册表挪走 ⇒ 不可解析 ⇒ **卡消失**（实测）
+- BUZZARD 的 itemId 不在服务端拥有清单里 ⇒ 无论注册表怎么补，**都补不出卡**（两轮实测：追加行 + 改造 donor）
+
+⇒ **「客户端自注册 / 改造记录让未上架战备可选」这条路在显示层彻底封死。** 已回滚。
+
+#### B. ★ 纠正一条认知：HD2Runtime 从来不「给军械库加卡」
+
+读 `hd2.custom_stratagem` 官方文档 + 我们 2026-10-09 的实机记录（`d1-customstrat/ac8sentry`，§6 通过）：
+
+```
+ship:    在 Runtime 自己的 CUSTOM STRATAGEMS 面板里选（F6/F7），存档里放的是一个**原版 token**
+         → 从账号拥有的战备里分配一个 **carrier**
+mission: carrier **以自定义战备的面貌呈现**（name / name_cased / description / icon / code），冷却上膛
+call:    用 carrier 自己的信标；信标投送被替换 → mod 自己投送，或 donor 的原版投送
+ship:    任务结束后 carrier 的呈现**逐字节还原**
+```
+
+⇒ 它做的是 **carrier 呈现替换**，不是「新增条目」。所以"军械库多一张卡"这个描述需要修正为
+"**配装里多一个可带的战备**，表现为 Runtime 面板 + carrier 变身"。
+
+**实现位置**：`runtime/carrier_presentation.lua`（写 carrier 的 mission presentation 并负责还原）。
+
+#### C. 据此可行的路线：把「呈现替换」扩成「**载荷替换**」
+
+呈现替换只换 name/cased/description/icon/code；**载荷仍来自 carrier 的行**。
+而 BUZZARD 的 `StratagemInfo` 行本身就躺在客户端表里（9 行齐全，含 8 条打击 + REARM，§1/§13.4 已全字段解码）。
+
+⇒ 只要在任务开始时把 carrier 行的**载荷字段**一并换成 BUZZARD 对应行的值、任务结束还原，
+carrier 就会**像 BUZZARD 那样投送**。这不需要碰注册表、不碰军械库、也不影响任何原生战备。
+
+**这条路就是最早记下的「整行移植」退路，现在有了正确的作用层级**：
+- ✗ 整行移植到**注册表记录**（试过，会破坏 itemId 解析 ⇒ 卡消失）
+- ✓ 整行移植到 **carrier 的 StratagemInfo 行**（任务内、可还原、原生战备在任务外不受影响）
+
+`eagle` 家族的现成能力边界（供参照，也说明为什么必须自己扩）：
+`eagle={donor, uses, payload}` 只允许改 `impact_explosion`；**`pattern` 与 `projectile` 不可改**
+（它们是 donor 的 `EagleComponentData`，属共享定义）。且 `impact_explosion` 只支持
+impact-only 的 donor（Rocket Pods / Airstrike / Gas / Smoke / Napalm），**不含 Cluster 与 500kg**。
+⇒ 用现成 API 只能「重组已有零件」，做不到「搬 BUZZARD 那一行」。
