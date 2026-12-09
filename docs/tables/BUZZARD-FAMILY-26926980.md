@@ -193,7 +193,11 @@ BUZZARD 的是**正规空投战备**，载荷用 loadout 包 id 明写。
 
 **★ 2026-12-09 20:2x 全表按 typelib 解码重放（`tools/table_export.py` 导出三张表，353/445/683 行），
 上表已整体替换。上一版有 4 行是错的**（NAPALM / BOMB / NUKE 命中 / GAS 到期），
-错因正是下面这条告警所说：沿用 400 B 时代的 `+0x90`/`+0x9C` 字段图。
+**错因已查明，不是"旧字段图"**：错值来自 wiki 的数据模块 `refs/wiki/modules/Decodedata-Attacks__stratagems_data.json.raw`
+的 `damage` 块 —— 其中 `P5_dm = {dmg 350, dmg2 200, ap 5/5/4/0, demo 30, stun 35, push 3}`
+与本表 GUNPODS 那行的旧值**逐字相同**。⇒ 那几行是**把 wiki 模块里的某条伤害记录错配到了别的变种上**，
+不是从本 build 表里读出来的。这也解释了为什么它们的"AP 5/5/4/0"是 4 个值 —— 那是 wiki 的 `ap1..ap4` 写法，
+而表里的 `+12` 是"AP 类 + 3 个 AP 槽"（本族八条全是 `X/0/0/0`）。
 已正确的三组：GUNPODS、SMOKE、WASP、500。
 
 **列语义（本次已用锚点校准，勿再猜）**
