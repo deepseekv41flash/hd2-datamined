@@ -375,6 +375,21 @@ if name:match('^' .. family .. '%.patch_%d+$') then ...
    **规则**：**每一份驻留补丁都必须自带它覆盖到的所有"改后字节"**。
    实操：`whole_package_patch.py build ... --edit <type>:<id>=<改后文件>`，每次都把改过的资源一起塞进去。
    离线自检：`resource_patch.py list <patch>` 按 id 搜一遍，确认每份补丁里该 id 的字节都是改后版本。
+10. ★ **查"某个包存不存在"不能用条目索引下否证**（2026-12-09 真踩，当时据此误判两个包"不是归档包"）：
+    `D:\mod\index\all_entries.json` 只有 **322,711 条 / 3,425 个包**，而全 build 是
+    **9,725 个包**（30 个 bundle，见 [EXPLOSION-VISUAL §7](../explosions/EXPLOSION-VISUAL-26088801.md)）
+    ⇒ **覆盖率仅约 35%**；而且 `.package` 清单资源**本身**（其 `file_id` 就是包 id）根本不进条目索引。
+    ⇒ 在它里面查不到某个包 id，**只能说明索引没覆盖，不能证明包不存在**。
+    **权威判法（问游戏自己）**：
+    ```bash
+    python tools/boot_manifest.py --package 0x<包id> --verbose   # ⚠ 必须带 0x 前缀
+    ```
+    boot 包里躺着 **3,759 份 `.package` 清单**（`u32 ver|u32 unk|u64 count|count×(u64 type,file_id)`）。
+    ⚠ 用法坑：`int(path,16) if path.startswith("0x") else murmur64(path)` —— 不带 `0x` 会拿到
+    `murmur64(字符串)` 出来的**假 id**，然后报"清单取不到"，极易误判成"包不存在"。
+    ⚠ 反向也不成立：boot 只有 3,759 份（≈39%），**"boot 里没有"同样不等于包不存在**。
+    正例：`0x853468ecb8b2b3bd`（BUZZARD BOMB 的 `+0xA8`）索引里 0 命中，boot 清单里 **38 条、
+    含两个载荷粒子** —— 见 [BUZZARD-FAMILY §13.25](../tables/BUZZARD-FAMILY-26926980.md)。
 
 ---
 
@@ -386,9 +401,12 @@ if name:match('^' .. family .. '%.patch_%d+$') then ...
 4. P4 的实机读数（火箭哨戒在 FRV 炮手位是否出场即展开、材质是否正常、150 s 是否自消失）。
 5. ~~跨宿主同 id 优先级~~ —— **问了也没意义**（2026-10-26 结论）：MG-43 那局证明**原包从来没被加载**，
    所以"原包 vs 补丁"从来不是两个提供者，唯一提供者就是驻留补丁；§4 配方 D 的否证框就是它的答案。
-6. **"声明口"能不能把驻留省掉**（`⚠` 待测，值得一局）：在**载具那条战备行** `+0xA8` 写哨戒包 id，
-   让"调载具"这个动作顺带把哨戒包载入；若成立，每台机器只要 4 KB 改包补丁、不必再复制 9–11 MB。
-   风险：`+0xA8` 可能是单值，写进去会顶掉载具自己声明的包。
+6. ~~**"声明口"能不能把驻留省掉**~~ —— **✓ 已答（2026-10-26，见
+   [LIMITED-CROSS-PACKAGE-LOADING §6.6.7](LIMITED-CROSS-PACKAGE-LOADING-26088801.md)）**：
+   **能**，条件是**该行在这一局的战备栏里**（R3 `Reinforce` 填上就驻留；R4 不在栏的行填了等于没写；
+   R9 单人默认栏的 `SOS Beacon` 白拿 2 口）。且原担心的"顶掉载具自己声明的包"不成立 ——
+   **`+0xA8` 是纯增量声明**（R5-B：`EAGLE. REARM` 的 `+0xA8` 换成 Warp 的包后，4-4-4-4 回收照常）。
+   ⇒ 优先级：**能靠声明口解决就别做整包补丁**（4 KB 改包 vs 复制 9–11 MB）。
 
 ---
 

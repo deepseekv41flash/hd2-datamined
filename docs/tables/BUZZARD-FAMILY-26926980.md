@@ -2039,3 +2039,136 @@ carrier 载荷替换路线唯一的悬而未决项是「BUZZARD 的载荷资产�
 
 一句话：**不改军械库、不改注册表、不写 Lua —— 在船坞里把一条已拥有战备的 `StratagemInfo` 行
 的载荷字段换成 BUZZARD 对应行的值，进任务后这条战备就叫下 BUZZARD 的打击，回船坞还原。**
+
+---
+
+### 13.25 ★★★ 载荷资源加载机制定论 —— 推翻 §13.23 与方案文档里的两处前提
+
+用户质疑「EAGLE 也不是常驻吧」后逐份复核，结论：**质疑成立**，且连带发现 §13.23 的整条推理建立在
+一个混淆上（**「资源在盘上」被当成了「资源已加载」**）。本节取代 §13.23 的 A/C/D 三小节。
+
+#### A. 「常驻」在文档里是**三档**，不是一个布尔值
+
+| 档 | 谁决定 | 内容 | 出处 |
+|---|---|---|---|
+| **① 无条件常驻** | `data/settings.ini` | `pre_boot` `bca0ea9bbcb1a2f0`(2) · **`boot` `9ba626afa44a3aa3`(4,179)** · `fallback_resources` `495cd5b6043a104d`(24) —— **全 build 只有这 3 个** | [RESOURCE-RESIDENCY §7.2](../engine/RESOURCE-RESIDENCY-26088801.md) |
+| **② 条件加载（行在栏即请求）** | 战备行的 `+0xA8` | 关卡加载时，引擎对**这一局出现在战备栏里的每一发**请求它的 `+0xA8` 包 | [LIMITED-CROSS-PACKAGE-LOADING §6.6.7](../engine/LIMITED-CROSS-PACKAGE-LOADING-26088801.md) |
+| **③ 任务期常驻（场景自带）** | 引擎场景加载 | `f6fb08cc02d24255`（共享基础包）· `7ED1F941859987B4`（特效材质库） | [FACTION-BEHAVIOR §17.2/§17.3](../tables/FACTION-BEHAVIOR-26088801.md) |
+
+**EAGLE 落在第②档，不是第①档。** 定因实验就是 R5-A / R5-B 这对：
+
+| 轮 | 带装 | 读数 |
+|---|---|---|
+| R5-A | 把 Warp 的包写进 `EAGLE. REARM`(23) 的 `+0xA8`，**不带任何 Eagle** | Warp **紫问号** |
+| R5-B | 同一 build，**带一发 Eagle** | Warp **正常**；且 4-4-4-4 回收照常 |
+
+⇒ **「带一发鹰」才是请求 EAGLE 那批包的条件。** 所以「EAGLE 是原生战备，资源必然已在游戏里」
+（旧 §13.23-D 与方案文档 §3 的选型理由）是**错的**：原生 ≠ 已加载。
+
+#### B. 更要紧的一处混淆：`+0xA8` 不是"本战备载荷的资产包"
+
+两条独立证据：
+
+1. **`+0xA8` 是纯增量声明**（R5-B 附带结论）：`EAGLE. REARM` 的 `+0xA8` 被换成 Warp 的包之后，
+   4-4-4-4 回收**照常工作** ⇒ 换掉它不会破坏战备本身。
+2. **战备自己的资产不走 `+0xA8`**：[EXPLOSION-VISUAL §5](../explosions/EXPLOSION-VISUAL-26088801.md)
+   把精准攻击的 `+0xA8` 改指到火粒子所在包后，"信号弹、下落轨迹、命中标记**全部正常**"。
+
+⇒ 正确读法：**`+0xA8` = 「这一发在栏时，请把这个包加载进来」的通用声明口**。
+对原版战备，它恰好指向该战备载荷所在的包（所以看起来像"载荷包"）；
+**它加载的永远是"那个包"，不是"那个资源"** —— 资源若在别的包，一样不会来。
+
+#### C. 实测：BUZZARD 的 `+0xA8` 是**真实归档包**，且含两个载荷粒子（本 build 26926980）
+
+方法：问游戏自己 —— boot 包里躺着 **3,759 份 `.package` 清单**（`u32 ver|u32 unk|u64 count| count×(u64 type,u64 file_id)`）。
+
+```bash
+python tools/boot_manifest.py --package 0x853468ecb8b2b3bd --verbose
+```
+
+```
+0x853468ecb8b2b3bd  清单 38 条
+  material×13  particles×8  texture×7  animation×3  unit×2  bones×1  wwise_bank×1  physics×1
+  particles  55D2FD8EA3D8D263   ← 载荷粒子①
+  particles  F3839A7B1AB60BB8   ← 载荷粒子②
+  wwise_bank / wwise_dep  F43C1D6671314C41     ← 音效 bank 随资产包自带
+  unit 5A1AF10627DAB49C / A441CA86AC27360B / 71E52F800636B336 / 893631BC77422A7C
+  animation 96DE688729549186 / C812E821992F9E7E / EE8A0B311A3391A7
+```
+
+⇒ **`BOMBER. CARPET (BOMB)` 的 `+0xA8 = 0x853468ECB8B2B3BD` 是一个真实存在的包，
+两个载荷粒子就在它里面。** 8 条打击行同理各有一个包（逐行查见工具）。
+
+**这条同时纠正一个曾经的误判**：`+0xA8/+0xB0` 被读成"`LoadoutPackageComponentData` 的实体 id、
+不是归档包"，那是在**只有 3,425 个包的残缺索引**里查不到就下的结论 —— 见 §D。
+
+#### D. ★ 判据坑：`index/all_entries.json` 只覆盖约 35% 的包
+
+| 量 | 值 |
+|---|---|
+| 该索引 | 322,711 条目 / **3,425 个包** |
+| 全 build 实际包数 | **9,725**（30 个 bundle，[EXPLOSION-VISUAL §7](../explosions/EXPLOSION-VISUAL-26088801.md)） |
+| 覆盖率 | **≈ 35%** |
+
+且 `.package` 清单资源**本身**（其 `file_id` 就是包 id）根本不进条目索引。
+⇒ **在这份索引里查不到包 id，只能说明索引没覆盖，不能证明包不存在。**
+权威判法是 `tools/boot_manifest.py --package 0x<id>`（带 `0x` 前缀；不带你拿到的是 `murmur64(字符串)` 出来的假 id）。
+
+#### E. `+0xB0` 语义仍未定（不要当已知）
+
+`36EDA77175D3B678`：boot 的 3,759 份清单里**没有**它，条目索引里也没有（作 file_id 0 命中）。
+两种可能都未被排除：① 它是一个其清单不在 boot 里的包；② 它是 wwise bank id。
+⚠ 不能因为「实体侧 `LoadoutPackageComponentData +0x10` = wwise bank」（[ORBITAL-SHELLS §8.8](../explosions/ORBITAL-SHELLS-26088801.md)）
+就推「`+0xB0` 一定是 bank」—— `+0xA8` 那个包的清单里**已经自带** `wwise_bank`+`wwise_dep`。
+⇒ 现状：**抄它无害（纯增量、原值本来也指向 BUZZARD 那边），但别声称理解它。**
+
+#### F. 唯一真风险：3 个材质的闭包
+
+5 个资源叶子（8 行去重）里，**2 个粒子在 `+0xA8` 包内 ✓**；**3 个材质不在**：
+
+| 材质 | 索引里的包分布 | 判断 |
+|---|---|---|
+| `0x2d4ae6fd3e95eb30` | **141 个包** | 通用材质，极可能随任一已加载包可解析 |
+| `0x089a1e29d5c3c7a0` | 2（`007e093ca718ca1a` material / `6a3eecfddce28fe8` texture） | ⚠ 专属库 |
+| `0xb2fbb680f246f355` | 同上 | ⚠ 专属库 |
+
+`007e093ca718ca1a` 是一份 **903 条**的材质库（material×686 / texture×82）——
+它是否在本局被加载**未知**。这正是 [FACTION-BEHAVIOR §17.3](../tables/FACTION-BEHAVIOR-26088801.md)
+「粒子 → 材质闭包」要审的那一层。
+⚠ **副本数不是安全依据**：EXPLOSION-VISUAL §8 已证 28 份副本的资源照样不画，唯一判据是"那个包加载了没有"。
+
+#### G. 现场判读：灰色方块才是「资源缺」
+
+[EXPLOSION-VISUAL §6](../explosions/EXPLOSION-VISUAL-26088801.md) 给了免费探针：
+
+| 看到 | 含义 |
+|---|---|
+| 完全没有 | 代码路径没走到（或字段没被采用） |
+| **灰色半透明正方形** | **走到了，资源缺** |
+| 正常特效 | 资源在 |
+
+白模 / 紫问号是**伴生文件** `.gpu_resources` / `.stream` 缺（补丁打包问题），与加载是两回事。
+
+#### H. 若真缺：修法已有实机先例，且是「整包驻留」而不是「挑资源」
+
+[ORBITAL-SHELLS §8.8](../explosions/ORBITAL-SHELLS-26088801.md) 是同一失败模式的完整案例：
+EMS 打击的爆炸粒子只在 EMS 自己的资产包里，120mm 的呼叫根本不会加载它 ⇒ **有伤害/无视觉**。
+修法（✓✓ 实机）：
+
+```bash
+python tools/whole_package_patch.py build --package 1e6c958b95568dd7 \
+    --host f6fb08cc02d24255 --index 5 --install
+```
+
+⇒ **`data/<宿主包>.patch_N` 整包驻留**（[RESOURCE-RESIDENCY](../engine/RESOURCE-RESIDENCY-26088801.md)）。
+对本线即：`--package 853468ecb8b2b3bd`（若材质仍缺则连带 `007e093ca718ca1a`）。
+
+#### I. 对本线的净结论
+
+| 环节 | 状态 |
+|---|---|
+| carrier 行声明载荷包 | **✓ 已做**（`--apply` 把 79 的 `+0xA8/+0xB0` 抄进 44） |
+| 该包在本 build 存在 | **✓ 已证**（38 条清单，2 粒子在内） |
+| 该包会被请求加载 | **✓ 机制支持**（行 44 在栏 ⇒ 关卡加载读它的 `+0xA8`） |
+| 3 个材质闭包可解析 | **⚠ 未证**（唯一剩余风险） |
+| 投送实体链（弹丸 137 → 爆炸 194 → 伤害 473） | 纯表数据，恒在内存 |
