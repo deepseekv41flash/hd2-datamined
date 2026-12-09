@@ -2610,4 +2610,24 @@ RE 已证 `+0xE4` **零读点**、`+0xFC` 是"拥有判定用哪个 key"（抄�
 | 再打掉 `MINI-NUKE` | **冒出第 2 个** | 来自克隆 **43**（156 指向它） |
 | 再打 `HEAVY STRAFING` | 出现第 3 个 | 真身 **155**（109 指向它） |
 
-⇒ **看到 2 个以上、且各自只服务对应那条 ⇒ 克隆被认成 REARM，方案 B 可扩到 8 条收口。**
+#### ★★★ 实测结果（2026-12-09 16:3x）：**克隆被认成 REARM，成立**
+
+用户截图，战备条实际内容：
+
+```
+BUZZARD 200KG BOMBING RUN   [2]   Cooldown T-03:28
+BUZZARD REARM                     Unavailable          ← 克隆 38（79 指向它）
+BUZZARD MINI-NUKE STRIKE    [1]   Cooldown T-03:28
+BUZZARD REARM                     Cooldown T-03:28     ← 克隆 43（156 指向它）
+BUZZARD HEAVY STRAFING RUN  [3]   Cooldown T-03:28
+```
+
+⇒ **两个 `BUZZARD REARM` 同时出现，各自跟在对应打击之后，位置与链序完全一致。**
+⇒ **把 `BOMBER. REARM` 整行克隆到跳过位、改 `+0xC8`，引擎会把它当 REARM。**
+⇒ **方案 B 的最后一块未知拼上了。**
+
+不同副本的状态显示不同（一个 `Unavailable`、一个 `Cooldown`），说明**每个副本各自维护自己的补弹状态**，
+这正好是"1 对 1 拆开"的预期表现，不是异常。
+
+⇒ **方案 B 可以扩到 8 条打击 + 7 个副本（16 跳）。**
+⚠ 唯一未知：**链长上限与 HUD 条目数**（17 个条目，此前最多验到 8 跳）。
