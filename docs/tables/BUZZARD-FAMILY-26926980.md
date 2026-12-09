@@ -137,17 +137,23 @@ BUZZARD 的是**正规空投战备**，载荷用 loadout 包 id 明写。
 
 共同参数：`+8` 投放高度 **600**、`+12` **3**、`+40` **180**。
 
-#### `+16` 是什么：**资源侧的弹位/编队槽数**，不是 `stratagem_settings` 字段
+#### `+16` 是什么：**`EaglePayload` 枚举**（不是数量）
 
 - 归属：`EagleComponentData`（`generated_entities`，**资源侧**）⇒ 改战备行（`+0x50/+0x68/...`）**改不动它**，
   这条与 `STRATAGEM-SETTINGS-DECODED.md`「炸弹数 / 齐射数 / Capacity 在资源侧」的结论一致。
-- ⚠ **`+16` 不是"实际掉几颗弹"，语义至今未定。** 两个独立反例：
-  1. `EAGLE. 500KG BOMB`（row 12，弹丸 257）`+16 = 5`，但每趟只掉 **1** 颗；
-  2. **`BOMBER. NUKE`（row 9）`+16 = 5`，实机只有发 1 枚**（2026-12-09 实机 + 卡面
-     "The Buzzard will drop a **single** mini-nuke"）。
-- 曾经把 `EAGLE. AIRSTRIKE`（row 2，弹丸 137）`+16 = 6` ↔ wiki 该页 `Capacity = 6` 当成锚点，
-  **该锚点已作废** —— 它只说明这个字段在那一行恰好等于 wiki 的 Capacity 列，不能推广。
-- 结论：**要断言"某变种投几发"，只能实机数，不能读 `+16`。** 下表只记录字段值本身。
+- **`+16` 的声明类型是 `EaglePayload`（类型 id `0x0656AA08`）—— 这是个枚举，不是数量。**
+  同一行的另两个字段也按类型取名即可确认这套口径：
+  `+20` = **`EagleAirstrikePattern`**（`0x50E28C2A`）、`+24` = **`ProjectileType`**（`0xA2B5F333`，已由弹种反查独立证实）。
+  类型名来自 `state/dl_type_hash_map.json`（6,696 条）；本 build 的 typelib **成员名与枚举成员名都被剥掉**
+  （`lib.name()` 对任何类型都返回 `None`），所以**只能到"字段类型"这一层，枚举各值的含义查不到**。
+- ⇒ **"投几发"不在 `EagleComponentData` 里。** 这解释了为什么 NUKE 的 `+16 = 5` 却只投 1 发
+  （实机 + 卡面 "drop a **single** mini-nuke"）、`EAGLE. 500KG BOMB` 的 `+16 = 5` 也只掉 1 颗。
+- 曾经的错误推断（已作废）：把 `+16` 当"每趟投弹数 / Capacity"，并用 `EAGLE. AIRSTRIKE`（row 2）的
+  `+16 = 6` ↔ wiki `Capacity = 6` 当锚点。那是**单点巧合**（`500kg` 的 `+16=5` vs wiki `cap=1`、
+  `Strafing` 的 `+16=4` vs `cap=100`、`Smoke` 的 `+16=5` vs `cap=8` 全部对不上）。
+- **wiki 的 `cap` 才是那个"携带/投弹总量"字段，但它是资源侧的另一个值**，
+  已排查 `EagleComponentData` 全 336 B（没有任何一列出现过 100 或 8）与 `WeaponMagazineComponentData`
+  （八个变种全是 1/17/28/28/28）⇒ **位置未定**。
 
 **BUZZARD 八个变种的 `+16`（全部独立复核过）**
 
@@ -166,7 +172,7 @@ BUZZARD 的是**正规空投战备**，载荷用 loadout 包 id 明写。
 | COOLDOWN TIME | **N/A** | 该行 `+0x68 = 45`，但卡面显示 N/A（与它走补弹而非冷却有关，未定）|
 | ITEM TRAITS | EXPLOSIVE / BUZZARD / ANTI-TANK | 客户端 traits |
 
-**两个"数量"候选别混**：
+**两个"数量"候选别混（注意：`+16` 不是数量，见上）**：
 - `EagleComponentData +16` —— 资源侧弹位/编队槽数（本节，有 1 个外部锚点 + 1 个反例）；
 - **战备行 `+0x60`** —— f32 小整数，候选语义"**投弹波次 / 通场次数**"（NUKE 1、GUNPODS/SMOKE/GAS 2、
   NAPALM/BOMB/WASP/500 3、两个 REARM 都 15），**⚠ 未证**。它才是战备行里唯一还没定性的"数量"字段。
