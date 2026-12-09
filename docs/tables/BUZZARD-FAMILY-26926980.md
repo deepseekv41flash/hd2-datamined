@@ -311,7 +311,7 @@ ObjectiveShellComponent +0    0x3A242F14（未命名）+0
 | NAPALM | 296 | **仅自己** |
 | **BOMB** | **137** | 自己 + **EAGLE 弹实体 `0xCA2C37FE5B5D2ACB`**（`EagleComponent` row 2）|
 | NUKE | 105 | **仅自己** |
-| **GUNPODS** | **180** | 自己 + **3 个非 EAGLE 武器实体**（`ProjectileWeapon` row 51 / 172 / 173）|
+| **GUNPODS** | **180** | 自己 + **3 个武器实体**（`ProjectileWeapon` row 51 / 172 / 173）—— 见 §10.6，其中 row 51 用的就是 **`eagle_gunpod`** 模型 |
 | SMOKE | 331 | **仅自己** |
 | GAS | 171 | **仅自己** |
 | WASP | 34 | 自己 + 容器 `0x3A242F14` row 0 的宿主 `0xFBE953FA904E2385`（= WASP 弹 `EagleComponent+32` 里那个 u64，同一个件）|
@@ -344,10 +344,35 @@ row 2 的包 `0x6C08AB3EF1CE0290` **没有任何战备行引用** ⇒ 是一颗"
 > * **爆炸/伤害层**：另有 `GAS` / `SMOKE` / `500` 三个变种**共用 `EAGLE. 500KG BOMB` 的命中爆炸（label 205 → 伤害 440）**，
 >   `SMOKE` 的到期爆炸还与 `EAGLE. AIRSTRIKE SMOKE` 共用，`500` 的到期爆炸直接是 500KG 的那一条（291 → 473）。
 > * **三层都完全不与别人共用**的只有 **`NAPALM` 与 `NUKE`**；`NUKE` 是唯一有独立大当量到期爆炸（10000）的。
-> * 唯二的外部"跨家族"引用：`WASP` 的 AoE 伤害行 416 = **W.A.S.P. Launcher**（§4.2）；`GUNPODS` 的弹丸 180 = 通用机炮弹。
+> * 唯二的外部"跨家族"引用：`WASP` 的 AoE 伤害行 416 = **W.A.S.P. Launcher**（§4.2）；`GUNPODS` 的弹丸 180 = **`Rocket_15x100mm_std`**（标准 15×100mm 火箭弹，四个引用者全部是本 build 新增，见 §10.6）。
 >
 > 工程含义：BUZZARD 的**投送框架与 EAGLE 共用**，弹头是"多数新建 + 少数直接借用"的混合，
 > 借用的都是**命中型小爆炸**（500kg 的命中段、烟幕弹的到期段），**主爆/大当量全部是自建**。
+
+### 10.6 ★ `GUNPODS` 弹丸 180 的四个引用者全部查实（2026-12-09 20:0x）
+
+弹丸 **180** 的 wiki 枚举名 = **`Rocket_15x100mm_std`**（标准 15×100mm 火箭弹）。
+
+反查「能出现 `ProjectileType` 的 9 个字段」后，`ProjectileWeaponComponent+0 == 180` 的引用点**正好 4 个**，
+且**四个实体全部是本 build 新增**（`entity_index.py --compare plaintext-26568081` 全部标 `NEW`）：
+
+| # | 实体键 | `ProjectileWeapon` row | 定性 |
+|---|---|---|---|
+| 1 | `0x39974F898014EBC4` | 170 | **`BOMBER. GUNPODS` 自己**（带鹰组件 / 弹匣 / 百科 / 装载包全套 17 个组件）|
+| 2 | `0x3E86054A257D2316` | 51 | 单位物理资源 `0xFCE722B5EF57E4B6` = **`content/fac_helldivers/vehicles/eagle/weapons/eagle_gunpod`**（老鹰机炮吊舱模型）|
+| 3 | `0xBC48B948A795E350` | 172 | 匿名武器桩：单位物理资源 `0x0A9DCFE3FBF0E52A`，位于包 **`ca0f147128f5889b`** |
+| 4 | `0x02DBEC8850DC40EA` | 173 | 同上：`0xB35A4EB56E10A870`，**同一个包**；Unit 行 1210 / 1211 相邻 |
+
+**两条关键判据**
+
+1. 包 `ca0f147128f5889b` **正是 `BOMBER. GUNPODS` 自己的 `+0xA8` 载荷包**（`0xCA0F147128F5889B`）
+   ⇒ #3 / #4 是**装在 BUZZARD 吉普载荷包里的机炮武器桩**，不是外部借用。
+2. `eagle_gunpod` 物理 id 在三份 `generated_entities.dl_bin` 里的出现次数：
+   **26926980 = 11**，而 26568081 / 26251122 **各 = 10** ⇒ 本 build **正好多了一个实体**在用它，就是 #2。
+   因此 #2 是"**新建的、用老鹰机炮吊舱模型的实体**"，不是老鹰原本就有的那个。
+
+**⚠ 更正上一版**：§10 原写"3 个**非 EAGLE** 武器实体"，不准确 —— #2 用的就是 `eagle_gunpod` 模型。
+正确的说法是：**4 个引用者全部本 build 新增；其中 1 个用老鹰机炮吊舱模型，2 个在自己载荷包内，1 个是 GUNPODS 本体。**
 
 ### 10.2 ⚠ 重要更正：毒气与烟幕**不是**由"命中爆炸 205"给的
 
