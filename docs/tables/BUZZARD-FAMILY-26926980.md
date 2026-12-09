@@ -226,3 +226,67 @@ BUZZARD CARPET (WASP)  →  弹丸 **34**
 | 工具 | 用途 |
 |---|---|
 | 私密仓 `tools/stratagem_rows.py` | 本 build 的行定位与全字段解码（`--list` / `--find X` / `--dump N`）。行定位不靠固定 stride，靠 `+0x20`→内部名的自证指纹，stride 是**量出来**的 |
+
+## 9. ★ 与 EAGLE 系列的同构性：**字段形式完全一样，没有新增字段**
+
+问题：BUZZARD 是不是只是"EAGLE 换弹头 / 换数据 / 换资源"？**逐层比对结论：是，字段层没有任何结构差异。**
+
+### 9.1 战备行层：同一结构，44 个偏移两边都用
+
+把 `EAGLE. AIRSTRIKE`（组 g4）与 `BOMBER. CARPET (BOMB)`（组 g1）逐偏移比对：
+
+```
+两边都非零的偏移：44 个
+只在一侧非零的偏移：各 1 个 —— EAGLE 的 +0x5C、BUZZARD 的 +0x60
+```
+
+那唯一一处差异**不是结构差异，是数据**：全表 167 行里 `+0x5C` 只被 13 行用（`EAGLE. AIRSTRIKE` = 10.0、
+12 台载具 = 25.0），`+0x60` 被 83 行用（4.0 ×37 / 13.0 ×12 / 3.0 ×10 / 6.0 ×9 / 15.0 ×4 …），
+两个都是普通 f32 字段，与家族无关。
+
+四个"骨架字段"两边取值规则完全一致：
+
+| 字段 | EAGLE | BUZZARD |
+|---|---|---|
+| `+0x3C` category | 0 (CloseAirSupport) | 0 (CloseAirSupport) |
+| `+0xC8` extra stratagem | 8 条全指 **54**（`EAGLE. REARM` 的行 id） | 8 条全指 **155**（`BOMBER. REARM` 的行 id） |
+| `+0xA8` 载荷槽① | 可在 `LoadoutPackageComponentData +8` 找到唯一宿主（AIRSTRIKE → row 393、500KG → row 395） | 同（每条打击行唯一宿主，见 §4.1） |
+| `+0xB0` 载荷槽② | 表内 0 命中（资产/资源 id） | 同（1~3 处命中全是它自己那一行） |
+| `+0x48` | 4 / 5 | 6（同字段不同枚举值） |
+| `+0xBC` cost / `+0xD4` beacon | 1 / 1 (Red) | 1 / 1 (Red) |
+
+### 9.2 实体层：连组件集合都完全相等
+
+BUZZARD 的 8 个弹是 8 个**新实体**，每个 17 个组件；与 EAGLE 的弹逐组件比对：
+
+```
+EAGLE 弹 0xCA2C37FE5B5D2ACB   17 组件
+BUZZARD 弹 0x575428472B5E37F4 17 组件
+组件集合是否相等：True   （只在一侧有的组件：无）
+```
+
+两边都是 `EagleComponentData + ProjectileWeapon + WeaponData + WeaponMagazine + Wieldable + Mount +
+OverlapDamage + Health + Faction + Tag + Visibility + Animation + EffectReference + Encyclopedia +
+LoadoutPackage + Unit + WeaponWielder`。
+
+弹本身的参数也全在同一张 `EagleComponentData`（336 B，22 行，其中 **8 行是 BUZZARD**）里，
+用的是同样的字段：`+8` 投放高度（全是 **600**）、`+16 EaglePayload`、`+20 EagleAirstrikePattern`、
+`+24 ProjectileType`（真正的弹种）、`+32`（几乎全 0）、`+40/+48/+52/+56/+60`（逐行微调，两族默认值相同：180 / 60 / 1.5 / 0.5 / 0.05）。
+
+⇒ 实体层也没有"为 BUZZARD 新加的组件"。
+
+### 9.3 所以差异只有四类，且都不是"结构"
+
+1. **纯数据**：locid、`ProjectileType`、爆炸行、伤害行、冷却（45 s）、次数、payload 包、资产 id。
+2. **新增实体行**（不是改指针）：`EagleComponentData` 从 14 行增到 22 行，8 个弹各自一套 17 组件的实体。
+3. **新增一条 REARM 行**（id 155，回收 300 s；EAGLE 是 150 s）——机制同构、数值不同、行是新的。
+4. **表内分页不同**：BUZZARD 独占组 **g1**（整组 9 行、含自己的内部名串池），EAGLE 在 **g4**。
+   组件内部命名也是两套：`BOMBER.*` vs `EAGLE.*`（= 两种机型），飞行员 VO/角色名（`Buzzard 1, standing by.`
+   / `Buzzard Pilot`）不在 dl_bin 里，要作者另外录。
+
+### 9.4 一句话
+
+> BUZZARD = **把 EAGLE 的战备行结构与弹药实体结构整套复制一份**，然后只替换
+> 「弹种指针 + 爆炸/伤害行 + 载荷包 + 资产 id + 文案 locid + 冷却/次数」，
+> 再加一条自己的 REARM 行、并单独放进一个表组。
+> **字段形式与 EAGLE 完全一致，没有一个为 BUZZARD 新增的字段。**
