@@ -2709,3 +2709,58 @@ BUZZARD HEAVY STRAFING RUN  [3]   Cooldown T-03:28
 
 ⚠ 这是 §13.30 C 那个坑（"只比 `+0xC8` 就说表干净"）的**变体**：
 同一个根因 —— **校验范围窄于声称范围**。两条一起记。
+
+---
+
+### 13.34 ★★★ 方案 C 最终形态（用户定稿）：**只写 EAGLE 打击行的 `+0xC8`**
+
+用户原话：
+
+> 「映射到 EAGLE 战备的 REARM 上，也就是**原版链的末尾**。」
+> 「GUNPODS → Eagle Strafing Run（都是机枪）、NAPALM → NAPALM AIRSTRIKE（燃烧弹）、
+> NUKE → CLUSTERBOMBS（大范围）、WASP → 110mm ROCKET PODS（火箭弹）。
+> EAGLE. Gas AIRSTRIKE 未上架不是问题，MITM 那边已经解决了，GAS 可以映射到 EAGLE GAS。」
+
+#### A. 映射表（八条全部落在**活行**上，显示名已用 locid 核实）
+
+| BUZZARD | 行 | 供体 EAGLE | 行 | 显示名 | 依据 |
+|---|---:|---|---:|---|---|
+| **GUNPODS** | 109 | `EAGLE. AIR SUPPORT` | **33** | **`EAGLE STRAFING RUN`** | 都是机枪扫射 |
+| **NAPALM** | 46 | `EAGLE. NAPALM AIRSTRIKE` | 148 | `EAGLE NAPALM AIRSTRIKE` | 都是燃烧弹 |
+| **NUKE** | 156 | `EAGLE. CLUSTERBOMBS` | 72 | `EAGLE CLUSTER BOMB` | 都是大范围 |
+| **WASP** | 125 | `EAGLE. 110mm ROCKET PODS` | 157 | （导出缺文本） | 都是火箭弹 |
+| **GAS** | 20 | `EAGLE. Gas AIRSTRIKE` | 139 | `EAGLE GAS AIRSTRIKE` | 同族（未上架由 MITM 解决） |
+| **500** | 115 | `EAGLE. 500KG BOMB` | 3 | `EAGLE 500KG BOMB` | 弹头共用（205 + 291→473） |
+| **SMOKE** | 140 | `EAGLE. AIRSTRIKE SMOKE` | 41 | `EAGLE SMOKE STRIKE` | 弹头共用（205 + 77 + 体积模板 14） |
+| **BOMB** | 79 | `EAGLE. AIRSTRIKE` | 19 | （导出缺文本） | 弹头共用（137/194/473 与那颗 EAGLE 弹一模一样） |
+
+⚠ **`EAGLE STRAFING RUN` = 行 33，不是 38。** `38` 是 `EAGLE. (NOT USED) ADDITIONAL STRAFING RUNS`（skip=1）；
+`33 EAGLE. AIR SUPPORT` 才是显示名 `EAGLE STRAFING RUN` 的活行（skip=0、`+0x50`=4）。
+
+#### B. 要写的东西：**只有 8 个 dword**
+
+```
+33  +0xC8 : 54 → 109      148 +0xC8 : 54 → 46
+72  +0xC8 : 54 → 156      157 +0xC8 : 54 → 125
+139 +0xC8 : 54 → 20       3   +0xC8 : 54 → 115
+41  +0xC8 : 54 → 140      19  +0xC8 : 54 → 79
+```
+
+不碰 BUZZARD 行、不写克隆、不写链、不改任何别的字段。
+
+#### C. 为什么这是四条方案里最好的
+
+| | 结果 |
+|---|---|
+| **REARM 数量** | **1 个**。所有 BUZZARD 打击的 `+0xC8` 都是 155 ⇒ 战备条按行 id 呈现 ⇒ 只有一个 `BUZZARD REARM`，与"11 条 Eagle 共用一个 Eagle Rearm"同构 |
+| **打击条数** | 带 N 条已映射 Eagle 就出 N 条 BUZZARD（最多 8） |
+| **需要识别配装吗** | **不需要** —— 玩家带哪条 Eagle 就出哪条 BUZZARD |
+| **克隆/链/跳数** | **全部不需要** |
+| **原版功能损失** | 供体那条 Eagle **失去自己的 Eagle Rearm**（`+0xC8` 被改成指向 BUZZARD）；但 BUZZARD 自带的 `+0xC8`=155 让 BUZZARD 的补弹正常 |
+| **可逆性** | 8 个 dword，全部原值都是 54，一条命令回滚 |
+
+#### D. 与前面几条的关系
+
+- **方案 A（载体载荷替换）**：整行覆写一条在栏战备 → 用于**单变种快速测试**。
+- **方案 B（链 + 副本）**：已实测可行（克隆被认成 REARM），但会产生多个 REARM、且受跳数限制 ⇒ **弃用**。
+- **方案 C（本节）**：最小改动、最原版观感 ⇒ **最终形态**。
