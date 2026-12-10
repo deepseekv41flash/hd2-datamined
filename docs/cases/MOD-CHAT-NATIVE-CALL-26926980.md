@@ -105,3 +105,71 @@ Win64 调用约定：
 
 - `tools/roster_scan.py` —— persona 名册**形状**扫描（`scan`）+ **全局指针反查**（`globals`）+ 指针 xref（`xref`）+ 离线自检（`selftest`，11 条全 PASS）。
   判据全部可离线验证；`globals` 子命令就是"形状生成候选 + 全局指针收敛"这条方法学的落地形态。
+
+
+---
+
+## 7. 补记：`send` 已在 build 26926980 定位（✓ 实测，2026-12-10 晚）
+
+§5 当时把 `send` 列为未定位。**已解决** —— 关键是我们手上有一份 **25480438 的全内存 dump**
+（`E:/hd2-dumps/kept/crash-212937-pid26876-full.dmp`），它里面的 `game.dll`
+`timestamp = 0x6AB3B43F`、`SizeOfImage = 0x4744000`，与 mod 的 `EXPECT_*` 完全一致，
+且 `base+0x1097560` 处的 32 字节与 mod 的 `SEND_SIG` **逐字节相同** ⇒ 拿到了 `send` 的真身。
+
+**旧 build `send` 的解剖**（作为跨 build 指纹）：
+
+- 长度 **`0x3A8`**，217 条指令，7 个 call
+- 早期特征：`cmp byte ptr [rcx],0` → `mov r14,r8`（文本）/ `mov r15,rcx`（聊天对象）
+- 内部 RIP 引用：`0x347CEF0`（=`OFF_CTX`，2 次）、`0x347CDA0`、`0x3326E68`、`0x263C010`
+
+**到本 build 的匹配过程**（三步，全部可复核）：
+
+1. 本 build 的 `.text` 活页里对 `OFF_CTX=0x301C190` 的 RIP 引用是 **0** ⇒ 该代码当时未解密。
+2. 对比"发消息前/后"两份 `.text` 快照：**49 页**由未执行变为可执行（发消息解密出来的）。
+3. 在这 49 页里找 `send` 的形状，命中 **`0x105A000`** 页。
+
+**决定性证据 —— 函数长度逐字节相同**：
+
+| | 旧 build 25480438 | 新 build 26926980 |
+|---|---|---|
+| `send` RVA | `0x1097560` | **`0x105A580`** |
+| **长度** | **`0x3A8`** | **`0x3A8`** |
+| 指令 / call | 217 / 7 | 219 / 8（多一个是错误路径 call） |
+| 栈帧 | `sub rsp,0x478` | `sub rsp,0x478` |
+| 启用位检查 | `cmp byte [rcx],0` | `cmp byte [rcx],0` |
+| 文本寄存器 | `r8`（→`r14`） | `r8`（→`rsi`） |
+| 文本上限 | `0x200` | `cmp rbx,0x200`（=512=mod `MAX_TEXT`） |
+
+### 7.1 ★ 本 build 的完整调用式（5/5 常量）
+
+```
+ctx  = *(game.dll + 0x301C190)        // OFF_CTX（旧 0x347CEF0）
+chat = ctx + 0xC418                   // OFF_CHAT（未变）
+send = game.dll + 0x105A580           // 旧 0x1097560
+可用性 = (u32(chat) & 0xFF) != 0
+
+send(chat, 0, text)                   // rcx / rdx=0 / r8，text NUL 结尾且 <=512 字节
+```
+
+常量对照：
+
+| 常量 | 旧 build | **本 build** |
+|---|---|---|
+| `OFF_ROSTER` | `0x347CED8` | **`0x301C178`** |
+| `OFF_CTX` | `0x347CEF0` | **`0x301C190`** |
+| `OFF_LOCAL` / `OFF_HOST` | `0xB398` / `0xB3A8` | **未变** |
+| `OFF_CHAT` | `0xC418` | **未变** |
+| `send` | `0x1097560` | **`0x105A580`** |
+
+运行时实测（pid 40136，base `0x7FFA9E390000`）：`ctx=0x201b88e2ea8`、`chat=0x201b88ef2c0`、
+`u32(chat)=1`（可用），`send` 首字节 `40 56 41 57 48 81 EC 78 04 00 00 … 80 39 00`。
+
+### 7.2 由此得到的等效方案（A 方案已无缺口）
+
+R4 调用桩只需两件事：读 `ctx`（现有 RPM 即可）、发一条 `call(send, chat, 0, textptr)` 命令。
+`m4_callstub.dll` / `m4_hook` / `m4_call.py` 已于 2026-11-25 在 EAC-on 下实机 PASS
+（≤6 参数、指针参数、`WriteText` 落盘均验证）⇒ **本 build 的直调已具备全部地址，只差一次真游戏端到端跑。**
+
+> 方法学留档：这次能一次命中，靠的是**先拿到目标 build 的真身**（旧 dump）再取"函数体形状"
+> 而不是硬扫签名。`0x3A8` 这个长度、`0x478` 栈帧、`0x200` 文本上限三者同时相同的概率极低，
+> 足以作为身份判据。
