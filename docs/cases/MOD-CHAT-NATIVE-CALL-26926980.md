@@ -336,3 +336,39 @@ SDK 规定：状态变更里的字符串**只在 `PartyFinishProcessingStateChan
 
 **Party 边界是唯一同时满足「明文文本 + 版本固定 + 公开 API + 带发送者身份」的面。**
 内存侧"字符不存在"与网络侧"加密中继"两条负结论，共同把方案收敛到这里。
+
+
+### 10.6 ★ 两条追加（2026-12-10 晚，网络线 notice 引出 + 我方实测）
+
+**① `game.dll` 不做静态导入 ⇒ IAT hook 对 Party 失效，必须 inline detour**
+
+实测 `game.dll` 的导入目录（live 进程，`DataDirectory[1]` @ rva `0x2EB7250`）：**只有 4 个 DLL**
+
+```
+preloader.dll / DWrite.dll / KERNEL32.dll / USER32.dll
+```
+
+`PartyWin.dll` **不在导入表里**。网络线另证：全库只有 `PartyWin.dll` 自己含其导出名字符串
+⇒ 游戏是**动态解析**（很可能按序号取）。
+
+| 机制 | 可行性 |
+|---|---|
+| **IAT hook**（改导入槽） | ✗ **不可行** —— `game.dll` 里没有 Party 的导入项，无槽可改 |
+| **inline detour**（改导出函数入口字节） | ✓ **可行** —— 导出 RVA 已知、DLL 为官方原版 |
+| 替换 `PartyWin.dll` 文件改导出表 | ✓ 理论可行，但需替换签名 DLL，风险高，不优先 |
+
+⚠ 由此产生一个**新风险点**：项目此前验证过的是 **IAT hook**（`CAPABILITY-GAPS-AFTER-D2K` §1）；
+inline detour 虽在文档里列为可行，但**无实机验证记录**。这是本方案唯一未经实机检验的机制环节。
+
+**② entity id ↔ 名册 peer id 的联接键未验证**
+
+Party 只给 `PartyChatControlGetEntityId`（实体 id），**不提供显示名** —— 名字映射在游戏侧。
+我方能提供名字的是 persona 名册：
+
+| 需要 | 已有 |
+|---|---|
+| 实体 id → 呼号 | `OFF_ROSTER = 0x301C178`；8 槽 × 0xC0；`+0` peer id、`+8` 呼号（本机 `CAS MONSTER` 已验证） |
+
+⚠ **待验**：`PartyChatControlGetEntityId` 返回的 entity id 是否**等于**名册里的 peer id
+（本机观测值 `0xc0b8c67f93500302`）。若不等，需另找映射表（游戏侧可能另有一张 peer↔entity 表）。
+这是实机第一步要确认的事，成本极低。
