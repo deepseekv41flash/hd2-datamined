@@ -270,3 +270,69 @@ R4 调用桩只需两件事：读 `ctx`（现有 RPM 即可）、发一条 `call
 
 Party 层给出的是**真实身份**（每个 chatControl 有 entity id），**不能伪造**；
 但它让"区分是谁说的"变得可靠 —— 这正是 LLM 桥/日志筛选真正需要的能力。
+
+
+---
+
+## 10. ★ Party 层 hook 点定稿（网络线产出 + 我方独立复核）
+
+网络侧会话（`session-f75e13fd`）产出 `hd2-offline-research` `docs/PARTY-CHAT-MECHANISM.md`（commit `5e832db`）。
+**我方已独立复核**：本机 `bin/PartyWin.dll` 导出表逐个比对，五个 RVA **逐一相同**，
+且导出表里**不存在任何 `ChatTextReceived` / `Chat*Callback` 注册函数** ⇒ 对方结论成立。
+
+### 10.1 接收不是回调，是状态变更队列
+
+文本作为 **`PartyStateChangeType::ChatTextReceived (= 36)`** 的状态变更，
+由游戏每帧用 `PartyStartProcessingStateChanges` 泵出来。
+⇒ **hook 落点不是"注册函数"，而是泵取函数。**
+
+| 用途 | 函数 | RVA（ImageBase `0x180000000`） |
+|---|---|---|
+| 出站发送 | `PartyChatControlSendText` | `0x00013390` |
+| **入站 hook（首选）** | `PartyStartProcessingStateChanges` | `0x0001FEE0` |
+| 入站 hook（备选） | `PartyFinishProcessingStateChanges` | `0x000193C0` |
+| 取发送者身份 | `PartyChatControlGetEntityId` | `0x00011890` |
+| 判本地/他人 | `PartyChatControlIsLocal` | `0x000130A0` |
+
+```c
+PartyError PartyStartProcessingStateChanges(PARTY_HANDLE handle, uint32_t* count,
+                                            const PARTY_STATE_CHANGE* const** stateChanges);
+// stateChanges 是指针数组；PARTY_STATE_CHANGE { uint32_t stateChangeType; }  // +0x00
+```
+
+`PARTY_CHAT_TEXT_RECEIVED_STATE_CHANGE`（**sizeof = 104**）：
+
+| 字段 | 偏移 |
+|---|---|
+| `senderChatControl` | **+0x08** |
+| `receiverChatControlCount` | +0x10 |
+| `receiverChatControls` | +0x18 |
+| `languageCode` | +0x20 |
+| **`chatText`** | **+0x28** |
+| `data` / `translations` | +0x38 / +0x48 |
+| `options` | +0x50 |
+| `originalChatText` | +0x58 |
+
+### 10.2 ★ 会咬人的时序约束
+
+SDK 规定：状态变更里的字符串**只在 `PartyFinishProcessingStateChanges` 之前有效**。
+⇒ hook 里**必须当场把 `chatText` 复制走**；Finish 之后再解引用该指针是 use-after-free。
+（这是整个方案唯一一处"写错就崩"的地方。）
+
+### 10.3 发送侧的语义缺口
+
+`SendText` 的 `targetChatControls` 是**对端 chat control 集合**，**Party 层没有"队伍/全局"频道概念** ——
+频道是游戏侧概念。而游戏内部 `send(chat, 0, text)` 的 `rdx=0` 正是那个频道标识。
+⇒ 走 Party 直发时，"队伍"要自己映射成 target 集合（可用 `PartyGetChatControls` / `PartyNetworkGetChatControls`
+枚举后按需选取）。**映射规则未验证。**
+
+### 10.4 头文件可核
+
+`Microsoft.PlayFab.PlayFabParty.Cpp.Windows` **1.10.16**：nupkg 2,629,792 B、SHA256 `3C8A5170…828D08`；
+包内 `build/native/include/Party.h` / `Party_c.h`；本机 DLL 4,031,520 B、SHA256 `DE34667C…4E7995E0`、ProductVersion 1.10.16
+⇒ 三方一致。
+
+### 10.5 结论
+
+**Party 边界是唯一同时满足「明文文本 + 版本固定 + 公开 API + 带发送者身份」的面。**
+内存侧"字符不存在"与网络侧"加密中继"两条负结论，共同把方案收敛到这里。
