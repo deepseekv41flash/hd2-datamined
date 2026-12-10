@@ -222,3 +222,51 @@ R4 调用桩只需两件事：读 `ctx`（现有 RPM 即可）、发一条 `call
 
 **结论**：以"干净的 API 方式"指定说话者名称 **做不到**；实际可用的只有"把名字放进正文"。
 要真正做到冒名，得伪造会话/网络层的发送者身份，那已不是调用 `send` 的范畴。
+
+
+---
+
+## 9. ★ 网络层/库层方案：聊天其实是 PlayFab Party 的 ChatControl（✓ 实测）
+
+### 9.1 事实
+
+- 游戏线程列表里有 **`PartyChatWorkerThread`**（`hd2-offline-research` 的 `A2-HOST-DEPENDENCIES` 记录），
+  且 HellForge 日志出现 `PartyDeviceCreateChatControl` / `ConnectChatControl`
+  ⇒ **HD2 的队伍聊天走 PlayFab Party 的 ChatControl，不是自研协议。**
+- `bin/PartyWin.dll` = **PlayFab Party 1.10.16**（`Microsoft.PlayFab.PlayFabParty.Cpp.Windows 1.10.16`），
+  本机文件 SHA-256 与官方 NuGet 包 **完全相同**（`DE34667C…995E0`，见 offline-research `STAGE2-E1-E3-E4-RESULTS`）。
+- **157 个导出，56 个是 `PartyChatControl*` 系列**（本机离线解析导出表实测），关键几个：
+
+| 用途 | 导出 |
+|---|---|
+| 发文本 | `PartyChatControlSendText` |
+| 取句柄 | `PartyDeviceCreateChatControl`、`PartyDeviceGetChatControls`、`PartyGetChatControls`、`PartyNetworkGetChatControls` |
+| 发送者身份 | `PartyChatControlGetEntityId`、`PartyChatControlIsLocal`、`PartyChatControlGetEntityType` |
+| 其它 | `Get/SetTextChatOptions`、`Get/SetCustomContext`、TTS / 转录 |
+
+### 9.2 三层对比（这是关键判断）
+
+| 层 | 方案 | 跨 build 稳定性 | 能否拿到发送者身份 | 成本 |
+|---|---|---|---|---|
+| **游戏内部** | hook `send`（`0x105A580`）/ 找接收路径 | ✗ 差（本 build 就换了 RVA，且聊天文本在内存里不留字符） | 只能靠自己解析 | 每次更新都要重定位 |
+| **SDK 边界（推荐）** | hook `PartyWin.dll` 导出 / 调 `PartyChatControlSendText` | **✓ 好**（Party 是独立 DLL、版本固定、文档化 API，游戏更新基本不动它） | **✓ `PartyChatControlGetEntityId`** | 一次 hook 拿句柄 |
+| 线上抓包 | 抓 UDP | — | — | ✗ **不可行**：Party 走 EOS/Steam SDR 中继（UDP 高端口）且加密 |
+
+**⇒ "网络层的解法"不在抓包，而在 Party 这个 SDK 边界上拦。** 它是进程内最高的"网络层"。
+
+### 9.3 落地形态
+
+```
+出站：hook Party 状态变更回调（或 hook PartyChatControlSendText 拿自己发的）
+      → 得到 (senderEntityId, text)  —— 这是唯一能同时拿到"说话者身份"的通道
+入站：PartyChatControlSendText(chatControl, text, ...)
+拿句柄：hook PartyDeviceCreateChatControl 的返回值，或遍历 GetChatControls
+```
+
+仍需要一次 in-process hook（句柄与回调都在进程内），但目标从**游戏内部未文档化函数**
+换成了**公开 SDK 的导出表** —— 这是质变：不必再随 build 重定位 `send`，也不必猜内存布局。
+
+### 9.4 与"指定说话者名称"的关系
+
+Party 层给出的是**真实身份**（每个 chatControl 有 entity id），**不能伪造**；
+但它让"区分是谁说的"变得可靠 —— 这正是 LLM 桥/日志筛选真正需要的能力。
