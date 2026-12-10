@@ -372,3 +372,109 @@ Party 只给 `PartyChatControlGetEntityId`（实体 id），**不提供显示名
 ⚠ **待验**：`PartyChatControlGetEntityId` 返回的 entity id 是否**等于**名册里的 peer id
 （本机观测值 `0xc0b8c67f93500302`）。若不等，需另找映射表（游戏侧可能另有一张 peer↔entity 表）。
 这是实机第一步要确认的事，成本极低。
+
+---
+
+## 11. ★ Party 是**动态加载**的：没有 IAT 槽可劫持，但也**不需要**它（✓ 实测，2026-12-10）
+
+§10.6 只证明了 `game.dll` 没静态导入 Party。本轮把范围扩到**全进程 181 个模块**，
+并把 `game.dll` 的头用磁盘文件补齐（它的首頁 NOACCESS，见 §12），结论是闭环的：
+
+| 检查 | 结果 |
+|---|---|
+| 全进程任何模块的 import / delay-import 里有 `Party*` / `PlayFab*` | **0 处** |
+| `"PartyWin.dll"` 字面量 | 只在 `helldivers2.exe` 的 `.rdata+0x170D8F0`，全局**仅 1 处** |
+| 该字面量的代码引用 | `helldivers2.exe+0x88B04`：`lea rdx,[rip+…]` → `call +0x7A4960`（旁邻一串别的 DLL 名 + `0x19/0x1B` 这类 id ⇒ 一个**动态模块加载器**） |
+| 五个导出 RVA 从**活体导出表**重新独立解出 | `SendText 0x13390` / `StartProcessing 0x1FEE0` / `FinishProcessing 0x193C0` / `GetEntityId 0x11890` / `IsLocal 0x130A0` —— **与 §10 完全一致** |
+
+⇒ **是 `helldivers2.exe`（不是 `game.dll`）在 `LoadLibrary("PartyWin.dll")` + `GetProcAddress`。**
+所以全进程**不存在**指向 Party 导出的 IAT 槽，「指针劫持（纯数据写）」这条路不存在。
+
+**指针扫描（三层，全部实测）**
+
+| 范围 | 扫了 | 指向 PartyWin 区间的 qword |
+|---|---|---|
+| 所有模块镜象 | 0.934 GB | 3,599：**3,597 在 PartyWin.dll 自己的指针表**（`+0x318DB0` 起的密集数组），2 在 `ntdll` |
+| 全进程内存 | 8.99 GB | 4,690：除上述外**1,091 在非模块内存（堆）** ——数量级与"每个 Party 对象一个 C++ vtable 指针"吻合，**不是**游戏的 API 表 |
+| `game.dll` / `helldivers2.exe` / `PlayFabMultiplayerWin.dll` | 各自完整镜象 | **0 处** |
+
+★ **关键澄清**：找不到指针槽**并不阻塞 hook**。绝对地址可以从活体导出表直接算：
+
+```
+PartyStartProcessingStateChanges = PartyWin.base + 0x1FEE0 = 0x7FFAAEC4FEE0（本次会话实测值）
+```
+
+指针槽只对"不写代码"的那种方案有意义。要 hook 就得写代码，写代码就不需要那个槽。
+
+## 12. ◇ 方法论更正：按"保护属性 run"读，不要按固定块长读（✓ 实测）
+
+之前报过 `helldivers2.exe` 的可读代码页是 **1 / 5268**，据此推过"EXE 的代码基本没在内存里"。
+**这是读法缺陷造成的假象**：`ReadProcessMemory` 只要范围内**有任何一个不可读页**就**整块失败**。
+按 1 MB 块读时，只要块里夹了一页 `PAGE_NOACCESS`，整块就被丢弃。
+
+实测该模块的真实保护分布：
+
+| 保护 | 大小 | 可读 |
+|---|---|---|
+| `PAGE_EXECUTE_READ` 0x20 | 13.91 MB | ✓ |
+| `PAGE_WRITECOPY` 0x08 | 14.48 MB | ✓ |
+| `PAGE_READONLY` 0x02 | 6.52 MB | ✓ |
+| `PAGE_READWRITE` 0x04 | 1.48 MB | ✓ |
+| `PAGE_NOACCESS` 0x01 | 7.66 MB | ✗ |
+
+⇒ 正确做法：先 `VirtualQueryEx` 把区间切成**同保护的连续 run**，只在 run 内读。
+修正后同一扫描的结果：**3397 / 3397 页全部可读**，`helldivers2.exe` 的代码页是完整的。
+
+**这条更正也回溯影响 §11 与之前的全内存扫描数字**：凡是用固定块长读过的地方都要重跑。
+（全内存那种按 `VirtualQueryEx` 区域读的实现本来就是对的，不受影响。）
+
+## 13. ⚠ 「崩溃才能读到解密代码」是伪命题（✓ 本轮实测纠正）
+
+准确的说法只有三句：
+
+1. 活体进程里代码页**按需解密**，未执行过的页 `PAGE_NOACCESS`；
+2. **崩溃转储不会解锁 NOACCESS 页** —— dump 机制同样读不到它们；
+3. dump 的真正价值是：把**崩溃那一刻已解密**的页固定下来（崩前刚执行的路径，平时抓不到），
+   以及可离线反复分析。`crash-212937-pid26876-full.dmp` 里有 `send` 正是这个原因。
+
+**本轮 dump 资产盘点（✓ 逐份解析 ModuleListStream）**
+
+| 事实 | 值 |
+|---|---|
+| `E:\hd2-dumps\kept` 下 14 份 dump 的 `game.dll` 时间戳 | **全部 `0x6AB3B43F`（build 25480438，`SizeOfImage 0x4744000`）** |
+| build **26926980**（`0x6B071448` / `0x356E000`）的 dump | **0 份** |
+| `selfdump-*.dmp` 的来源 | Lua 时代的 `selfdump` mod（"让游戏自己造崩溃转储"），**本 build 已不可用** |
+
+⇒ 想要当前 build 的完整 image，只能**主动抓**，不能等崩溃。
+本轮新增 `tools/dump_live.py`（`dbghelp!MiniDumpWriteDump`，活进程直抓），
+标志里特意带 `MiniDumpWithPrivateWriteCopyMemory (0x10000)` ——否则 `helldivers2.exe` 那 14.5 MB
+`PAGE_WRITECOPY` 的 `.text` 会漏。自检（抓一个旁观进程）：mini 0.03 MB / full 14.71 MB，**PASS**。
+
+WER 侧也顺手改对了：`DumpType 1(mini) → 2(全内存)`、`DumpFolder → E:\hd2-dumps\auto`（D 盘只剩 15.7 GB，装不下一份 10 GB）、`DumpCount = 1`。
+
+## 14. ⚠ 2026-12-10 实机事故：从工作线程调 `send` 把游戏挂死（✓ 现象确凿，根因高置信）
+
+**做了什么**：注入 `m4_callstub`（EAC-on 已验证通道）→ 自动扫热 IAT 槽 → 命中 `EOSSDK-Win64-Shipping.dll!Sleep`
+（0.9 s 内 55 次）→ 投递 `send(chat, 0, "M4 PROBE 2")`。
+
+**结果**：
+- 命令块 `status = 1`（桩已进 `send`）并**永不返回**；
+- `hook_count` 冻结在 56，不再增长；
+- 151 个线程 **CPU 增量 0**（800 ms 采样）、窗口 `Responding = False`；
+- 16:58:04 只有一条 `EasyAntiCheat_EOSSys 筛选器卸载`；**没有任何 Application Error / WER 记录**；
+  `D:\mod\state\crashdumps` **空** ⇒ 进程是被**终止**的，不是异常崩溃 ⇒ 无 dump、内存不可追。
+
+**根因（高置信）**：`send` 有**线程亲和性**。`EOSSDK!Sleep` 的调用者是工作线程；我们的钩子在工作线程里
+调 `send`，工作线程等主线程、主线程等这把锁 ⇒ 整体死锁。证据链：① 全局 CPU 归零，不是单线程卡住；
+② 期间 `EOSSDK!Sleep` 的命中数不再增长（若 `send` 内部真调了它会更涨）；③ 窗口无响应。
+
+**修法（已写进 `scripts/m4_chat_send.py`）**：
+用 `GetWindowThreadProcessId(hwnd)` 精确取主线程 TID，再用命令块的 `last_tid` 逐候选槽比对，
+**只接受"命中线程 == 主线程"的槽**；不合格立即还原换下一个。
+`main_thread_id()` 已对真实窗口进程验证过（示例：pid 1672 → 主线程 tid 14808，命中即返回）。
+
+**排除的替代解释**：不是 EAC 当场封——没有任何 EAC 告警/事件，也没有 dump；如果是 EAC 冻结，
+`EOSSDK!Sleep` 的命中数同样会停，但不会留下 `status=1`（说明我们的桩确实进去了且卡在里面）。
+
+**下次的纪律**：① 只从主线程执行 game 侧调用；② 抓 dump 用 `dump_live.py` 主动抓，不等崩；
+③ 调 `send` 前先用一次只读探针确认 `chat` 可用性（`u32(chat) & 0xFF != 0`，本轮实测 = 1）。
