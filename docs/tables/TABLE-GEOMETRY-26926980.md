@@ -22,7 +22,7 @@
 | `destruction_settings` | 1,689,804 | 1693 | DestructionSettings | DestructionSettings | 8,206 × 168 B | 139,280 | 按载荷除 |
 | `distant_war_effect_settings` | 1,588 | 8 | DistantWarEffectPool | DistantWarEffectPool | 28 × 48 B | 48 | 按载荷除 |
 | `entities` | 48,884,826 | 279 | EntitySettingsHashmap | EntitySettingsHashmap | 1 × 131072 B | 56,210 | 按载荷除 |
-| `entity_deltas` | 362,608 | 1 | ComponentEntityDeltaStorage | ComponentEntityDeltaStorage | 4,532 × 80 B | 20 | 按载荷除 |
+| `entity_deltas` | 362,608 | 1 | ComponentEntityDeltaStorage | ComponentEntityDeltaStorage | 4,532 × 80 B | 20 | `20 + 4,532×80 = 362,580` 精确（**已离线验证**，见下） |
 | `environment_settings` | 10,962 | 17 | EnvironmentSettings | EnvironmentSettings | 17 × 576 B | 758 | 按载荷除 |
 | `explosion_settings` | 71,548 | 1 | ExplosionSettings | ExplosionInfo | 445 × 152 B | 3,864 | 描述符 |
 | `font_lookup` | 604 | 6 | FontLookup | FontLookup | 19 × 24 B | 0 | 按载荷除 |
@@ -63,6 +63,22 @@
 | `weather_color_set_settings` | 25,916 | 1 | WeatherColorSets | WeatherColorSet | 132 × 196 B | 0 | 描述符 |
 | `weather_settings` | 164,380 | 184 | WeatherSettings | WeatherSettings | 190 × 656 B | 35,320 | 按载荷除 |
 | `zone_data` | 505,524 | 87 | ZoneSettings | ZoneSettings | 421 × 1064 B | 44,253 | 按载荷除 |
+
+> **2026-12-12 离线验证（这条不再是"按载荷除"的猜测）**
+>
+> 用 `generated_entity_deltas.dl_bin` 明文实测：文件是**单个 LDLD 对象**
+> （`type=0x683E604F`、`payload_len=362,580`），payload 首 20 B 为根头 `(80, 0, 1024, 0, 16464)`，
+> `20 + 4,532 × 80 = 362,580` **整除且精确**。
+>
+> 关键反证：若把它当**交错的 16 B 子数组**读，`(u64,u64)` 序列是噪声
+> （相邻升序比例只有 52–60%、字段普遍是巨大随机值），**不是** `(offset,count)` 表。
+> 而字段字典给出该 80 B 类型正是**五个 16 B 成员**的复合体
+> （`EntityDeltaTypeData` / `EntityDeltaSettings` / `ComponentDeltaSettings` /
+> `ComponentModificationDelta` / `primitive`），与 80 B 步长吻合。
+>
+> ⇒ **按 4,532 条 80 B 复合记录读取是正确的**；此前"根描述符 + 若干子数组"的担心
+> （来自 26568081 的另一套容器分析）不适用于本 build 的这段 payload。
+> 另注：约 40% 记录五成员全零，属**合法的空 delta**，不是读取错位。
 
 ## 怎么用
 
