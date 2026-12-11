@@ -48,10 +48,10 @@
 | 项 | 值 |
 |---|---|
 | 文件 | `generated_weapon_customization_settings.dl_bin`（30,824 B） |
-| 根类型 | `0x1E604234` = `WeaponCustomizationSettings`（`djb2(name, seed=5381)`） |
+| 根类型 | `0x1E604234` = `WeaponCustomizationSettings`（`(djb2(name, seed=5381) - 5381) & 0xFFFFFFFF`） |
 | 包装 | 单成员，off 0，size 16，类型 `0xE56D4F6B` = `Array<record>` |
 | 记录 | `0xE56D4F6B`，**stride 88**，11 个成员 |
-| 组 | 9 组，**252 条记录**，233 条有名字 |
+| 组 | 9 组，**252 条记录**，**252 条全部有名字**（早前的"233 条"是名字读法错误的症状，见 §2.1） |
 
 ```
 容器   : N 组，24 B 头 + 载荷（按 LDLD 组解析）
@@ -408,6 +408,7 @@ sys.path.insert(0, 'tools')
 from dlbin_seal import parse_ldld
 
 # --- option id -> 名字 ---
+# 名字偏移在记录 +0x00，直接指向 ASCII 串；**没有**前缀 tag，不要 +4 跳过。
 b = open('generated_weapon_customization_settings.dl_bin','rb').read()
 for g in parse_ldld(b):
     base = g['payload_offset']
@@ -415,8 +416,8 @@ for g in parse_ldld(b):
     for i in range(count):
         off = base + at + i*88
         oid = struct.unpack_from('<I', b, off + 0x08)[0]
-        name_at = struct.unpack_from('<Q', b, off + 0x30)[0]
-        start = base + name_at + 4                 # +4 跳过每组那个 tag 字
+        name_at = struct.unpack_from('<Q', b, off + 0x00)[0]
+        start = base + name_at
         end = b.find(b'\x00', start)
         print(i, oid, b[start:end].decode('ascii', 'replace'))
 

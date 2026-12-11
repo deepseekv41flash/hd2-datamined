@@ -110,7 +110,7 @@ tag        = Poly1305(ciphertext, key = keystream[0:32])
 
 已公开的成果类型（全部在 [`INDEX.md`](INDEX.md) 里按问题或按类型可查）：
 
-- **表结构与容器格式**：`LDLD` 组容器、类型 id = `djb2(name, seed=5381)`、行 stride、
+- **表结构与容器格式**：`LDLD` 组容器、类型 id = `(djb2(name, seed=5381) - 5381) & 0xFFFFFFFF`（**要减 5381**；只算 djb2 会与文档 ID 差 5381）、行 stride、
   `entity_deltas` 的字段写入表（`arr3` = `{field_offset, 4, blob_offset}`）、密封盒格式。
 - **数值与机制**：战备冷却/次数/弹幕、爆炸半径与破片、弹头与装药、武器配件目录、
   激光散热器热参数与 FIRE LIMIT、载具挂载表、背包/狗、Booster、状态效果……
